@@ -3,12 +3,20 @@
 [ext_resource type="Theme" uid="uid://dm8yjxnftqa7k" path="res://Themes/theme.tres" id="1_p8ccj"]
 [ext_resource type="Script" uid="uid://camn5g656i0ai" path="res://Scripts/main_menu.gd" id="2_d8nwk"]
 [ext_resource type="Shader" uid="uid://c07dcmaurjfu5" path="res://Material/main_menu.gdshader" id="2_tk8dj"]
+[ext_resource type="FontFile" uid="uid://ccxl8pj7fqm6" path="res://Fonts/Anton_font/Anton-Regular.ttf" id="4_4cwpn"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_e2k53"]
 shader = ExtResource("2_tk8dj")
 shader_parameter/color_izquierda = Color(0, 0.2901961, 0.6784314, 1)
 shader_parameter/color_derecha = Color(0.79607844, 0.42352942, 0.9019608, 1)
 shader_parameter/punto_inicio = 0.3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g4v7s"]
+bg_color = Color(0.9290366, 0, 0.16498947, 1)
+corner_radius_top_left = 1000
+corner_radius_top_right = 1000
+corner_radius_bottom_right = 1000
+corner_radius_bottom_left = 1000
 
 [node name="Main_menu" type="Control" unique_id=376330243]
 layout_mode = 3
@@ -76,21 +84,22 @@ layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -442.0
-offset_top = 162.0
+offset_left = -447.0
+offset_top = 141.0
 offset_right = -20.0
-offset_bottom = 452.0
+offset_bottom = 484.0
 grow_horizontal = 2
 theme_override_colors/font_color = Color(0.9234953, 0.7928797, 0.1871674, 1)
 theme_override_colors/font_shadow_color = Color(0.76308453, 0.20522898, 0.09941072, 1)
 theme_override_colors/font_outline_color = Color(0.76308453, 0.20522898, 0.09941072, 1)
-theme_override_constants/line_spacing = -40
+theme_override_constants/line_spacing = -65
 theme_override_constants/shadow_offset_x = 5
 theme_override_constants/shadow_offset_y = 5
 theme_override_constants/shadow_outline_size = 1
-theme_override_font_sizes/font_size = 120
-text = "Hall 
-Surfers"
+theme_override_fonts/font = ExtResource("4_4cwpn")
+theme_override_font_sizes/font_size = 135
+text = "HALL
+SURFERS"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -102,12 +111,12 @@ anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
 offset_left = -176.0
-offset_top = -23.0
+offset_top = -32.0
 offset_right = 156.0
-offset_bottom = 5.0
+offset_bottom = -4.0
 grow_horizontal = 2
 grow_vertical = 0
-theme_override_font_sizes/font_size = 20
+theme_override_font_sizes/font_size = 25
 text = "Run like a Champion!"
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -126,4 +135,50 @@ grow_horizontal = 2
 grow_vertical = 0
 color = Color(0, 0, 0, 1)
 
+[node name="Seleccionar" type="Label" parent="Barra_controles" unique_id=1228124671]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -103.0
+offset_top = -11.5
+offset_right = -14.0
+offset_bottom = 11.5
+grow_horizontal = 0
+grow_vertical = 2
+text = "Seleccionar"
+
+[node name="A-button" type="Panel" parent="Barra_controles" unique_id=1238501846]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -132.0
+offset_top = -13.0
+offset_right = -107.0
+offset_bottom = 12.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_g4v7s")
+
+[node name="Label" type="Label" parent="Barra_controles" unique_id=432660007]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -125.0
+offset_top = -13.5
+offset_right = -113.0
+offset_bottom = 9.5
+grow_horizontal = 0
+grow_vertical = 2
+text = "A"
+
+[connection signal="pressed" from="Panel/VBoxContainer/Start" to="." method="_on_start_pressed"]
 [connection signal="pressed" from="Panel/VBoxContainer/Quit" to="." method="_on_quit_pressed"]

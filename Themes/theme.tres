@@ -1,25 +1,25 @@
 [gd_resource type="Theme" format=3 uid="uid://dm8yjxnftqa7k"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_de7rr"]
-bg_color = Color(1, 1, 1, 1)
-corner_radius_top_left = 16
-corner_radius_top_right = 16
-corner_radius_bottom_right = 16
-corner_radius_bottom_left = 16
+bg_color = Color(0.9630005, 0.34368667, 0, 1)
+corner_radius_top_left = 100
+corner_radius_top_right = 100
+corner_radius_bottom_right = 100
+corner_radius_bottom_left = 100
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wi0rm"]
-bg_color = Color(0.18538326, 0.18538326, 0.18538326, 1)
-corner_radius_top_left = 16
-corner_radius_top_right = 16
-corner_radius_bottom_right = 16
-corner_radius_bottom_left = 16
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4cwpn"]
+bg_color = Color(0.10980392, 0.10980392, 0.10980392, 1)
+corner_radius_top_left = 100
+corner_radius_top_right = 100
+corner_radius_bottom_right = 100
+corner_radius_bottom_left = 100
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sduji"]
 bg_color = Color(0.10934054, 0.109340556, 0.10934054, 1)
-corner_radius_top_left = 16
-corner_radius_top_right = 16
-corner_radius_bottom_right = 16
-corner_radius_bottom_left = 16
+corner_radius_top_left = 100
+corner_radius_top_right = 100
+corner_radius_bottom_right = 100
+corner_radius_bottom_left = 100
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7oiaf"]
 bg_color = Color(0, 0, 0, 0)
@@ -30,10 +30,10 @@ corner_radius_bottom_left = 16
 
 [resource]
 Button/colors/font_color = Color(1, 1, 1, 1)
-Button/colors/font_hover_color = Color(0, 0, 0, 1)
+Button/colors/font_hover_color = Color(1, 1, 1, 1)
 Button/colors/font_pressed_color = Color(0.68928534, 0.6892854, 0.68928504, 1)
 Button/font_sizes/font_size = 22
 Button/styles/hover = SubResource("StyleBoxFlat_de7rr")
-Button/styles/normal = SubResource("StyleBoxFlat_wi0rm")
+Button/styles/normal = SubResource("StyleBoxFlat_4cwpn")
 Button/styles/pressed = SubResource("StyleBoxFlat_sduji")
 Panel/styles/panel = SubResource("StyleBoxFlat_7oiaf")
