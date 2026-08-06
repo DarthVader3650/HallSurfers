@@ -1,0 +1,8 @@
+extends Control
+
+@onready var start: Button = $Panel/VBoxContainer/Start
+@onready var options: Button = $Panel/VBoxContainer/Options
+@onready var quit: Button = $Panel/VBoxContainer/Quit
+
+func _on_quit_pressed() -> void:
+	get_tree().quit()

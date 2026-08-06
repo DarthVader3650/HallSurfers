@@ -1,0 +1,15 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+*.translation
+
+# Cache de Godot 3
+.import/
+
+# Presets de exportación con claves o datos sensibles
+export_presets.cfg
+
+# Ejecutables compilados
+*.apk
+*.exe
+*.zip
