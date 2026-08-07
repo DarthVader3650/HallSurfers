@@ -2,6 +2,7 @@
 
 [ext_resource type="Shader" uid="uid://c07dcmaurjfu5" path="res://Material/main_menu.gdshader" id="1_0h2wq"]
 [ext_resource type="Theme" uid="uid://dm8yjxnftqa7k" path="res://Themes/theme.tres" id="1_wfiwe"]
+[ext_resource type="Script" uid="uid://cyw14catuneds" path="res://Scripts/menu.gd" id="2_4hkxj"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_wfiwe"]
 shader = ExtResource("1_0h2wq")
@@ -50,6 +51,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("1_wfiwe")
+script = ExtResource("2_4hkxj")
 
 [node name="Fondo" type="ColorRect" parent="." unique_id=671971984]
 material = SubResource("ShaderMaterial_wfiwe")
@@ -225,3 +227,5 @@ offset_top = 12.0
 offset_right = 391.0
 offset_bottom = 161.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_d0u6y")
+
+[connection signal="pressed" from="Panel/VBoxContainer/Start" to="." method="_on_start_pressed"]

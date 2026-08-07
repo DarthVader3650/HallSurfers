@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://cmyw8qs5plyh2"]
+
+[ext_resource type="Script" uid="uid://0r3wep5qhb2b" path="res://Scripts/player.gd" id="1_a02cp"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_yf5fn"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fo5ed"]
+albedo_color = Color(0.8034829, 0.70144117, 0.64887273, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_g4v7s"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_yf5fn"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8j60k"]
+albedo_color = Color(0.1808188, 0.6713287, 0.83784914, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_g4v7s"]
+
+[node name="World" type="Node3D" unique_id=1533165417]
+
+[node name="Suelo" type="StaticBody3D" parent="." unique_id=1972685876]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Suelo" unique_id=171844174]
+transform = Transform3D(5, 0, 0, 0, 1, 0, 0, 0, 100, 0, 0, 30)
+shape = SubResource("BoxShape3D_yf5fn")
+debug_color = Color(0, 0.5962427, 0.72302043, 0.41960785)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Suelo" unique_id=1656610355]
+transform = Transform3D(5, 0, 0, 0, 1, 0, 0, 0, 100, 0, 0, 30)
+material_override = SubResource("StandardMaterial3D_fo5ed")
+mesh = SubResource("BoxMesh_g4v7s")
+
+[node name="Player" type="CharacterBody3D" parent="." unique_id=353837723]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+script = ExtResource("1_a02cp")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Player" unique_id=1715084981]
+shape = SubResource("SphereShape3D_yf5fn")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Player" unique_id=1146151920]
+material_override = SubResource("StandardMaterial3D_8j60k")
+mesh = SubResource("SphereMesh_g4v7s")
+
+[node name="Camera3D" type="Camera3D" parent="Player" unique_id=479407721]
+transform = Transform3D(-1, -2.990035e-08, 8.2150535e-08, 0, 0.9396926, 0.34202012, -8.742278e-08, 0.34202012, -0.9396926, 0, 1.5, -2)
