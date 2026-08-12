@@ -1,0 +1,222 @@
+[gd_scene format=3 uid="uid://dclhfvxq2bliw"]
+
+[ext_resource type="FontFile" uid="uid://cdsle2tknjyts" path="res://Fonts/Lexend_deca_font/LexendDeca-VariableFont_wght.ttf" id="1_xjyqm"]
+[ext_resource type="Script" uid="uid://ci73ewroifrj4" path="res://Scripts/desafíos_window.gd" id="2_h0or2"]
+[ext_resource type="PackedScene" uid="uid://cggrjrw22oxra" path="res://UI/tarjeta_desafío.tscn" id="3_ssl33"]
+
+[sub_resource type="Theme" id="Theme_d0u6y"]
+Label/fonts/font = ExtResource("1_xjyqm")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g4v7s"]
+bg_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 16
+corner_radius_bottom_left = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yf5fn"]
+bg_color = Color(0.92941177, 0, 0.16470589, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_57qmd"]
+bg_color = Color(0.92156863, 0.7921569, 0, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_d0u6y"]
+bg_color = Color(0.05197096, 0.051970966, 0.051970914, 1)
+
+[node name="Desafíos" type="Control" unique_id=1174350107]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1.0
+offset_right = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_d0u6y")
+script = ExtResource("2_h0or2")
+tarjeta_scene = ExtResource("3_ssl33")
+
+[node name="Fondo" type="ColorRect" parent="." unique_id=107862363]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0.2901961, 0.6666667, 1)
+
+[node name="Fondo_2" type="Panel" parent="." unique_id=923310507]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -271.0
+offset_top = -40.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_g4v7s")
+
+[node name="button A" type="Panel" parent="." unique_id=773005456]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -257.0
+offset_top = -32.0
+offset_right = -229.0
+offset_bottom = -6.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_yf5fn")
+
+[node name="button B" type="Panel" parent="." unique_id=1680913639]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -124.0
+offset_top = -34.0
+offset_right = -96.0
+offset_bottom = -6.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_57qmd")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1217302325]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=923538191]
+layout_mode = 2
+
+[node name="Header" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1621642133]
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+size_flags_stretch_ratio = 0.0
+
+[node name="Título" type="Label" parent="MarginContainer/VBoxContainer/Header" unique_id=1859891466]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "  Desafíos 🏆"
+
+[node name="Control" type="Control" parent="MarginContainer/VBoxContainer/Header" unique_id=1637493925]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Progreso" type="Label" parent="MarginContainer/VBoxContainer/Header" unique_id=355540047]
+layout_mode = 2
+text = "Progreso Total:"
+
+[node name="ProgressBar" type="ProgressBar" parent="MarginContainer/VBoxContainer/Header" unique_id=116142971]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+value = 25.0
+
+[node name="MainContent" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=584754533]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="SideBar" type="VBoxContainer" parent="MarginContainer/VBoxContainer/MainContent" unique_id=504988197]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+
+[node name="Platino" type="HBoxContainer" parent="MarginContainer/VBoxContainer/MainContent/SideBar" unique_id=1765970305]
+custom_minimum_size = Vector2(0, 75)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/MainContent/SideBar/Platino" unique_id=253686654]
+layout_mode = 2
+theme_override_font_sizes/font_size = 25
+text = " 💎Platino 0/3"
+
+[node name="Oro" type="HBoxContainer" parent="MarginContainer/VBoxContainer/MainContent/SideBar" unique_id=1008237963]
+custom_minimum_size = Vector2(0, 75)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/MainContent/SideBar/Oro" unique_id=571638078]
+layout_mode = 2
+theme_override_font_sizes/font_size = 25
+text = " 🥇Oro 0/3"
+
+[node name="Plata" type="HBoxContainer" parent="MarginContainer/VBoxContainer/MainContent/SideBar" unique_id=1482115866]
+custom_minimum_size = Vector2(0, 75)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/MainContent/SideBar/Plata" unique_id=1320857208]
+layout_mode = 2
+theme_override_font_sizes/font_size = 25
+text = " 🥈Plata 0/3"
+
+[node name="Bronce" type="HBoxContainer" parent="MarginContainer/VBoxContainer/MainContent/SideBar" unique_id=1075916114]
+custom_minimum_size = Vector2(0, 75)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/MainContent/SideBar/Bronce" unique_id=171682852]
+layout_mode = 2
+theme_override_font_sizes/font_size = 25
+text = " 🥉Bronce 0/3"
+
+[node name="ScrollDesafíos" type="ScrollContainer" parent="MarginContainer/VBoxContainer/MainContent" unique_id=27725709]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="GridContainer" type="GridContainer" parent="MarginContainer/VBoxContainer/MainContent/ScrollDesafíos" unique_id=433565845]
+layout_mode = 2
+columns = 2
+
+[node name="BottomContent" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1281510060]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+
+[node name="Control" type="Control" parent="MarginContainer/VBoxContainer/BottomContent" unique_id=93808012]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/BottomContent" unique_id=1760937081]
+layout_mode = 2
+text = "A   Seleccionar"
+
+[node name="Control2" type="Control" parent="MarginContainer/VBoxContainer/BottomContent" unique_id=1945303526]
+custom_minimum_size = Vector2(10, 0)
+layout_mode = 2
+
+[node name="Label2" type="Label" parent="MarginContainer/VBoxContainer/BottomContent" unique_id=1203719589]
+layout_mode = 2
+text = "B   Seleccionar"
+
+[node name="Border" type="Panel" parent="." unique_id=1451789317]
+layout_mode = 0
+offset_top = 74.0
+offset_right = 1152.0
+offset_bottom = 77.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_d0u6y")
+
+[node name="Border2" type="Panel" parent="." unique_id=858854250]
+layout_mode = 1
+anchors_preset = 13
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -381.0
+offset_top = 74.0
+offset_right = -377.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_d0u6y")

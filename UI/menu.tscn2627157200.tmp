@@ -1,0 +1,233 @@
+[gd_scene format=3 uid="uid://b6jdoc6aktlm7"]
+
+[ext_resource type="Shader" uid="uid://c07dcmaurjfu5" path="res://Material/main_menu.gdshader" id="1_0h2wq"]
+[ext_resource type="Theme" uid="uid://dm8yjxnftqa7k" path="res://Themes/theme.tres" id="1_wfiwe"]
+[ext_resource type="Script" uid="uid://cyw14catuneds" path="res://Scripts/menu.gd" id="2_4hkxj"]
+[ext_resource type="Script" uid="uid://cfjk20q0olly2" path="res://Scripts/start_button.gd" id="4_qmqfe"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wfiwe"]
+shader = ExtResource("1_0h2wq")
+shader_parameter/color_izquierda = Color(0, 0.2901961, 0.6784314, 1)
+shader_parameter/color_derecha = Color(0.79607844, 0.42352942, 0.9019608, 1)
+shader_parameter/punto_inicio = 0.3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g4v7s"]
+bg_color = Color(0.9209748, 0.7934194, 0, 1)
+corner_radius_top_left = 100
+corner_radius_top_right = 100
+corner_radius_bottom_right = 100
+corner_radius_bottom_left = 100
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4hkxj"]
+bg_color = Color(0.9290366, 0, 0.16498947, 1)
+corner_radius_top_left = 1000
+corner_radius_top_right = 1000
+corner_radius_bottom_right = 1000
+corner_radius_bottom_left = 1000
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_57qmd"]
+bg_color = Color(0.7294118, 0.19607843, 0.41960785, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.827451, 0.24313726, 0.28235295, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_d0u6y"]
+bg_color = Color(0.18431373, 0.18431373, 0.18431373, 0.6509804)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[node name="Menu" type="Control" unique_id=934114919]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_wfiwe")
+script = ExtResource("2_4hkxj")
+
+[node name="Fondo" type="ColorRect" parent="." unique_id=671971984]
+material = SubResource("ShaderMaterial_wfiwe")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.5568628, 0.8666667, 0.85490197, 1)
+
+[node name="Panel" type="Panel" parent="." unique_id=1939390392]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -185.0
+offset_top = -59.5
+offset_right = 185.0
+offset_bottom = 221.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel" unique_id=2090178686]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="Start" type="Button" parent="Panel/VBoxContainer" unique_id=289564269]
+custom_minimum_size = Vector2(250, 60)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Niveles"
+script = ExtResource("4_qmqfe")
+
+[node name="Options" type="Button" parent="Panel/VBoxContainer" unique_id=1610980875]
+custom_minimum_size = Vector2(250, 60)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Marcadores"
+
+[node name="Quit" type="Button" parent="Panel/VBoxContainer" unique_id=1100526542]
+custom_minimum_size = Vector2(250, 60)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Tienda"
+
+[node name="Button" type="Button" parent="Panel/VBoxContainer" unique_id=955983916]
+custom_minimum_size = Vector2(250, 60)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Desafíos"
+
+[node name="Barra_controles" type="ColorRect" parent="." unique_id=186506894]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -576.0
+offset_top = -40.0
+offset_right = 576.0
+grow_horizontal = 2
+grow_vertical = 0
+color = Color(0, 0, 0, 1)
+
+[node name="Volver" type="Label" parent="Barra_controles" unique_id=1578255605]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -103.0
+offset_top = -11.5
+offset_right = -14.0
+offset_bottom = 11.5
+grow_horizontal = 0
+grow_vertical = 2
+text = "Volver"
+
+[node name="B-button" type="Panel" parent="Barra_controles/Volver" unique_id=615665397]
+layout_mode = 0
+offset_left = -29.0
+offset_top = -2.0
+offset_right = -4.0
+offset_bottom = 23.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_g4v7s")
+
+[node name="B" type="Label" parent="Barra_controles/Volver" unique_id=297007218]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -111.0
+offset_top = -13.5
+offset_right = -99.0
+offset_bottom = 9.5
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "B"
+
+[node name="Seleccionar2" type="Label" parent="Barra_controles" unique_id=285722280]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -229.0
+offset_top = -11.5
+offset_right = -140.0
+offset_bottom = 11.5
+grow_horizontal = 0
+grow_vertical = 2
+text = "Seleccionar"
+
+[node name="A-button" type="Panel" parent="Barra_controles/Seleccionar2" unique_id=1552318062]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -118.0
+offset_top = -13.0
+offset_right = -93.0
+offset_bottom = 12.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_4hkxj")
+
+[node name="A" type="Label" parent="Barra_controles/Seleccionar2" unique_id=1991863127]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -111.0
+offset_top = -13.5
+offset_right = -99.0
+offset_bottom = 9.5
+grow_horizontal = 0
+grow_vertical = 2
+text = "A"
+
+[node name="Panel de usuario" type="Panel" parent="." unique_id=1955926168]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -269.0
+offset_top = 10.0
+offset_right = -11.0
+offset_bottom = 159.0
+grow_horizontal = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_57qmd")
+
+[node name="Objetivos" type="Panel" parent="." unique_id=1953378491]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 12.0
+offset_right = 391.0
+offset_bottom = 161.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_d0u6y")
+
+[connection signal="pressed" from="Panel/VBoxContainer/Start" to="." method="_on_start_pressed"]
