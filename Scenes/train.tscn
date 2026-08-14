@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://dhshdu5sds2f5"]
+
+[ext_resource type="PackedScene" uid="uid://ckaoeypwjdk3c" path="res://train.glb" id="1_pkyfe"]
+
+[node name="train" unique_id=548875169 instance=ExtResource("1_pkyfe")]
