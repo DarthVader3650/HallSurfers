@@ -158,7 +158,6 @@ offset_right = 421.0
 offset_bottom = 285.0
 grow_horizontal = 2
 grow_vertical = 2
-item_count = 1
 max_columns = 3
 same_column_width = true
 

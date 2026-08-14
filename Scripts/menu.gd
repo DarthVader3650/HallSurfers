@@ -12,6 +12,9 @@ func _on_marcadores_pressed() -> void:
 
 func _on_desafíos_pressed() -> void:
 	get_tree().change_scene_to_file("res://UI/desafíos.tscn")
+
+func _on_tienda_pressed() -> void:
+	get_tree().change_scene_to_file("res://UI/tienda.tscn")
 	
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("volver"):

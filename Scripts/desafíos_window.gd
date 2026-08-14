@@ -2,7 +2,7 @@ extends Control
 
 @export var tarjeta_scene: PackedScene
 
-@onready var grid_container: GridContainer = $MarginContainer/VBoxContainer/MainContent/ScrollDesafíos/GridContainer
+@onready var desafios_container: GridContainer = %DesafiosContainer
 
 var mis_desafios = [
 	{
@@ -22,7 +22,7 @@ var mis_desafios = [
 	{
 		"id": "desafio_03",
 		"titulo": "Invencible",
-		"descripcion": "Pasa el juego sin morir",
+		"descripcion": "Pasa el juego sin perder",
 		"categoria": "platino",
 		"completado": false
 	}
@@ -38,7 +38,7 @@ func _unhandled_input(event: InputEvent) -> void:
 func generar_lista_ui() -> void:
 	for datos in mis_desafios:
 		var nueva_tarjeta = tarjeta_scene.instantiate()
-		grid_container.add_child(nueva_tarjeta)
+		desafios_container.add_child(nueva_tarjeta)
 		nueva_tarjeta.setup_desafio(datos)
 		nueva_tarjeta.pressed.connect(_on_tarjeta_presionada.bind(datos))
 

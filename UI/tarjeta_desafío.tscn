@@ -3,14 +3,14 @@
 [ext_resource type="Script" uid="uid://yvh4q000m4t6" path="res://Scripts/desafío.gd" id="1_77olc"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_m83aj"]
-bg_color = Color(0.51295733, 0.35685217, 0.7263661, 0.47058824)
+bg_color = Color(0.4530015, 0.4442176, 0.49080998, 0.47058824)
 corner_radius_top_left = 16
 corner_radius_top_right = 16
 corner_radius_bottom_right = 16
 corner_radius_bottom_left = 16
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qmqfe"]
-bg_color = Color(0.3542494, 0.16421235, 0.63966495, 1)
+bg_color = Color(0.24313726, 0.27450982, 0.5372549, 1)
 corner_radius_top_left = 16
 corner_radius_top_right = 16
 corner_radius_bottom_right = 16
@@ -44,6 +44,7 @@ layout_mode = 2
 
 [node name="Ícono" type="TextureRect" parent="MarginContainer/HBoxContainer" unique_id=600908890]
 layout_mode = 2
+expand_mode = 3
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer" unique_id=514970803]
 layout_mode = 2

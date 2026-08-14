@@ -27,7 +27,35 @@ corner_radius_bottom_right = 16
 corner_radius_bottom_left = 16
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_d0u6y"]
-bg_color = Color(0.05197096, 0.051970966, 0.051970914, 1)
+bg_color = Color(0.050980393, 0.050980393, 0.050980393, 0.3529412)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3gngh"]
+bg_color = Color(0.4769655, 0.59951115, 0.83553904, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fcnqv"]
+bg_color = Color(0.6783198, 0.5980212, 0.28328452, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7numd"]
+bg_color = Color(0.73300546, 0.73300546, 0.7330052, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_p1u0y"]
+bg_color = Color(0.6026932, 0.38124362, 0.26433498, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
 
 [node name="Desafíos" type="Control" unique_id=1174350107]
 layout_mode = 3
@@ -104,6 +132,7 @@ grow_vertical = 2
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=923538191]
 layout_mode = 2
+theme_override_constants/separation = 0
 
 [node name="Header" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1621642133]
 custom_minimum_size = Vector2(0, 80)
@@ -129,94 +158,129 @@ size_flags_horizontal = 3
 size_flags_vertical = 4
 value = 25.0
 
+[node name="Border" type="Panel" parent="MarginContainer/VBoxContainer" unique_id=1451789317]
+custom_minimum_size = Vector2(0, 3)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_d0u6y")
+
 [node name="MainContent" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=584754533]
 layout_mode = 2
 size_flags_vertical = 3
+theme_override_constants/separation = 0
 
-[node name="SideBar" type="VBoxContainer" parent="MarginContainer/VBoxContainer/MainContent" unique_id=504988197]
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/MainContent" unique_id=1285689396]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="SideBar" type="VBoxContainer" parent="MarginContainer/VBoxContainer/MainContent/MarginContainer" unique_id=504988197]
 custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
+theme_override_constants/separation = 10
 
-[node name="Platino" type="HBoxContainer" parent="MarginContainer/VBoxContainer/MainContent/SideBar" unique_id=1765970305]
+[node name="PCPlatino" type="PanelContainer" parent="MarginContainer/VBoxContainer/MainContent/MarginContainer/SideBar" unique_id=449135794]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_3gngh")
+
+[node name="Platino" type="HBoxContainer" parent="MarginContainer/VBoxContainer/MainContent/MarginContainer/SideBar/PCPlatino" unique_id=1765970305]
 custom_minimum_size = Vector2(0, 75)
 layout_mode = 2
 
-[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/MainContent/SideBar/Platino" unique_id=253686654]
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/MainContent/MarginContainer/SideBar/PCPlatino/Platino" unique_id=253686654]
 layout_mode = 2
 theme_override_font_sizes/font_size = 25
 text = " 💎Platino 0/3"
 
-[node name="Oro" type="HBoxContainer" parent="MarginContainer/VBoxContainer/MainContent/SideBar" unique_id=1008237963]
+[node name="PCOro" type="PanelContainer" parent="MarginContainer/VBoxContainer/MainContent/MarginContainer/SideBar" unique_id=474353643]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_fcnqv")
+
+[node name="Oro" type="HBoxContainer" parent="MarginContainer/VBoxContainer/MainContent/MarginContainer/SideBar/PCOro" unique_id=1008237963]
 custom_minimum_size = Vector2(0, 75)
 layout_mode = 2
 
-[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/MainContent/SideBar/Oro" unique_id=571638078]
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/MainContent/MarginContainer/SideBar/PCOro/Oro" unique_id=571638078]
 layout_mode = 2
 theme_override_font_sizes/font_size = 25
 text = " 🥇Oro 0/3"
 
-[node name="Plata" type="HBoxContainer" parent="MarginContainer/VBoxContainer/MainContent/SideBar" unique_id=1482115866]
+[node name="PCPlata" type="PanelContainer" parent="MarginContainer/VBoxContainer/MainContent/MarginContainer/SideBar" unique_id=25409698]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_7numd")
+
+[node name="Plata" type="HBoxContainer" parent="MarginContainer/VBoxContainer/MainContent/MarginContainer/SideBar/PCPlata" unique_id=1482115866]
 custom_minimum_size = Vector2(0, 75)
 layout_mode = 2
 
-[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/MainContent/SideBar/Plata" unique_id=1320857208]
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/MainContent/MarginContainer/SideBar/PCPlata/Plata" unique_id=1320857208]
 layout_mode = 2
 theme_override_font_sizes/font_size = 25
 text = " 🥈Plata 0/3"
 
-[node name="Bronce" type="HBoxContainer" parent="MarginContainer/VBoxContainer/MainContent/SideBar" unique_id=1075916114]
+[node name="PCBronce" type="PanelContainer" parent="MarginContainer/VBoxContainer/MainContent/MarginContainer/SideBar" unique_id=816225246]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_p1u0y")
+
+[node name="Bronce" type="HBoxContainer" parent="MarginContainer/VBoxContainer/MainContent/MarginContainer/SideBar/PCBronce" unique_id=1075916114]
 custom_minimum_size = Vector2(0, 75)
 layout_mode = 2
 
-[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/MainContent/SideBar/Bronce" unique_id=171682852]
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/MainContent/MarginContainer/SideBar/PCBronce/Bronce" unique_id=171682852]
 layout_mode = 2
 theme_override_font_sizes/font_size = 25
 text = " 🥉Bronce 0/3"
 
-[node name="ScrollDesafíos" type="ScrollContainer" parent="MarginContainer/VBoxContainer/MainContent" unique_id=27725709]
+[node name="Border2" type="Panel" parent="MarginContainer/VBoxContainer/MainContent" unique_id=858854250]
+custom_minimum_size = Vector2(3, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_d0u6y")
+
+[node name="MarginContainer2" type="MarginContainer" parent="MarginContainer/VBoxContainer/MainContent" unique_id=1381552592]
+custom_maximum_size = Vector2(-1, 520)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="ScrollDesafíos" type="ScrollContainer" parent="MarginContainer/VBoxContainer/MainContent/MarginContainer2" unique_id=27725709]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="GridContainer" type="GridContainer" parent="MarginContainer/VBoxContainer/MainContent/ScrollDesafíos" unique_id=433565845]
+[node name="DesafiosContainer" type="GridContainer" parent="MarginContainer/VBoxContainer/MainContent/MarginContainer2/ScrollDesafíos" unique_id=433565845]
+unique_name_in_owner = true
 layout_mode = 2
 columns = 2
 
-[node name="BottomContent" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1281510060]
-custom_minimum_size = Vector2(0, 40)
-layout_mode = 2
-
-[node name="Control" type="Control" parent="MarginContainer/VBoxContainer/BottomContent" unique_id=93808012]
-layout_mode = 2
-size_flags_horizontal = 3
-
-[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/BottomContent" unique_id=1760937081]
-layout_mode = 2
+[node name="A-Button" type="Label" parent="." unique_id=688670356]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -248.0
+offset_top = -30.0
+offset_right = -133.0
+offset_bottom = -10.0
+grow_horizontal = 0
+grow_vertical = 0
 text = "A   Seleccionar"
 
-[node name="Control2" type="Control" parent="MarginContainer/VBoxContainer/BottomContent" unique_id=1945303526]
-custom_minimum_size = Vector2(10, 0)
-layout_mode = 2
-
-[node name="Label2" type="Label" parent="MarginContainer/VBoxContainer/BottomContent" unique_id=1203719589]
-layout_mode = 2
-text = "B   Seleccionar"
-
-[node name="Border" type="Panel" parent="." unique_id=1451789317]
-layout_mode = 0
-offset_top = 74.0
-offset_right = 1152.0
-offset_bottom = 77.0
-theme_override_styles/panel = SubResource("StyleBoxFlat_d0u6y")
-
-[node name="Border2" type="Panel" parent="." unique_id=858854250]
+[node name="B-Button" type="Label" parent="." unique_id=316873590]
 layout_mode = 1
-anchors_preset = 13
-anchor_left = 0.5
-anchor_right = 0.5
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -381.0
-offset_top = 74.0
-offset_right = -377.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_d0u6y")
+offset_left = -115.0
+offset_top = -30.0
+offset_right = -41.0
+offset_bottom = -10.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "B   Volver"

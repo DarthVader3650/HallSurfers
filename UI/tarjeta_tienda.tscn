@@ -1,0 +1,66 @@
+[gd_scene format=3 uid="uid://dyxw842qwkw8s"]
+
+[ext_resource type="Texture2D" uid="uid://bh1byf0odu58h" path="res://icon.svg" id="1_mwoat"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g4v7s"]
+bg_color = Color(0.6, 0.6, 0.6, 0.50980395)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.23934713, 0.23934713, 0.23934713, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yf5fn"]
+bg_color = Color(0.24313726, 0.27450982, 0.5372549, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.34327602, 0.4583199, 0.91919756, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[node name="tarjeta_tienda" type="Button" unique_id=1588210136]
+custom_minimum_size = Vector2(200, 200)
+offset_right = 8.0
+offset_bottom = 8.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_g4v7s")
+theme_override_styles/focus = SubResource("StyleBoxFlat_yf5fn")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=46641688]
+custom_minimum_size = Vector2(160, 160)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1695795845]
+layout_mode = 2
+
+[node name="Ícono" type="TextureRect" parent="MarginContainer/VBoxContainer" unique_id=1059970777]
+custom_maximum_size = Vector2(90, 90)
+layout_mode = 2
+size_flags_horizontal = 4
+texture = ExtResource("1_mwoat")
+
+[node name="Descripción" type="Label" parent="MarginContainer/VBoxContainer" unique_id=455176024]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="Precio" type="Label" parent="MarginContainer/VBoxContainer" unique_id=750408481]
+layout_mode = 2
+size_flags_horizontal = 4

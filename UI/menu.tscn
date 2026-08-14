@@ -232,4 +232,5 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_d0u6y")
 
 [connection signal="pressed" from="Panel/VBoxContainer/Start" to="." method="_on_start_pressed"]
 [connection signal="pressed" from="Panel/VBoxContainer/Marcadores" to="." method="_on_marcadores_pressed"]
+[connection signal="pressed" from="Panel/VBoxContainer/Tienda" to="." method="_on_tienda_pressed"]
 [connection signal="pressed" from="Panel/VBoxContainer/Desafíos" to="." method="_on_desafíos_pressed"]
