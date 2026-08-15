@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://be7ghgdsmpmtn"]
+
+[ext_resource type="Script" uid="uid://bq5b66mijpjq" path="res://Scripts/menu_pausa.gd" id="1_ig77w"]
+[ext_resource type="Script" uid="uid://cfjk20q0olly2" path="res://Scripts/start_button.gd" id="2_3kej5"]
+
+[node name="CanvasLayer" type="CanvasLayer" unique_id=667281969]
+process_mode = 3
+script = ExtResource("1_ig77w")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=706273347]
+custom_minimum_size = Vector2(300, 1)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -4.0
+offset_top = -4.0
+offset_right = 4.0
+offset_bottom = 4.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="resume" type="Button" parent="VBoxContainer" unique_id=23630474]
+layout_mode = 2
+size_flags_vertical = 4
+text = "Reanudar"
+script = ExtResource("2_3kej5")
+
+[node name="restart" type="Button" parent="VBoxContainer" unique_id=2016280488]
+layout_mode = 2
+text = "Reiniciar"
+
+[node name="menu" type="Button" parent="VBoxContainer" unique_id=226965600]
+layout_mode = 2
+text = "Volver al menú"
+
+[node name="quit" type="Button" parent="VBoxContainer" unique_id=1274216099]
+layout_mode = 2
+text = "Salir del juego"
+
+[connection signal="pressed" from="VBoxContainer/resume" to="." method="_on_resume_pressed"]
+[connection signal="pressed" from="VBoxContainer/restart" to="." method="_on_restart_pressed"]
+[connection signal="pressed" from="VBoxContainer/menu" to="." method="_on_menu_pressed"]
+[connection signal="pressed" from="VBoxContainer/quit" to="." method="_on_quit_pressed"]

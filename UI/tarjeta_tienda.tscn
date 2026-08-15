@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://dyxw842qwkw8s"]
 
+[ext_resource type="Script" uid="uid://dyc4lwpjkntvm" path="res://Scripts/tarjeta_tienda.gd" id="1_hqguy"]
 [ext_resource type="Texture2D" uid="uid://bh1byf0odu58h" path="res://icon.svg" id="1_mwoat"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g4v7s"]
@@ -32,6 +33,7 @@ offset_right = 8.0
 offset_bottom = 8.0
 theme_override_styles/normal = SubResource("StyleBoxFlat_g4v7s")
 theme_override_styles/focus = SubResource("StyleBoxFlat_yf5fn")
+script = ExtResource("1_hqguy")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=46641688]
 custom_minimum_size = Vector2(160, 160)

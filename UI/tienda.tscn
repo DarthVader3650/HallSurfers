@@ -2,6 +2,8 @@
 
 [ext_resource type="FontFile" uid="uid://cdsle2tknjyts" path="res://Fonts/Lexend_deca_font/LexendDeca-VariableFont_wght.ttf" id="1_mfas7"]
 [ext_resource type="Script" uid="uid://duoe6kocf6xhm" path="res://Scripts/tienda.gd" id="2_afyrj"]
+[ext_resource type="PackedScene" uid="uid://dyxw842qwkw8s" path="res://UI/tarjeta_tienda.tscn" id="3_xv7ht"]
+[ext_resource type="Script" uid="uid://cfjk20q0olly2" path="res://Scripts/start_button.gd" id="4_8y1kv"]
 
 [sub_resource type="Theme" id="Theme_g4v7s"]
 Label/fonts/font = ExtResource("1_mfas7")
@@ -72,6 +74,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = SubResource("Theme_g4v7s")
 script = ExtResource("2_afyrj")
+tarjetas_tienda = ExtResource("3_xv7ht")
 
 [node name="Fondo" type="ColorRect" parent="." unique_id=912148431]
 layout_mode = 1
@@ -197,20 +200,27 @@ text = "Categorías:"
 [node name="Skins" type="Button" parent="MarginContainer/VBoxContainer/MainContent/MarginContainer/VBoxContainer" unique_id=1861572390]
 custom_minimum_size = Vector2(0, 75)
 layout_mode = 2
+theme_override_font_sizes/font_size = 26
 theme_override_styles/normal = SubResource("StyleBoxFlat_57qmd")
 theme_override_styles/focus = SubResource("StyleBoxFlat_d0u6y")
+text = "Skins"
+script = ExtResource("4_8y1kv")
 
 [node name="Banners" type="Button" parent="MarginContainer/VBoxContainer/MainContent/MarginContainer/VBoxContainer" unique_id=877195831]
 custom_minimum_size = Vector2(0, 75)
 layout_mode = 2
+theme_override_font_sizes/font_size = 26
 theme_override_styles/normal = SubResource("StyleBoxFlat_57qmd")
 theme_override_styles/focus = SubResource("StyleBoxFlat_d0u6y")
+text = "Banners"
 
 [node name="Otros" type="Button" parent="MarginContainer/VBoxContainer/MainContent/MarginContainer/VBoxContainer" unique_id=1164080995]
 custom_minimum_size = Vector2(0, 75)
 layout_mode = 2
+theme_override_font_sizes/font_size = 26
 theme_override_styles/normal = SubResource("StyleBoxFlat_57qmd")
 theme_override_styles/focus = SubResource("StyleBoxFlat_d0u6y")
+text = "Otros"
 
 [node name="Border2" type="Panel" parent="MarginContainer/VBoxContainer/MainContent" unique_id=1858506297]
 custom_minimum_size = Vector2(3, 0)
@@ -231,7 +241,7 @@ layout_mode = 2
 
 [node name="GridContainer" type="GridContainer" parent="MarginContainer/VBoxContainer/MainContent/MarginContainer2/ScrollContainer" unique_id=1893480372]
 layout_mode = 2
-columns = 2
+columns = 4
 
 [node name="A-Button" type="Label" parent="." unique_id=234997441]
 layout_mode = 1
