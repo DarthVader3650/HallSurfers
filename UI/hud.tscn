@@ -1,0 +1,99 @@
+[gd_scene format=3 uid="uid://1w1kuyq6vy5f"]
+
+[ext_resource type="FontFile" uid="uid://deab1evts1e1a" path="res://Fonts/Space_Grotesk_font/static/SpaceGrotesk-Bold.ttf" id="1_ne75i"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yf5fn"]
+bg_color = Color(0.4, 0.5529412, 0.8862745, 0.8039216)
+corner_radius_top_left = 10
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_57qmd"]
+bg_color = Color(0.6745098, 0.60784316, 0.14509805, 0.8039216)
+corner_radius_top_left = 10
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_d0u6y"]
+bg_color = Color(0.6, 0.6, 0.6, 0.8039216)
+corner_radius_top_left = 20
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 20
+
+[node name="CanvasLayer" type="CanvasLayer" unique_id=1894949360]
+
+[node name="Panel" type="Panel" parent="." unique_id=63002720]
+offset_left = 10.0
+offset_top = 10.0
+offset_right = 299.0
+offset_bottom = 56.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_yf5fn")
+
+[node name="Panel2" type="Panel" parent="." unique_id=1160057301]
+offset_left = 10.0
+offset_top = 59.0
+offset_right = 230.0
+offset_bottom = 105.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_57qmd")
+
+[node name="Panel3" type="Panel" parent="." unique_id=133781099]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -393.0
+offset_top = 11.0
+offset_right = -15.0
+offset_bottom = 57.0
+grow_horizontal = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_d0u6y")
+
+[node name="VBoxContainer" type="MarginContainer" parent="." unique_id=524178858]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_top = 15
+theme_override_constants/margin_right = 15
+theme_override_constants/margin_bottom = 15
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=226752266]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/HBoxContainer" unique_id=406239281]
+custom_minimum_size = Vector2(500, 0)
+custom_maximum_size = Vector2(500, 150)
+layout_mode = 2
+
+[node name="Puntuación" type="Label" parent="VBoxContainer/HBoxContainer/VBoxContainer" unique_id=1927053193]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_ne75i")
+theme_override_font_sizes/font_size = 32
+text = "Puntuación: 0"
+
+[node name="Monedas" type="Label" parent="VBoxContainer/HBoxContainer/VBoxContainer" unique_id=37899927]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_ne75i")
+theme_override_font_sizes/font_size = 32
+text = "Monedas: 0"
+
+[node name="Control" type="Control" parent="VBoxContainer/HBoxContainer" unique_id=1919481065]
+custom_minimum_size = Vector2(250, 0)
+custom_maximum_size = Vector2(250, 150)
+layout_mode = 2
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="VBoxContainer/HBoxContainer" unique_id=142926048]
+custom_minimum_size = Vector2(500, 0)
+custom_maximum_size = Vector2(350, 150)
+layout_mode = 2
+
+[node name="Distancia" type="Label" parent="VBoxContainer/HBoxContainer/VBoxContainer2" unique_id=918953552]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_fonts/font = ExtResource("1_ne75i")
+theme_override_font_sizes/font_size = 32
+text = "Distancia: 0 m"

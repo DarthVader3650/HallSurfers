@@ -1,9 +1,12 @@
 [gd_scene format=3 uid="uid://cmyw8qs5plyh2"]
 
+[ext_resource type="Script" uid="uid://ddffaaohnxqdi" path="res://Scripts/world.gd" id="1_5ukr8"]
 [ext_resource type="PackedScene" uid="uid://ds05a37p57ur5" path="res://Scenes/player.tscn" id="2_5a7ea"]
 [ext_resource type="PackedScene" uid="uid://dx0tqswlfavi0" path="res://Scenes/coin.tscn" id="2_go701"]
+[ext_resource type="PackedScene" uid="uid://da02i2xbylrko" path="res://Scenes/suelo.tscn" id="2_o06y3"]
 [ext_resource type="MeshLibrary" uid="uid://ib8tsjg65p4i" path="res://partes_suelo.tres" id="3_5a7ea"]
 [ext_resource type="PackedScene" uid="uid://be7ghgdsmpmtn" path="res://UI/menu_pausa.tscn" id="4_8j60k"]
+[ext_resource type="PackedScene" uid="uid://1w1kuyq6vy5f" path="res://UI/hud.tscn" id="5_fo5ed"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_a02cp"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -18,13 +21,8 @@ sky = SubResource("Sky_go701")
 glow_enabled = true
 volumetric_fog_length = 10.0
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_yf5fn"]
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fo5ed"]
-
-[sub_resource type="BoxMesh" id="BoxMesh_g4v7s"]
-
 [node name="World" type="Node3D" unique_id=1533165417]
+script = ExtResource("1_5ukr8")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1864616713]
 environment = SubResource("Environment_5a7ea")
@@ -33,24 +31,14 @@ environment = SubResource("Environment_5a7ea")
 transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
 shadow_enabled = true
 
-[node name="Suelo" type="StaticBody3D" parent="." unique_id=1972685876]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, -72.717)
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Suelo" unique_id=171844174]
-transform = Transform3D(7, 0, 0, 0, 1, 0, 0, 0, 100, 0, 0, 30)
-shape = SubResource("BoxShape3D_yf5fn")
-debug_color = Color(0, 0.5962427, 0.72302043, 0.41960785)
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Suelo" unique_id=1656610355]
-transform = Transform3D(7, 0, 0, 0, 1, 0, 0, 0, 100, 0, 0, 30)
-material_override = SubResource("StandardMaterial3D_fo5ed")
-mesh = SubResource("BoxMesh_g4v7s")
+[node name="Suelo" parent="." unique_id=366763795 instance=ExtResource("2_o06y3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, -48.926)
 
 [node name="Coin" parent="." unique_id=1755811919 instance=ExtResource("2_go701")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.5, -3)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4978333, 0.5, -14.347187)
 
 [node name="Player" parent="." unique_id=651563679 instance=ExtResource("2_5a7ea")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
 
 [node name="Camera3D" type="Camera3D" parent="Player" unique_id=252763924]
 transform = Transform3D(1, 0, 0, 0, 0.93969256, 0.3420201, 0, -0.3420201, 0.93969256, 0, 1.5, 2)
@@ -58,9 +46,12 @@ transform = Transform3D(1, 0, 0, 0, 0.93969256, 0.3420201, 0, -0.3420201, 0.9396
 [node name="GridMap" type="GridMap" parent="." unique_id=1077832041]
 mesh_library = ExtResource("3_5a7ea")
 cell_size = Vector3(1, 1, 1)
+cell_center_x = false
 data = {
-"cells": PackedInt32Array(5, 65532, 3, 5, 65531, 3, 5, 65530, 3, 5, 65529, 3, 6, 65529, 3, 6, 65530, 3, 7, 65530, 3, 6, 65531, 3, 7, 65531, 3, 7, 65532, 3, 6, 65532, 3, 8, 65532, 3, 9, 65532, 3, 9, 65531, 3, 8, 65531, 3, 8, 65530, 3, 8, 65529, 3, 8, 65528, 3, 7, 65529, 3, 9, 65529, 3, 9, 65530, 3, 9, 65528, 3, 7, 65528, 3, 7, 65527, 3, 6, 65527, 3, 5, 65527, 3, 5, 65528, 3, 6, 65526, 3, 7, 65526, 3, 8, 65526, 3, 9, 65526, 3, 9, 65527, 3, 8, 65527, 3, 6, 65528, 3, 5, 65526, 3)
+"cells": PackedInt32Array(65533, 65471, 4, 0, 65517, 4, 3, 65496, 4, 0, 65495, 4, 65533, 65509, 4, 3, 65475, 4, 3, 65499, 4, 3, 65514, 4, 3, 65508, 4, 0, 65509, 4)
 }
-metadata/_editor_floor_ = Vector3(0, 1, 0)
+metadata/_editor_floor_ = Vector3(0, 0, 0)
+
+[node name="CanvasLayer2" parent="." unique_id=1894949360 instance=ExtResource("5_fo5ed")]
 
 [node name="CanvasLayer" parent="." unique_id=667281969 instance=ExtResource("4_8j60k")]

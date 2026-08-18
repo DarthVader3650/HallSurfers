@@ -4,6 +4,7 @@ extends CanvasLayer
 @onready var restart: Button = $VBoxContainer/restart
 @onready var menu: Button = $VBoxContainer/menu
 @onready var quit: Button = $VBoxContainer/quit
+@onready var canvas_layer_2: CanvasLayer = $"../CanvasLayer2"
 
 func _ready() -> void:
 	hide()

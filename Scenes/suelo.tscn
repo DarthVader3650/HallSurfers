@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://da02i2xbylrko"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_g4v7s"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_57qmd"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_yf5fn"]
+
+[node name="StaticBody3D" type="StaticBody3D" unique_id=366763795]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=283908279]
+transform = Transform3D(10, 0, 0, 0, 1, 0, 0, 0, 100, 0, 0, 0)
+shape = SubResource("BoxShape3D_g4v7s")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1628234404]
+transform = Transform3D(10, 0, 0, 0, 1, 0, 0, 0, 100, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_57qmd")
+mesh = SubResource("BoxMesh_yf5fn")
