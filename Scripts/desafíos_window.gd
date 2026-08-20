@@ -40,7 +40,3 @@ func generar_lista_ui() -> void:
 		var nueva_tarjeta = tarjeta_scene.instantiate()
 		desafios_container.add_child(nueva_tarjeta)
 		nueva_tarjeta.setup_desafio(datos)
-		nueva_tarjeta.pressed.connect(_on_tarjeta_presionada.bind(datos))
-
-func _on_tarjeta_presionada(datos_desafio: Dictionary) -> void:
-	print("El jugador seleccionó el desafío: ", datos_desafio["titulo"])

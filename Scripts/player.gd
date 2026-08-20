@@ -1,6 +1,6 @@
 extends CharacterBody3D
 
-const forward_speed = 5.0
+const forward_speed = 10.0
 const jump_velocity = 4.5
 const dash_distance = 3
 const dash_speed = 15.0
@@ -8,7 +8,6 @@ var gravity = ProjectSettings.get_setting("physics/3d/default_gravity")
 var posicion = 0.5
 
 @onready var grid_map: GridMap = $"../GridMap"
-@onready var suelo: StaticBody3D = $"../Suelo"
 
 var ultimo_z_limpiado: int = 0
 var carriles: Array[int] = [-3, 0, 3]
@@ -26,8 +25,11 @@ func _physics_process(delta):
 		velocity.y = jump_velocity
 	
 	velocity.z = -forward_speed
+	velocity.x = 0
 	
-	var input_dir := Input.get_vector("move_left", "move_right", "move_forward", "move_back")
+	move_and_slide()
+	
+	# var input_dir := Input.get_vector("move_left", "move_right", "move_forward", "move_back")
 	# var direction := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
 	
 	if Input.is_action_just_pressed("move_left"):
@@ -37,7 +39,6 @@ func _physics_process(delta):
 	posicion = clamp(posicion, -dash_distance, dash_distance)
 	position.x = move_toward(position.x, posicion, dash_speed * delta)
 	
-	move_and_slide()
 	limpiar_bloques_pasados()
 
 func limpiar_bloques_pasados() -> void:

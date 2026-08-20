@@ -1,0 +1,61 @@
+[gd_scene format=3 uid="uid://wtqgpqxt3wx4"]
+
+[ext_resource type="PackedScene" uid="uid://bqm5vof0jsjmf" path="res://train_2.glb" id="1_qeelb"]
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_vilf6"]
+points = PackedVector3Array(-0.18706422, -0.18702792, 0.9122012, 0.49419978, 0.49419978, 0.5, 0.3041924, -0.48847935, -0.5113278, -0.5, 0.4968444, -0.49535593, -0.5, -0.5, -0.49535593, 0.49419978, -0.49735537, 0.5, 0.5, 0.5, -0.49970508, -0.49711636, 0.49396077, 0.5, -0.49711636, -0.49711636, 0.5, 0.18469086, 0.1846544, 0.9151471, 0.4968444, -0.5, -0.49521714, 0.18391763, -0.18703692, 0.9122351, -0.18706422, 0.18387233, 0.9122012, 0.22597606, 0.22593153, 0.8639021, 0.27705473, 0.5, -0.49984476)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_hvsm8"]
+points = PackedVector3Array(-0.5, -0.5, -0.5, 0.5, 0.5, 0.5, 0.5, -0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, -0.5, -0.5, -0.5, -0.5, 0.5, -0.5, 0.5, -0.5)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_x35nf"]
+points = PackedVector3Array(-0.3378827, -0.33788213, -0.4915699, 0.50793344, 0.50793654, 0.50793654, 0.49062967, 0.4906327, -0.06118501, 0.49999693, -0.5, 0.5, -0.5, 0.49999997, 0.49999997, -0.5, -0.49999997, 0.49999997, 0.44771397, -0.44771683, -0.3550591, -0.44771692, 0.4477167, -0.355059, 0.33787984, 0.3378824, -0.49157026, -0.49061966, -0.49061963, -0.06127943, 0.33787984, -0.3378824, -0.49157026, -0.3378827, 0.33788213, -0.4915699, 0.44771397, 0.44771683, -0.3550591, -0.44771692, -0.4477167, -0.355059, 0.49062967, -0.4906327, -0.06118501, -0.49061966, 0.49061963, -0.06127943, 0.4608693, 0.46087223, -0.2765426, -0.46087226, -0.46087208, -0.2765425, 0.4608693, -0.46087223, -0.2765426, -0.46087226, 0.46087208, -0.2765425)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_crjtv"]
+points = PackedVector3Array(-0.5, -0.5, -0.5, 0.5, 0.5, 0.5, 0.5, -0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, -0.5, -0.5, -0.5, -0.5, 0.5, -0.5, 0.5, -0.5)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_3evy4"]
+points = PackedVector3Array(-0.4999208, -0.4848931, -0.5, 0.4999784, 1.454311, 0.5, 0.5, 1.454353, -0.48414865, -0.4999208, 1.4850919, -0.5, -0.4840494, 1.454311, 0.5, 0.4999784, -0.4541122, 0.5, 0.5, -0.45415407, -0.48414865, -0.4840494, -0.4541122, 0.5)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_2w42p"]
+points = PackedVector3Array(-0.5, -0.5, -0.5, 0.50793654, 0.50793654, -0.4761159, 0.50793654, -0.4761159, 0.50793654, -0.50793654, 0.50793654, -0.4761159, -0.50793654, -0.4761159, 0.50793654, 0.5, -0.5, -0.5, 0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_llqqy"]
+points = PackedVector3Array(-0.49990207, 1.4850919, -0.5, 0.47206074, 0.5279391, 0.47206092, -0.49990207, -0.4848931, -0.5, -0.51577353, -0.51567423, 0.53174603, 0.5, -0.454118, -0.48413002, 0.53173983, 1.5158731, -0.45219144, 0.53173983, -0.51567423, 0.53174603, -0.45609444, 0.5279391, 0.47206092, -0.51577353, 1.5158731, -0.45219144, 0.5, 1.4543169, -0.48413002)
+
+[node name="train_2" unique_id=858042217 instance=ExtResource("1_qeelb")]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Cube" parent_id_path=PackedInt32Array(1621836687) index="0" unique_id=1118032724]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cube/StaticBody3D" index="0" unique_id=1229015507]
+shape = SubResource("ConvexPolygonShape3D_vilf6")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Cube_001" parent_id_path=PackedInt32Array(1685596589) index="0" unique_id=967066763]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cube_001/StaticBody3D" index="0" unique_id=1929690115]
+shape = SubResource("ConvexPolygonShape3D_hvsm8")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Cube_002" parent_id_path=PackedInt32Array(1451075362) index="0" unique_id=73863475]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cube_002/StaticBody3D" index="0" unique_id=458666961]
+shape = SubResource("ConvexPolygonShape3D_x35nf")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Cube_003" parent_id_path=PackedInt32Array(1009192177) index="0" unique_id=313265483]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cube_003/StaticBody3D" index="0" unique_id=1692388597]
+shape = SubResource("ConvexPolygonShape3D_crjtv")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Cube_004" parent_id_path=PackedInt32Array(1750918043) index="0" unique_id=1089305145]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cube_004/StaticBody3D" index="0" unique_id=772022143]
+shape = SubResource("ConvexPolygonShape3D_3evy4")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Cube_005" parent_id_path=PackedInt32Array(1974266594) index="0" unique_id=285815020]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cube_005/StaticBody3D" index="0" unique_id=2135265481]
+shape = SubResource("ConvexPolygonShape3D_2w42p")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Cube_006" parent_id_path=PackedInt32Array(1583502048) index="0" unique_id=798747127]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cube_006/StaticBody3D" index="0" unique_id=1608486142]
+shape = SubResource("ConvexPolygonShape3D_llqqy")

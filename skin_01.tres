@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="SkinData" format=3 uid="uid://bcwsgproggrig"]
+
+[ext_resource type="Script" uid="uid://doub04qcshmek" path="res://Scripts/skin_data.gd" id="1_toc88"]
+
+[resource]
+script = ExtResource("1_toc88")
+id = 1
+precio = 900
+descripcion = "Hola"
+metadata/_custom_type_script = "uid://doub04qcshmek"

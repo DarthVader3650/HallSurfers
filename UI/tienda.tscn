@@ -4,6 +4,10 @@
 [ext_resource type="Script" uid="uid://duoe6kocf6xhm" path="res://Scripts/tienda.gd" id="2_afyrj"]
 [ext_resource type="PackedScene" uid="uid://dyxw842qwkw8s" path="res://UI/tarjeta_tienda.tscn" id="3_xv7ht"]
 [ext_resource type="Script" uid="uid://cfjk20q0olly2" path="res://Scripts/start_button.gd" id="4_8y1kv"]
+[ext_resource type="Script" uid="uid://doub04qcshmek" path="res://Scripts/skin_data.gd" id="4_ud8do"]
+[ext_resource type="Resource" uid="uid://bcwsgproggrig" path="res://skin_01.tres" id="5_e66de"]
+[ext_resource type="Resource" uid="uid://cnikjm77slmfe" path="res://skin_02.tres" id="6_1g84r"]
+[ext_resource type="Resource" uid="uid://ea1crkm06ioo" path="res://skin_03.tres" id="7_10k1p"]
 
 [sub_resource type="Theme" id="Theme_g4v7s"]
 Label/fonts/font = ExtResource("1_mfas7")
@@ -75,6 +79,7 @@ grow_vertical = 2
 theme = SubResource("Theme_g4v7s")
 script = ExtResource("2_afyrj")
 tarjetas_tienda = ExtResource("3_xv7ht")
+skins_data = Array[ExtResource("4_ud8do")]([ExtResource("5_e66de"), ExtResource("6_1g84r"), ExtResource("7_10k1p")])
 
 [node name="Fondo" type="ColorRect" parent="." unique_id=912148431]
 layout_mode = 1
@@ -166,10 +171,16 @@ theme_override_constants/margin_bottom = 10
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_g4v7s")
 
-[node name="CantidadMonedas" type="Label" parent="MarginContainer/VBoxContainer/Header/MarginContainer/PanelContainer" unique_id=1543224180]
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/Header/MarginContainer/PanelContainer" unique_id=732367531]
+layout_mode = 2
+theme_override_constants/margin_left = 25
+theme_override_constants/margin_right = 25
+
+[node name="CantidadMonedas" type="Label" parent="MarginContainer/VBoxContainer/Header/MarginContainer/PanelContainer/MarginContainer" unique_id=1543224180]
+unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.34781694, 0.34781697, 0.3478169, 1)
-text = "0 monedas   "
+text = "0 monedas"
 horizontal_alignment = 2
 
 [node name="Border" type="Panel" parent="MarginContainer/VBoxContainer" unique_id=1182456481]
