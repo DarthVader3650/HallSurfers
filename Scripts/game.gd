@@ -6,7 +6,7 @@ var current_user_id: int
 
 func _ready() -> void:
 	load_game()
-	current_user_id = 1
+	#current_user_id = 1
 	#var user: UserData = UserData.new()
 	#user.id = 1
 	#user.name = "Juan"

@@ -7,6 +7,7 @@
 [ext_resource type="MeshLibrary" uid="uid://ib8tsjg65p4i" path="res://partes_suelo.tres" id="3_5a7ea"]
 [ext_resource type="PackedScene" uid="uid://be7ghgdsmpmtn" path="res://UI/menu_pausa.tscn" id="4_8j60k"]
 [ext_resource type="PackedScene" uid="uid://1w1kuyq6vy5f" path="res://UI/hud.tscn" id="5_fo5ed"]
+[ext_resource type="Script" uid="uid://bd4puimwncbjd" path="res://Scripts/hud.gd" id="7_k7acu"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_a02cp"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -49,6 +50,7 @@ cell_center_x = false
 cell_center_y = false
 metadata/_editor_floor_ = Vector3(0, 1, 0)
 
-[node name="CanvasLayer2" parent="." unique_id=1894949360 instance=ExtResource("5_fo5ed")]
+[node name="HUD" parent="." unique_id=1894949360 instance=ExtResource("5_fo5ed")]
+script = ExtResource("7_k7acu")
 
-[node name="CanvasLayer" parent="." unique_id=667281969 instance=ExtResource("4_8j60k")]
+[node name="PauseMenu" parent="." unique_id=667281969 instance=ExtResource("4_8j60k")]

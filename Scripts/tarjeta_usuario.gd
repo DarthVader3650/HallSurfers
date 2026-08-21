@@ -1,0 +1,21 @@
+extends Button
+
+@onready var texture_rect: TextureRect = $MarginContainer/VBoxContainer/TextureRect
+@onready var nombre_usuario: Label = $MarginContainer/VBoxContainer/NombreUsuario
+@onready var cantidad_monedas: Label = $MarginContainer/VBoxContainer/CantidadMonedas
+
+var actual_user_id: int
+const ICON = preload("uid://bh1byf0odu58h")
+
+func setup_elementos(user: Game.UserData) -> void:
+	actual_user_id = user.id
+	texture_rect.texture = ICON
+	nombre_usuario.text = user.name
+	cantidad_monedas.text = str(user.monedas) + "$"
+
+func _ready() -> void:
+	grab_focus()
+
+func _on_pressed() -> void:
+	Game.current_user_id = actual_user_id
+	get_tree().change_scene_to_file("res://UI/menu.tscn")

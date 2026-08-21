@@ -19,6 +19,9 @@ var posicion_spawn: float = -30.0
 var posicion_obstaculo_inicial: int = -70
 var posicion_obstaculo_final: int = -140
 
+var posicion_monedas_inicial: int = -4
+var posicion_monedas_final: int = -70
+
 func _ready() -> void:
 	for i in 10:
 		var cell := Vector3i(carriles.pick_random(), 0, randi_range(-5, -70))
@@ -30,6 +33,7 @@ func _physics_process(delta: float) -> void:
 	if player.position.z <= posicion_spawn:
 		spawn_suelo()
 		spawn_obstaculos()
+		spawn_monedas()
 
 func hello() -> void:
 	var used_cells: Array[Vector3i] = grid_map.get_used_cells()
@@ -47,7 +51,7 @@ func spawn_suelo() -> void:
 	add_child(nuevo_suelo)
 	final_suelo -= spawn_distance
 	posicion_spawn -= spawn_distance
-	print("Hola mundo")
+	#print("Hola mundo")
 	
 func spawn_obstaculos() -> void:
 	for i in 10:
@@ -55,22 +59,24 @@ func spawn_obstaculos() -> void:
 		grid_map.set_cell_item(cell, 4)
 	posicion_obstaculo_inicial = posicion_obstaculo_final
 	posicion_obstaculo_final += -70
-	print("posicion inicial de los obstaculo: ", posicion_obstaculo_inicial)
-	print("posicion final de los obstaculos: ", posicion_obstaculo_final)
+	#print("posicion inicial de los obstaculo: ", posicion_obstaculo_inicial)
+	#print("posicion final de los obstaculos: ", posicion_obstaculo_final)
 
 func spawn_monedas() -> void:
 	var used_cells: Array[Vector3i] = grid_map.get_used_cells()
 	var used_cells_z: Array[int]
 	for i in used_cells.size():
-		used_cells_z.append(used_cells[i][2])
-	print(used_cells_z)
-	var posicion_z_libre: Array = range(-70, -4).filter(func(numero: int) -> bool:
+		var cell = used_cells[i][2]
+		used_cells_z.append(cell)
+		used_cells_z.append(cell + 1)
+		used_cells_z.append(cell - 1)
+	#print(used_cells_z)
+	var posicion_z_libre: Array = range(posicion_monedas_final, posicion_monedas_inicial).filter(func(numero: int) -> bool:
 			return numero not in used_cells_z)
-	print(posicion_z_libre)
+	#print(posicion_z_libre)
 	for i in range(0,10):
 		var moneda = monedas.instantiate()
 		moneda.position = Vector3i(carriles.pick_random(), 1, posicion_z_libre.pick_random())
 		add_child(moneda)
-		
-
-	
+	posicion_monedas_inicial = posicion_monedas_final
+	posicion_monedas_final += -70

@@ -9,6 +9,17 @@ corner_radius_top_right = 16
 corner_radius_bottom_right = 16
 corner_radius_bottom_left = 16
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hqguy"]
+bg_color = Color(0.08627451, 0.08627451, 0.08627451, 0.8352941)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qmqfe"]
 bg_color = Color(0.24313726, 0.27450982, 0.5372549, 1)
 corner_radius_top_left = 16
@@ -21,6 +32,7 @@ custom_minimum_size = Vector2(300, 100)
 offset_right = 300.0
 offset_bottom = 100.0
 theme_override_styles/normal = SubResource("StyleBoxFlat_m83aj")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_hqguy")
 theme_override_styles/focus = SubResource("StyleBoxFlat_qmqfe")
 script = ExtResource("1_77olc")
 

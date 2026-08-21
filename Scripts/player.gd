@@ -12,7 +12,10 @@ var posicion = 0.5
 var ultimo_z_limpiado: int = 0
 var carriles: Array[int] = [-3, 0, 3]
 
+var monedas_recolectadas: int
+
 func _ready() -> void:
+	monedas_recolectadas = 0
 	posicion = position.x
 	if grid_map:
 		ultimo_z_limpiado = grid_map.local_to_map(global_position).z

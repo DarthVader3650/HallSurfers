@@ -2,20 +2,6 @@
 
 [ext_resource type="FontFile" uid="uid://deab1evts1e1a" path="res://Fonts/Space_Grotesk_font/static/SpaceGrotesk-Bold.ttf" id="1_ne75i"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yf5fn"]
-bg_color = Color(0.4, 0.5529412, 0.8862745, 0.8039216)
-corner_radius_top_left = 10
-corner_radius_top_right = 20
-corner_radius_bottom_right = 20
-corner_radius_bottom_left = 10
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_57qmd"]
-bg_color = Color(0.6745098, 0.60784316, 0.14509805, 0.8039216)
-corner_radius_top_left = 10
-corner_radius_top_right = 20
-corner_radius_bottom_right = 20
-corner_radius_bottom_left = 10
-
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_d0u6y"]
 bg_color = Color(0.6, 0.6, 0.6, 0.8039216)
 corner_radius_top_left = 20
@@ -23,21 +9,24 @@ corner_radius_top_right = 10
 corner_radius_bottom_right = 10
 corner_radius_bottom_left = 20
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g4v7s"]
+content_margin_left = 15.0
+bg_color = Color(0.2354509, 0.6663147, 0.732433, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ne75i"]
+content_margin_left = 15.0
+bg_color = Color(0.76244295, 0.70512587, 0.093325876, 1)
+border_color = Color(0.76244295, 0.70512587, 0.093325876, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 10
+
 [node name="CanvasLayer" type="CanvasLayer" unique_id=1894949360]
-
-[node name="Panel" type="Panel" parent="." unique_id=63002720]
-offset_left = 10.0
-offset_top = 10.0
-offset_right = 299.0
-offset_bottom = 56.0
-theme_override_styles/panel = SubResource("StyleBoxFlat_yf5fn")
-
-[node name="Panel2" type="Panel" parent="." unique_id=1160057301]
-offset_left = 10.0
-offset_top = 59.0
-offset_right = 230.0
-offset_bottom = 105.0
-theme_override_styles/panel = SubResource("StyleBoxFlat_57qmd")
 
 [node name="Panel3" type="Panel" parent="." unique_id=133781099]
 anchors_preset = 1
@@ -69,16 +58,29 @@ custom_minimum_size = Vector2(500, 0)
 custom_maximum_size = Vector2(500, 150)
 layout_mode = 2
 
-[node name="Puntuación" type="Label" parent="VBoxContainer/HBoxContainer/VBoxContainer" unique_id=1927053193]
+[node name="MarginContainer2" type="MarginContainer" parent="VBoxContainer/HBoxContainer/VBoxContainer" unique_id=457104977]
+custom_maximum_size = Vector2(400, -1)
+layout_mode = 2
+
+[node name="Puntuación" type="Label" parent="VBoxContainer/HBoxContainer/VBoxContainer/MarginContainer2" unique_id=1927053193]
+unique_name_in_owner = true
 layout_mode = 2
 theme_override_fonts/font = ExtResource("1_ne75i")
 theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_g4v7s")
 text = "Puntuación: 0"
 
-[node name="Monedas" type="Label" parent="VBoxContainer/HBoxContainer/VBoxContainer" unique_id=37899927]
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/HBoxContainer/VBoxContainer" unique_id=999609944]
+custom_maximum_size = Vector2(400, -1)
+clip_contents = true
+layout_mode = 2
+
+[node name="Monedas" type="Label" parent="VBoxContainer/HBoxContainer/VBoxContainer/MarginContainer" unique_id=37899927]
+unique_name_in_owner = true
 layout_mode = 2
 theme_override_fonts/font = ExtResource("1_ne75i")
 theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_ne75i")
 text = "Monedas: 0"
 
 [node name="Control" type="Control" parent="VBoxContainer/HBoxContainer" unique_id=1919481065]
@@ -92,6 +94,7 @@ custom_maximum_size = Vector2(350, 150)
 layout_mode = 2
 
 [node name="Distancia" type="Label" parent="VBoxContainer/HBoxContainer/VBoxContainer2" unique_id=918953552]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 0
 theme_override_fonts/font = ExtResource("1_ne75i")

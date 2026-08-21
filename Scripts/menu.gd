@@ -1,8 +1,19 @@
 extends Control
 
+var user: Game.UserData = Game.get_current_user()
+
 @onready var start: Button = $Panel/VBoxContainer/Start
 @onready var marcadores: Button = $Panel/VBoxContainer/Marcadores
 @onready var desafíos: Button = $Panel/VBoxContainer/Desafíos
+@onready var foto_perfil: TextureRect = %FotoPerfil
+@onready var nombre_user: Label = %NombreUser
+@onready var monedas_user: Label = %MonedasUser
+const ICON = preload("uid://bh1byf0odu58h")
+
+func _ready() -> void:
+	foto_perfil.texture = ICON
+	nombre_user.text = user.name
+	monedas_user.text = str(user.monedas)
 
 func _on_start_pressed() -> void:
 	get_tree().change_scene_to_file("res://Scenes/world.tscn")
