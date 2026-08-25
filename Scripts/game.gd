@@ -19,7 +19,7 @@ func _ready() -> void:
 class UserData: 
 	var id: int
 	var name: String = "COANIQUEM"
-	var monedas: int
+	var monedas: int = 0
 	var skins_id: Array[int]
 	var banners_id: Array[int]
 	static func from_dicc(dicc: Dictionary) -> UserData:

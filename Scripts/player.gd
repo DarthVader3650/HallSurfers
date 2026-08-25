@@ -14,35 +14,90 @@ var carriles: Array[int] = [-3, 0, 3]
 
 var monedas_recolectadas: int
 
+var cold_down_time: float = 0.5
+var cold_down_delta:float = 0
+var salto: bool = false
+
 func _ready() -> void:
 	monedas_recolectadas = 0
 	posicion = position.x
 	if grid_map:
 		ultimo_z_limpiado = grid_map.local_to_map(global_position).z
+	# In this example we only use the first connected joypad (id 0).
+	if 0 not in Input.get_connected_joypads():
+		return
 
-func _physics_process(delta):
-	if not is_on_floor():
-		velocity.y -= gravity * delta
+	if not Input.has_joy_motion_sensors(0):
+		return
+
+	# We must enable the motion sensors before using them.
+	Input.set_joy_motion_sensors_enabled(0, true)
+
+	# (Tell the users here that they need to put their joypads on a flat surface and wait for confirmation.)
+
+	# Start the calibration process.
+	calibrate_motion()
+
+func _process(delta):
+	if not Input.has_joy_motion_sensors(0):
+		return
 	
-	if Input.is_action_just_pressed("jump") and is_on_floor():
-		velocity.y = jump_velocity
-	
-	velocity.z = -forward_speed
-	velocity.x = 0
-	
-	move_and_slide()
-	
-	# var input_dir := Input.get_vector("move_left", "move_right", "move_forward", "move_back")
-	# var direction := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
-	
-	if Input.is_action_just_pressed("move_left"):
-		posicion -= dash_distance
-	elif Input.is_action_just_pressed("move_right"):
-		posicion += dash_distance
-	posicion = clamp(posicion, -dash_distance, dash_distance)
-	position.x = move_toward(position.x, posicion, dash_speed * delta)
-	
-	limpiar_bloques_pasados()
+	if Input.is_joy_motion_sensors_calibrated(0):
+		cold_down_delta += delta
+		var gyro: Vector3 = Input.get_joy_gyroscope(0)
+		var accel: Vector3 = Input.get_joy_accelerometer(0)
+		var gravity_joy: Vector3 = Input.get_joy_gravity(0)
+		var velocidad_z = -gyro.y
+		var angulo_cambiante = abs(rad_to_deg(atan2(gravity_joy.y, gravity_joy.x)))
+		#var angulo_inicial = abs(rad_to_deg(atan2(gravity_inicial.y, gravity_inicial.x)))
+		if not is_on_floor():
+			velocity.y -= gravity * delta
+		if rad_to_deg(atan2(-gravity_joy.y, -gravity_joy.x)) > 45 and is_on_floor() and not salto:
+			velocity.y = jump_velocity
+			salto = true
+		elif rad_to_deg(atan2(-gravity_joy.y, -gravity_joy.x)) < 10 and salto:
+			salto = false
+		
+		velocity.z = -forward_speed
+		velocity.x = 0
+		move_and_slide()
+		if cold_down_delta > cold_down_time:
+			if abs(velocidad_z) > 3:
+				cold_down_delta = 0
+				posicion += sign(velocidad_z) * dash_distance
+		posicion = clamp(posicion, -dash_distance, dash_distance)
+		position.x = move_toward(position.x, posicion, dash_speed * delta)
+		
+		limpiar_bloques_pasados()
+
+func calibrate_motion():
+	Input.start_joy_motion_sensors_calibration(0)
+	await get_tree().create_timer(3.0).timeout
+	Input.stop_joy_motion_sensors_calibration(0)
+
+#func _physics_process(delta):
+	#if not is_on_floor():
+		#velocity.y -= gravity * delta
+	#
+	#if Input.is_action_just_pressed("jump") and is_on_floor():
+		#velocity.y = jump_velocity
+	#
+	#velocity.z = -forward_speed
+	#velocity.x = 0
+	#
+	#move_and_slide()
+	#
+	## var input_dir := Input.get_vector("move_left", "move_right", "move_forward", "move_back")
+	## var direction := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
+	#
+	#if Input.is_action_just_pressed("move_left"):
+		#posicion -= dash_distance
+	#elif Input.is_action_just_pressed("move_right"):
+		#posicion += dash_distance
+	#posicion = clamp(posicion, -dash_distance, dash_distance)
+	#position.x = move_toward(position.x, posicion, dash_speed * delta)
+	#
+	#limpiar_bloques_pasados()
 
 func limpiar_bloques_pasados() -> void:
 	if not grid_map:
