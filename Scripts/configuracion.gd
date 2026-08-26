@@ -1,0 +1,31 @@
+extends Control
+
+@onready var velocidad: SpinBox = %Velocidad
+@onready var cantidad: SpinBox = %Cantidad
+@onready var grado: SpinBox = %Grado
+@onready var tiempo_total: SpinBox = %TiempoTotal
+
+func _ready() -> void:
+	velocidad.value = Game.player_speed
+	cantidad.value = Game.cantidad_obstaculos
+	grado.value = Game.grado_de_flexion
+	tiempo_total.value = Game.tiempo_sesion
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("volver"):
+		get_tree().change_scene_to_file("res://UI/main_menu.tscn")
+
+func _on_volumen_slider_value_changed(value: float) -> void:
+	AudioServer.set_bus_volume_db(0, value)
+
+func _on_velocidad_value_changed(value: int) -> void:
+	Game.player_speed = value
+
+func _on_cantidad_value_changed(value: int) -> void:
+	Game.cantidad_obstaculos = value
+
+func _on_grado_value_changed(value: int) -> void:
+	Game.grado_de_flexion = value
+
+func _on_tiempo_sesion_value_changed(value: float) -> void:
+	Game.tiempo_sesion = value

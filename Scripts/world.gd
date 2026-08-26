@@ -6,6 +6,7 @@ extends Node3D
 @onready var grid_map: GridMap = $GridMap
 @onready var player: CharacterBody3D = $Player
 @onready var suelo: StaticBody3D = $Suelo
+@onready var timer: Timer = $Timer
 
 @export var suelos: PackedScene
 @export var monedas: PackedScene
@@ -23,7 +24,9 @@ var posicion_monedas_inicial: int = -4
 var posicion_monedas_final: int = -70
 
 func _ready() -> void:
-	for i in 10:
+	timer.wait_time = Game.tiempo_sesion
+	timer.start()
+	for i in Game.cantidad_obstaculos:
 		var cell := Vector3i(carriles.pick_random(), 0, randi_range(-5, -70))
 		grid_map.set_cell_item(cell, 4)
 	final_suelo = 3 * suelo.position.z
@@ -54,7 +57,7 @@ func spawn_suelo() -> void:
 	#print("Hola mundo")
 	
 func spawn_obstaculos() -> void:
-	for i in 10:
+	for i in Game.cantidad_obstaculos:
 		var cell := Vector3i(carriles.pick_random(), 0, randi_range(posicion_obstaculo_inicial, posicion_obstaculo_final))
 		grid_map.set_cell_item(cell, 4)
 	posicion_obstaculo_inicial = posicion_obstaculo_final
@@ -79,4 +82,4 @@ func spawn_monedas() -> void:
 		moneda.position = Vector3i(carriles.pick_random(), 1, posicion_z_libre.pick_random())
 		add_child(moneda)
 	posicion_monedas_inicial = posicion_monedas_final
-	posicion_monedas_final += -70
+	posicion_monedas_final += -70	

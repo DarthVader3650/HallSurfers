@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://be7ghgdsmpmtn" path="res://UI/menu_pausa.tscn" id="4_8j60k"]
 [ext_resource type="PackedScene" uid="uid://1w1kuyq6vy5f" path="res://UI/hud.tscn" id="5_fo5ed"]
 [ext_resource type="Script" uid="uid://bd4puimwncbjd" path="res://Scripts/hud.gd" id="7_k7acu"]
+[ext_resource type="PackedScene" uid="uid://8oelyjraayyw" path="res://UI/endgame.tscn" id="9_5v1tr"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_a02cp"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -54,3 +55,8 @@ metadata/_editor_floor_ = Vector3(0, 1, 0)
 script = ExtResource("7_k7acu")
 
 [node name="PauseMenu" parent="." unique_id=667281969 instance=ExtResource("4_8j60k")]
+
+[node name="Timer" type="Timer" parent="." unique_id=715092768]
+
+[node name="Endgame" parent="." unique_id=50540981 instance=ExtResource("9_5v1tr")]
+process_mode = 3

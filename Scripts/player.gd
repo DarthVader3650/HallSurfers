@@ -1,6 +1,5 @@
 extends CharacterBody3D
 
-const forward_speed = 10.0
 const jump_velocity = 4.5
 const dash_distance = 3
 const dash_speed = 15.0
@@ -47,24 +46,27 @@ func _process(delta):
 		var gyro: Vector3 = Input.get_joy_gyroscope(0)
 		var accel: Vector3 = Input.get_joy_accelerometer(0)
 		var gravity_joy: Vector3 = Input.get_joy_gravity(0)
-		var velocidad_z = -gyro.y
-		var angulo_cambiante = abs(rad_to_deg(atan2(gravity_joy.y, gravity_joy.x)))
+		var velocidad_y = -gyro.y
+		#var movimiento_puro: Vector3 = accel - gravity_joy
+		#print(int(movimiento_puro.z))
+		#var angulo_cambiante = abs(rad_to_deg(atan2(gravity_joy.y, gravity_joy.x)))
 		#var angulo_inicial = abs(rad_to_deg(atan2(gravity_inicial.y, gravity_inicial.x)))
+		#print(rad_to_deg(atan2(-gravity_joy.y, -gravity_joy.x)))
 		if not is_on_floor():
 			velocity.y -= gravity * delta
-		if rad_to_deg(atan2(-gravity_joy.y, -gravity_joy.x)) > 45 and is_on_floor() and not salto:
+		if rad_to_deg(atan2(-gravity_joy.y, -gravity_joy.x)) > Game.grado_de_flexion and is_on_floor() and not salto:
 			velocity.y = jump_velocity
 			salto = true
-		elif rad_to_deg(atan2(-gravity_joy.y, -gravity_joy.x)) < 10 and salto:
+		elif rad_to_deg(atan2(-gravity_joy.y, -gravity_joy.x)) < 20 and salto:
 			salto = false
 		
-		velocity.z = -forward_speed
+		velocity.z = -Game.player_speed
 		velocity.x = 0
 		move_and_slide()
 		if cold_down_delta > cold_down_time:
-			if abs(velocidad_z) > 3:
+			if abs(velocidad_y) > 3:
 				cold_down_delta = 0
-				posicion += sign(velocidad_z) * dash_distance
+				posicion += sign(velocidad_y) * dash_distance
 		posicion = clamp(posicion, -dash_distance, dash_distance)
 		position.x = move_toward(position.x, posicion, dash_speed * delta)
 		

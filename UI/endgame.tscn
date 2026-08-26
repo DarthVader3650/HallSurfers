@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://8oelyjraayyw"]
+
+[ext_resource type="Script" uid="uid://djky0w88w13ni" path="res://Scripts/endgame.gd" id="1_wbben"]
+[ext_resource type="FontFile" uid="uid://ccxl8pj7fqm6" path="res://Fonts/Anton_font/Anton-Regular.ttf" id="1_ywqqs"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wbben"]
+bg_color = Color(0, 0, 0, 0.5176471)
+
+[node name="Endgame" type="CanvasLayer" unique_id=50540981]
+script = ExtResource("1_wbben")
+
+[node name="Panel" type="Panel" parent="." unique_id=79455262]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_wbben")
+
+[node name="Label" type="Label" parent="." unique_id=1970198272]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -128.5
+offset_right = 20.0
+offset_bottom = -105.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("1_ywqqs")
+theme_override_font_sizes/font_size = 70
+text = "¡Terminó el tiempo!"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1037738585]
+custom_minimum_size = Vector2(300, 0)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Reiniciar" type="Button" parent="VBoxContainer" unique_id=459854473]
+layout_mode = 2
+text = "Reiniciar"
+
+[node name="Volver" type="Button" parent="VBoxContainer" unique_id=1188194025]
+layout_mode = 2
+text = "Volver al Menú"
+
+[connection signal="pressed" from="VBoxContainer/Reiniciar" to="." method="_on_reiniciar_pressed"]
+[connection signal="pressed" from="VBoxContainer/Volver" to="." method="_on_volver_pressed"]

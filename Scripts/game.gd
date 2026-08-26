@@ -3,9 +3,18 @@ extends Node
 const save_path = "user://data_users.json"
 var users_data: Array[UserData]
 var current_user_id: int
+var player_speed: int
+var cantidad_obstaculos: int
+var nivel_volumen: int
+var grado_de_flexion: int
+var tiempo_sesion: float
 
 func _ready() -> void:
 	load_game()
+	player_speed = 10
+	cantidad_obstaculos = 10
+	grado_de_flexion = 45
+	tiempo_sesion = 10.0
 	#current_user_id = 1
 	#var user: UserData = UserData.new()
 	#user.id = 1
