@@ -1,0 +1,34 @@
+extends Control
+
+@onready var nombre_usuario: LineEdit = %NombreUsuario
+@onready var aceptar_button: Button = %AceptarButton
+
+var usuarios_actuales: int = Game.users_data.size()
+
+func _ready() -> void:
+	nombre_usuario.placeholder_text = "Nombre"
+	nombre_usuario.add_theme_color_override("font_placeholder_color", Color("dfdfdf99"))
+	aceptar_button.text = "Aceptar"
+	nombre_usuario.grab_focus()
+
+func _on_aceptar_pressed() -> void:
+	if not nombre_usuario.text.is_empty():
+		aceptar_button.text = "Guardando..."
+		var new_user: Game.UserData = Game.UserData.new()
+		new_user.id = usuarios_actuales + 1
+		new_user.name = nombre_usuario.text
+		new_user.monedas = 0
+		new_user.skins_id = []
+		new_user.banners_id = []
+		Game.users_data.push_back(new_user)
+		Game.save_game()
+		Game.current_user_id = new_user.id
+		await get_tree().create_timer(2.0).timeout
+		get_tree().change_scene_to_file("res://UI/menu.tscn")
+	else:
+		nombre_usuario.placeholder_text = "Debes ingresar un nombre"
+		nombre_usuario.add_theme_color_override("font_placeholder_color", Color(0.769, 0.0, 0.0, 1.0))
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("volver"):
+		get_tree().change_scene_to_file("res://UI/selector_usuarios.tscn")

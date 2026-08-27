@@ -80,6 +80,7 @@ theme = SubResource("Theme_g4v7s")
 script = ExtResource("2_afyrj")
 tarjetas_tienda = ExtResource("3_xv7ht")
 skins_data = Array[ExtResource("4_ud8do")]([ExtResource("5_ud8do"), ExtResource("6_e66de"), ExtResource("7_1g84r")])
+banners_data = Array[ExtResource("4_ud8do")]([ExtResource("5_ud8do")])
 
 [node name="Fondo" type="ColorRect" parent="." unique_id=912148431]
 layout_mode = 1
@@ -152,7 +153,7 @@ size_flags_stretch_ratio = 0.0
 
 [node name="Título" type="Label" parent="MarginContainer/VBoxContainer/Header" unique_id=2074646241]
 layout_mode = 2
-theme_override_font_sizes/font_size = 30
+theme_override_font_sizes/font_size = 40
 text = "  Tienda"
 
 [node name="Control" type="Control" parent="MarginContainer/VBoxContainer/Header" unique_id=1815935628]
@@ -250,7 +251,16 @@ theme_override_constants/margin_bottom = 10
 [node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/VBoxContainer/MainContent/MarginContainer2" unique_id=1214712496]
 layout_mode = 2
 
-[node name="GridContainer" type="GridContainer" parent="MarginContainer/VBoxContainer/MainContent/MarginContainer2/ScrollContainer" unique_id=1893480372]
+[node name="SkinsContainer" type="GridContainer" parent="MarginContainer/VBoxContainer/MainContent/MarginContainer2/ScrollContainer" unique_id=1893480372]
+unique_name_in_owner = true
+layout_mode = 2
+columns = 4
+
+[node name="ScrollContainer2" type="ScrollContainer" parent="MarginContainer/VBoxContainer/MainContent/MarginContainer2" unique_id=755927351]
+layout_mode = 2
+
+[node name="BannersContainer" type="GridContainer" parent="MarginContainer/VBoxContainer/MainContent/MarginContainer2/ScrollContainer2" unique_id=280988193]
+unique_name_in_owner = true
 layout_mode = 2
 columns = 4
 
@@ -283,3 +293,6 @@ offset_bottom = -10.0
 grow_horizontal = 0
 grow_vertical = 0
 text = "B   Volver"
+
+[connection signal="pressed" from="MarginContainer/VBoxContainer/MainContent/MarginContainer/VBoxContainer/Skins" to="." method="_on_skins_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/MainContent/MarginContainer/VBoxContainer/Banners" to="." method="_on_banners_pressed"]

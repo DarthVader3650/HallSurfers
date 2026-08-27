@@ -259,6 +259,13 @@ layout_mode = 2
 max_value = 300.0
 alignment = 1
 
+[node name="PerfilesContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer" unique_id=1628224914]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer/PerfilesContainer" unique_id=1553392087]
+layout_mode = 2
+text = "Editar los perfiles de usuario:"
+
 [connection signal="value_changed" from="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer/VolumenContainer/VolumenSlider" to="." method="_on_volumen_slider_value_changed"]
 [connection signal="value_changed" from="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer/VelocidadContainer/Velocidad" to="." method="_on_velocidad_value_changed"]
 [connection signal="value_changed" from="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer/ObstaculosContainer/Cantidad" to="." method="_on_cantidad_value_changed"]

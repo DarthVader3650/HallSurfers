@@ -13,7 +13,7 @@ shader_parameter/color_derecha = Color(0.79607844, 0.42352942, 0.9019608, 1)
 shader_parameter/punto_inicio = 0.3
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_m4vge"]
-bg_color = Color(0.9209748, 0.7934194, 0, 1)
+bg_color = Color(0.92156863, 0.7921569, 0, 1)
 corner_radius_top_left = 100
 corner_radius_top_right = 100
 corner_radius_bottom_right = 100
@@ -208,7 +208,7 @@ text = "Selecciona un perfil o crea el tuyo"
 
 [node name="TarjetasContainer" type="HBoxContainer" parent="." unique_id=16701484]
 custom_minimum_size = Vector2(0, 300)
-custom_maximum_size = Vector2(600, -1)
+custom_maximum_size = Vector2(750, -1)
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -253,6 +253,63 @@ text = "+"
 horizontal_alignment = 1
 
 [node name="Label2" type="Label" parent="TarjetasContainer/NuevoPerfil/VBoxContainer" unique_id=1344843429]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8732984, 0.8732984, 0.8732984, 1)
+theme_override_fonts/font = ExtResource("2_pj5ft")
+theme_override_font_sizes/font_size = 24
+text = "Nuevo Perfil"
+horizontal_alignment = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1951946145]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 120
+theme_override_constants/margin_top = 120
+theme_override_constants/margin_right = 120
+theme_override_constants/margin_bottom = 60
+
+[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer" unique_id=666697749]
+layout_mode = 2
+follow_focus = true
+
+[node name="TarjetasBigContainer" type="GridContainer" parent="MarginContainer/ScrollContainer" unique_id=1793585065]
+layout_mode = 2
+columns = 3
+
+[node name="NuevoPerfil2" type="Button" parent="MarginContainer/ScrollContainer/TarjetasBigContainer" unique_id=2009755638]
+custom_minimum_size = Vector2(250, 300)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_g4v7s")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_pj5ft")
+theme_override_styles/focus = SubResource("StyleBoxFlat_yf5fn")
+script = ExtResource("3_m4vge")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/ScrollContainer/TarjetasBigContainer/NuevoPerfil2" unique_id=387847280]
+custom_minimum_size = Vector2(200, 210)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="MarginContainer/ScrollContainer/TarjetasBigContainer/NuevoPerfil2/VBoxContainer" unique_id=1540084400]
+layout_mode = 2
+theme_override_font_sizes/font_size = 90
+text = "+"
+horizontal_alignment = 1
+
+[node name="Label2" type="Label" parent="MarginContainer/ScrollContainer/TarjetasBigContainer/NuevoPerfil2/VBoxContainer" unique_id=581817125]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.8732984, 0.8732984, 0.8732984, 1)
 theme_override_fonts/font = ExtResource("2_pj5ft")
