@@ -42,9 +42,8 @@ func _on_pressed() -> void:
 		print("Ya lo tienes")
 	else:
 		if dinero_user >= precio_limpio:
-			user.monedas -= precio_limpio
+			Game.comprar("Skin", id_elemento, precio_limpio, user)
 			setup_precio()
-			user.skins_id.append(id_elemento)
-			print("Se puede comprar")
+			print("Se compró")
 		else:
 			print("No hay plata :(")

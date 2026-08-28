@@ -25,6 +25,7 @@ var posicion_monedas_final: int = -70
 
 func _ready() -> void:
 	timer.wait_time = Game.tiempo_sesion
+	await get_tree().create_timer(3.0).timeout
 	timer.start()
 	for i in Game.cantidad_obstaculos:
 		var cell := Vector3i(carriles.pick_random(), 0, randi_range(-5, -70))
@@ -38,15 +39,15 @@ func _physics_process(delta: float) -> void:
 		spawn_obstaculos()
 		spawn_monedas()
 
-func hello() -> void:
-	var used_cells: Array[Vector3i] = grid_map.get_used_cells()
-	for cell: Vector3i in used_cells:
-		if cell.y == 0:
-			grid_map.set_cell_item(cell, -1)
-
-	for i in 10:
-		var cell := Vector3i(carriles.pick_random(), 0, randi_range(posicion_obstaculo_inicial, posicion_obstaculo_final))
-		grid_map.set_cell_item(cell, 4)
+#func hello() -> void:
+	#var used_cells: Array[Vector3i] = grid_map.get_used_cells()
+	#for cell: Vector3i in used_cells:
+		#if cell.y == 0:
+			#grid_map.set_cell_item(cell, -1)
+#
+	#for i in 10:
+		#var cell := Vector3i(carriles.pick_random(), 0, randi_range(posicion_obstaculo_inicial, posicion_obstaculo_final))
+		#grid_map.set_cell_item(cell, 4)
 
 func spawn_suelo() -> void:
 	var nuevo_suelo = suelos.instantiate()

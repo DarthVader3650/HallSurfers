@@ -11,11 +11,11 @@ func setup_elementos(user: Game.UserData) -> void:
 	actual_user_id = user.id
 	texture_rect.texture = ICON
 	nombre_usuario.text = user.name
-	cantidad_monedas.text = str(user.monedas) + "$"
+	cantidad_monedas.text = "$" + str(user.monedas)
 
 func _ready() -> void:
 	grab_focus()
 
 func _on_pressed() -> void:
 	Game.current_user_id = actual_user_id
-	get_tree().change_scene_to_file("res://UI/menu.tscn")
+	get_tree().change_scene_to_file("res://UI/new_menu.tscn")

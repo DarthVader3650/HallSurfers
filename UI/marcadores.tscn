@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dhwnt1tur4g6l" path="res://Scripts/marcadores.gd" id="1_g1fqf"]
 [ext_resource type="FontFile" uid="uid://cdsle2tknjyts" path="res://Fonts/Lexend_deca_font/LexendDeca-VariableFont_wght.ttf" id="2_4q8r6"]
+[ext_resource type="PackedScene" uid="uid://dnqbebyw7nccy" path="res://UI/fila_leaderboard.tscn" id="2_8q5o0"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yf5fn"]
 bg_color = Color(0, 0, 0, 1)
@@ -22,6 +23,38 @@ corner_radius_top_right = 1000
 corner_radius_bottom_right = 1000
 corner_radius_bottom_left = 1000
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g4v7s"]
+bg_color = Color(0, 0, 0, 0.2627451)
+corner_radius_top_left = 25
+corner_radius_top_right = 25
+corner_radius_bottom_right = 25
+corner_radius_bottom_left = 25
+expand_margin_left = 15.0
+expand_margin_top = 15.0
+expand_margin_right = 15.0
+expand_margin_bottom = 15.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_e5btr"]
+bg_color = Color(0, 0, 0, 0.14901961)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7vl2d"]
+draw_center = false
+border_width_left = 3
+border_width_right = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_s6yc1"]
+draw_center = false
+border_width_left = 2
+border_width_right = 3
+
 [node name="Marcadores" type="Control" unique_id=1969493506]
 layout_mode = 3
 anchors_preset = 15
@@ -30,6 +63,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_g1fqf")
+filas = ExtResource("2_8q5o0")
 
 [node name="Fondo" type="ColorRect" parent="." unique_id=281966561]
 layout_mode = 1
@@ -145,27 +179,73 @@ grow_horizontal = 0
 grow_vertical = 2
 text = "A"
 
-[node name="ItemList" type="ItemList" parent="." unique_id=481100608]
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=854194320]
 layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -446.0
-offset_top = -249.0
-offset_right = 421.0
-offset_bottom = 285.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-max_columns = 3
-same_column_width = true
+theme_override_constants/margin_left = 25
+theme_override_constants/margin_top = 25
+theme_override_constants/margin_right = 25
+theme_override_constants/margin_bottom = 55
 
-[node name="Label" type="Label" parent="." unique_id=662800867]
-layout_mode = 0
-offset_right = 267.0
-offset_bottom = 55.0
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=986776093]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer" unique_id=662800867]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
 theme_override_fonts/font = ExtResource("2_4q8r6")
 theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = SubResource("StyleBoxFlat_g4v7s")
 text = "Marcadores"
+horizontal_alignment = 1
+
+[node name="Control" type="Control" parent="MarginContainer/VBoxContainer" unique_id=1167951918]
+custom_minimum_size = Vector2(0, 25)
+layout_mode = 2
+
+[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/VBoxContainer" unique_id=89937138]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_e5btr")
+
+[node name="Leaderboard" type="VBoxContainer" parent="MarginContainer/VBoxContainer/ScrollContainer" unique_id=804303160]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/ScrollContainer/Leaderboard" unique_id=951958524]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="IDs" type="Label" parent="MarginContainer/VBoxContainer/ScrollContainer/Leaderboard/HBoxContainer" unique_id=1899786256]
+custom_minimum_size = Vector2(50, 0)
+layout_mode = 2
+text = "ID"
+horizontal_alignment = 1
+
+[node name="Nombres" type="Label" parent="MarginContainer/VBoxContainer/ScrollContainer/Leaderboard/HBoxContainer" unique_id=453368769]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/normal = SubResource("StyleBoxFlat_7vl2d")
+text = "Nombre"
+horizontal_alignment = 1
+
+[node name="Points" type="Label" parent="MarginContainer/VBoxContainer/ScrollContainer/Leaderboard/HBoxContainer" unique_id=1217392522]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/normal = SubResource("StyleBoxFlat_s6yc1")
+text = "Puntuación"
+horizontal_alignment = 1
+
+[node name="Tries" type="Label" parent="MarginContainer/VBoxContainer/ScrollContainer/Leaderboard/HBoxContainer" unique_id=1905530957]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+text = "N° Intentos"
 horizontal_alignment = 1

@@ -73,3 +73,11 @@ func get_current_user() -> UserData:
 		if user.id == current_user_id:
 			return user
 	return UserData.new()
+	
+func comprar(tipo_elemento: String, id_elemento:int, valor_elemento: int, user: UserData) -> void:
+	user.monedas -= valor_elemento
+	if tipo_elemento == "Skin":
+		user.skins_id.append(id_elemento)
+	elif tipo_elemento == "Banner":
+		user.banners_id.append(id_elemento)
+	

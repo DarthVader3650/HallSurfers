@@ -31,6 +31,17 @@ corner_radius_top_right = 16
 corner_radius_bottom_right = 16
 corner_radius_bottom_left = 16
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ud8do"]
+bg_color = Color(0, 0, 0, 0.2627451)
+corner_radius_top_left = 25
+corner_radius_top_right = 25
+corner_radius_bottom_right = 25
+corner_radius_bottom_left = 25
+expand_margin_left = 10.0
+expand_margin_top = 10.0
+expand_margin_right = 10.0
+expand_margin_bottom = 10.0
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g4v7s"]
 bg_color = Color(0.83173984, 0.7544896, 0.3466417, 1)
 border_width_left = 3
@@ -151,10 +162,15 @@ custom_minimum_size = Vector2(0, 80)
 layout_mode = 2
 size_flags_stretch_ratio = 0.0
 
+[node name="Control2" type="Control" parent="MarginContainer/VBoxContainer/Header" unique_id=543756504]
+custom_minimum_size = Vector2(20, 0)
+layout_mode = 2
+
 [node name="Título" type="Label" parent="MarginContainer/VBoxContainer/Header" unique_id=2074646241]
 layout_mode = 2
 theme_override_font_sizes/font_size = 40
-text = "  Tienda"
+theme_override_styles/normal = SubResource("StyleBoxFlat_ud8do")
+text = "Tienda"
 
 [node name="Control" type="Control" parent="MarginContainer/VBoxContainer/Header" unique_id=1815935628]
 layout_mode = 2

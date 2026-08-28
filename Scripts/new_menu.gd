@@ -1,0 +1,32 @@
+extends Control
+
+var user: Game.UserData = Game.get_current_user()
+
+@onready var foto_perfil: TextureRect = %FotoPerfil
+@onready var nombre_usuario: Label = %NombreUsuario
+@onready var monedas_usuario: Label = %MonedasUsuario
+@onready var start: Button = $MarginContainer/GranContainer/BotonesContainer/Start
+
+const ICON = preload("uid://bh1byf0odu58h")
+
+func _ready() -> void:
+	foto_perfil.texture = ICON
+	nombre_usuario.text = user.name
+	monedas_usuario.text = "$" + str(user.monedas)
+	start.grab_focus()
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("volver"):
+		get_tree().change_scene_to_file("res://UI/main_menu.tscn")
+
+func _on_start_pressed() -> void:
+	get_tree().change_scene_to_file("res://Scenes/world.tscn")
+
+func _on_marcadores_pressed() -> void:
+	get_tree().change_scene_to_file("res://UI/marcadores.tscn")
+
+func _on_tienda_pressed() -> void:
+	get_tree().change_scene_to_file("res://UI/tienda.tscn")
+
+func _on_desafios_pressed() -> void:
+	get_tree().change_scene_to_file("res://UI/desafíos.tscn")

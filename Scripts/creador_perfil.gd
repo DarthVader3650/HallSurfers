@@ -24,7 +24,7 @@ func _on_aceptar_pressed() -> void:
 		Game.save_game()
 		Game.current_user_id = new_user.id
 		await get_tree().create_timer(2.0).timeout
-		get_tree().change_scene_to_file("res://UI/menu.tscn")
+		get_tree().change_scene_to_file("res://UI/new_menu.tscn")
 	else:
 		nombre_usuario.placeholder_text = "Debes ingresar un nombre"
 		nombre_usuario.add_theme_color_override("font_placeholder_color", Color(0.769, 0.0, 0.0, 1.0))

@@ -26,6 +26,17 @@ corner_radius_top_right = 16
 corner_radius_bottom_right = 16
 corner_radius_bottom_left = 16
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h0or2"]
+bg_color = Color(0, 0, 0, 0.2627451)
+corner_radius_top_left = 25
+corner_radius_top_right = 25
+corner_radius_bottom_right = 25
+corner_radius_bottom_left = 25
+expand_margin_left = 15.0
+expand_margin_top = 15.0
+expand_margin_right = 15.0
+expand_margin_bottom = 15.0
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_d0u6y"]
 bg_color = Color(0.050980393, 0.050980393, 0.050980393, 0.3529412)
 
@@ -139,10 +150,15 @@ custom_minimum_size = Vector2(0, 80)
 layout_mode = 2
 size_flags_stretch_ratio = 0.0
 
+[node name="Control2" type="Control" parent="MarginContainer/VBoxContainer/Header" unique_id=1061697193]
+custom_minimum_size = Vector2(20, 0)
+layout_mode = 2
+
 [node name="Título" type="Label" parent="MarginContainer/VBoxContainer/Header" unique_id=1859891466]
 layout_mode = 2
 theme_override_font_sizes/font_size = 30
-text = "  Desafíos 🏆"
+theme_override_styles/normal = SubResource("StyleBoxFlat_h0or2")
+text = "Desafíos 🏆"
 
 [node name="Control" type="Control" parent="MarginContainer/VBoxContainer/Header" unique_id=1637493925]
 layout_mode = 2
@@ -157,6 +173,10 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
 value = 25.0
+
+[node name="Control3" type="Control" parent="MarginContainer/VBoxContainer/Header" unique_id=2039361770]
+custom_minimum_size = Vector2(20, 0)
+layout_mode = 2
 
 [node name="Border" type="Panel" parent="MarginContainer/VBoxContainer" unique_id=1451789317]
 custom_minimum_size = Vector2(0, 3)

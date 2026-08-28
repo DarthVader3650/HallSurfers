@@ -17,7 +17,7 @@ func _ready() -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("volver"):
-		get_tree().change_scene_to_file("res://UI/menu.tscn")
+		get_tree().change_scene_to_file("res://UI/new_menu.tscn")
 	
 func generar_lista_skins() -> void:
 	for datos in skins_data:

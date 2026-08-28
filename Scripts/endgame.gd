@@ -23,4 +23,4 @@ func _on_reiniciar_pressed() -> void:
 
 func _on_volver_pressed() -> void:
 	get_tree().paused = false
-	get_tree().change_scene_to_file("res://UI/menu.tscn")
+	get_tree().change_scene_to_file("res://UI/new_menu.tscn")
