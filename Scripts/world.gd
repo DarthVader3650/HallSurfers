@@ -38,6 +38,7 @@ func _physics_process(delta: float) -> void:
 		spawn_suelo()
 		spawn_obstaculos()
 		spawn_monedas()
+	#choque_player()
 
 #func hello() -> void:
 	#var used_cells: Array[Vector3i] = grid_map.get_used_cells()
@@ -84,3 +85,12 @@ func spawn_monedas() -> void:
 		add_child(moneda)
 	posicion_monedas_inicial = posicion_monedas_final
 	posicion_monedas_final += -70	
+
+#func choque_player() -> void:
+	#var used_cells: Array[Vector3i] = grid_map.get_used_cells()
+	#var posicion_player = player.position
+	#for cell in used_cells:
+		#var cell_float: Vector3 = Vector3(cell)
+		#if cell_float == posicion_player:
+			#print("Chocó!!!")
+	

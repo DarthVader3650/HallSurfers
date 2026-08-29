@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="DesafioData" format=3 uid="uid://c70dw2cg7ksw3"]
+
+[ext_resource type="Script" uid="uid://bsqeb1w70jer1" path="res://Scripts/desafios_data.gd" id="1_o04ss"]
+
+[resource]
+script = ExtResource("1_o04ss")
+titulo = "Primeros pasos"
+descripcion = "Completa un nivel."
+categoria = "Bronce"
+estado = true
+metadata/_custom_type_script = "uid://bsqeb1w70jer1"

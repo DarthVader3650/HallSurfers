@@ -168,7 +168,7 @@ layout_mode = 2
 
 [node name="Título" type="Label" parent="MarginContainer/VBoxContainer/Header" unique_id=2074646241]
 layout_mode = 2
-theme_override_font_sizes/font_size = 40
+theme_override_font_sizes/font_size = 38
 theme_override_styles/normal = SubResource("StyleBoxFlat_ud8do")
 text = "Tienda"
 

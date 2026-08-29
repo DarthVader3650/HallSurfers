@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="DesafioData" format=3 uid="uid://1ryeuubk3sm3"]
+
+[ext_resource type="Script" uid="uid://bsqeb1w70jer1" path="res://Scripts/desafios_data.gd" id="1_kpr5y"]
+
+[resource]
+script = ExtResource("1_kpr5y")
+id = 6
+titulo = "Leyenda de Coaniquem"
+descripcion = "Acumula un total de 100.000 puntos."
+categoria = "Oro"
+metadata/_custom_type_script = "uid://bsqeb1w70jer1"

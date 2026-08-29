@@ -10,19 +10,19 @@ extends Button
 @export var plata: Texture2D
 @export var bronce: Texture2D
 
-func setup_desafio(datos_desafios: Dictionary) -> void:
-	título.text = datos_desafios["titulo"]
-	descripción.text = datos_desafios["descripcion"]
-	match datos_desafios["categoria"]:
-		"platino":
+func setup_desafios(datos_desafios: DesafioData) -> void:
+	título.text = datos_desafios.titulo
+	descripción.text = datos_desafios.descripcion
+	match datos_desafios.categoria:
+		"Diamante":
 			ícono.texture = platino
-		"oro":
+		"Oro":
 			ícono.texture = oro
-		"plata":
+		"Plata":
 			ícono.texture = plata
-		"bronce":
+		"Bronce":
 			ícono.texture = bronce
-	var esta_completado: bool = datos_desafios["completado"]
+	var esta_completado: bool = datos_desafios.estado
 	check.visible = esta_completado
 
 func _ready() -> void:

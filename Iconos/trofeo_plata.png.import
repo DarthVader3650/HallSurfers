@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bmmdftnx1r48n"
-path="res://.godot/imported/trofeo.PNG-1929a3e2d3b11d2651b3cbd57dbcac94.ctex"
+uid="uid://ce43ofc5nrtg4"
+path="res://.godot/imported/trofeo_plata.png-7cc234977ae12710fe5c64d550cb28cd.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Iconos/trofeo.PNG"
-dest_files=["res://.godot/imported/trofeo.PNG-1929a3e2d3b11d2651b3cbd57dbcac94.ctex"]
+source_file="res://Iconos/trofeo_plata.png"
+dest_files=["res://.godot/imported/trofeo_plata.png-7cc234977ae12710fe5c64d550cb28cd.ctex"]
 
 [params]
 

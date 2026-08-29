@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="DesafioData" format=3 uid="uid://cksmcctf3418l"]
+
+[ext_resource type="Script" uid="uid://bsqeb1w70jer1" path="res://Scripts/desafios_data.gd" id="1_f30ip"]
+
+[resource]
+script = ExtResource("1_f30ip")
+id = 7
+titulo = "Héroe Completo"
+descripcion = "Completa todos los desafíos."
+categoria = "Diamante"
+metadata/_custom_type_script = "uid://bsqeb1w70jer1"

@@ -1,6 +1,10 @@
 [gd_scene format=3 uid="uid://cggrjrw22oxra"]
 
 [ext_resource type="Script" uid="uid://yvh4q000m4t6" path="res://Scripts/desafío.gd" id="1_77olc"]
+[ext_resource type="Texture2D" uid="uid://bxo5j0xrgghno" path="res://Iconos/trofeo_diamante.png" id="2_5n4xy"]
+[ext_resource type="Texture2D" uid="uid://bgr3vbi8hlbtu" path="res://Iconos/trofeo_oro.png" id="3_5xmiw"]
+[ext_resource type="Texture2D" uid="uid://ce43ofc5nrtg4" path="res://Iconos/trofeo_plata.png" id="4_h0d5u"]
+[ext_resource type="Texture2D" uid="uid://fe8qxsedpggg" path="res://Iconos/trofeo_bronce.png" id="5_3ompt"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_m83aj"]
 bg_color = Color(0.4530015, 0.4442176, 0.49080998, 0.47058824)
@@ -35,6 +39,10 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_m83aj")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_hqguy")
 theme_override_styles/focus = SubResource("StyleBoxFlat_qmqfe")
 script = ExtResource("1_77olc")
+platino = ExtResource("2_5n4xy")
+oro = ExtResource("3_5xmiw")
+plata = ExtResource("4_h0d5u")
+bronce = ExtResource("5_3ompt")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=2361908]
 custom_minimum_size = Vector2(280, 90)
@@ -53,21 +61,29 @@ grow_vertical = 2
 
 [node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=1793913647]
 layout_mode = 2
+theme_override_constants/separation = 6
 
 [node name="Ícono" type="TextureRect" parent="MarginContainer/HBoxContainer" unique_id=600908890]
+custom_minimum_size = Vector2(0, 40)
+custom_maximum_size = Vector2(70, -1)
 layout_mode = 2
+size_flags_vertical = 4
 expand_mode = 3
+stretch_mode = 4
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer" unique_id=514970803]
+custom_maximum_size = Vector2(200, -1)
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
 
 [node name="Título" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=1293716207]
 layout_mode = 2
+theme_override_font_sizes/font_size = 20
 
 [node name="Descripción" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=2019192049]
 layout_mode = 2
+theme_override_font_sizes/font_size = 10
 
 [node name="Check" type="Label" parent="MarginContainer/HBoxContainer" unique_id=239712239]
 layout_mode = 2

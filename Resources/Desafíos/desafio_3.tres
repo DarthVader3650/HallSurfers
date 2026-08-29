@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="DesafioData" format=3 uid="uid://ma28mmja3x6l"]
+
+[ext_resource type="Script" uid="uid://bsqeb1w70jer1" path="res://Scripts/desafios_data.gd" id="1_dk1ky"]
+
+[resource]
+script = ExtResource("1_dk1ky")
+id = 2
+titulo = "Invencible"
+descripcion = "Completa un nivel en un intento."
+categoria = "Oro"
+metadata/_custom_type_script = "uid://bsqeb1w70jer1"
