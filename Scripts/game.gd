@@ -8,6 +8,7 @@ var cantidad_obstaculos: int
 var nivel_volumen: int
 var grado_de_flexion: int
 var tiempo_sesion: float
+var numero_intentos: int
 
 func _ready() -> void:
 	load_game()
@@ -15,6 +16,7 @@ func _ready() -> void:
 	cantidad_obstaculos = 10
 	grado_de_flexion = 45
 	tiempo_sesion = 10.0
+	numero_intentos = 3
 	#current_user_id = 1
 	#var user: UserData = UserData.new()
 	#user.id = 1

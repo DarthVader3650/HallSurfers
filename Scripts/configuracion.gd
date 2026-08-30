@@ -4,12 +4,14 @@ extends Control
 @onready var cantidad: SpinBox = %Cantidad
 @onready var grado: SpinBox = %Grado
 @onready var tiempo_total: SpinBox = %TiempoTotal
+@onready var choques: SpinBox = %Choques
 
 func _ready() -> void:
 	velocidad.value = Game.player_speed
 	cantidad.value = Game.cantidad_obstaculos
 	grado.value = Game.grado_de_flexion
 	tiempo_total.value = Game.tiempo_sesion
+	choques.value = Game.numero_intentos
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("volver"):
@@ -29,3 +31,6 @@ func _on_grado_value_changed(value: int) -> void:
 
 func _on_tiempo_sesion_value_changed(value: float) -> void:
 	Game.tiempo_sesion = value
+
+func _on_choques_value_changed(value: int) -> void:
+	Game.numero_intentos = value

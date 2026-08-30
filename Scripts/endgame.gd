@@ -3,10 +3,14 @@ extends CanvasLayer
 @onready var reiniciar: Button = $VBoxContainer/Reiniciar
 @onready var volver: Button = $VBoxContainer/Volver
 @onready var timer: Timer = $"../Timer"
+@onready var titulo_fin: Label = %TituloFin
 
 func _ready() -> void:
 	hide()
 	timer.timeout.connect(toggle_pause)
+
+func cambiar_titulo_fin_intentos() -> void:
+	titulo_fin.text = "Fin del juego"
 
 func toggle_pause() -> void:
 	timer.stop()

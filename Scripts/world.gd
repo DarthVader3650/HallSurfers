@@ -1,17 +1,16 @@
-# @tool
 extends Node3D
-
-# @export_tool_button("Generar Cubos") var hello_action: Callable = hello
 
 @onready var grid_map: GridMap = $GridMap
 @onready var player: CharacterBody3D = $Player
 @onready var suelo: StaticBody3D = $Suelo
 @onready var timer: Timer = $Timer
+@onready var endgame: CanvasLayer = $Endgame
 
 @export var suelos: PackedScene
 @export var monedas: PackedScene
 
 var carriles: Array[int] = [-3, 0, 3]
+var cantidad_choques: int = 0
 
 var spawn_distance: float = 70.0
 var final_suelo: float = 0.0
@@ -38,17 +37,6 @@ func _physics_process(delta: float) -> void:
 		spawn_suelo()
 		spawn_obstaculos()
 		spawn_monedas()
-	#choque_player()
-
-#func hello() -> void:
-	#var used_cells: Array[Vector3i] = grid_map.get_used_cells()
-	#for cell: Vector3i in used_cells:
-		#if cell.y == 0:
-			#grid_map.set_cell_item(cell, -1)
-#
-	#for i in 10:
-		#var cell := Vector3i(carriles.pick_random(), 0, randi_range(posicion_obstaculo_inicial, posicion_obstaculo_final))
-		#grid_map.set_cell_item(cell, 4)
 
 func spawn_suelo() -> void:
 	var nuevo_suelo = suelos.instantiate()
@@ -85,12 +73,11 @@ func spawn_monedas() -> void:
 		add_child(moneda)
 	posicion_monedas_inicial = posicion_monedas_final
 	posicion_monedas_final += -70	
-
-#func choque_player() -> void:
-	#var used_cells: Array[Vector3i] = grid_map.get_used_cells()
-	#var posicion_player = player.position
-	#for cell in used_cells:
-		#var cell_float: Vector3 = Vector3(cell)
-		#if cell_float == posicion_player:
-			#print("Chocó!!!")
 	
+func _on_area_choque_body_entered(body: Node3D) -> void:
+	if body is GridMap:
+		cantidad_choques += 1
+		if cantidad_choques == Game.numero_intentos:
+			timer.stop()
+			timer.timeout.emit()
+			endgame.cambiar_titulo_fin_intentos()
