@@ -9,6 +9,14 @@ var nivel_volumen: int
 var grado_de_flexion: int
 var tiempo_sesion: float
 var numero_intentos: int
+const DESAFIO_DIAMANTE = preload("uid://cksmcctf3418l")
+
+enum Category {
+	DIAMANTE,
+	ORO, 
+	PLATA,
+	BRONCE
+}
 
 func _ready() -> void:
 	load_game()
@@ -27,12 +35,20 @@ func _ready() -> void:
 	#users_data.push_back(user)
 	#save_game()
 
-class UserData: 
+class UserData:
+	signal change_monedas(value: int)
 	var id: int
 	var name: String = "COANIQUEM"
-	var monedas: int = 0
+	var monedas: int = 0:
+		set(value):
+			monedas = value
+			change_monedas.emit(value)
 	var skins_id: Array[int]
 	var banners_id: Array[int]
+	var favorite_color: Color
+	var desafios: Array[Desafio]
+	var puntuacion_total: int
+	var mejor_puntuacion: int
 	static func from_dicc(dicc: Dictionary) -> UserData:
 		var user_data = UserData.new()
 		user_data.id = dicc.id
@@ -40,6 +56,10 @@ class UserData:
 		user_data.monedas = dicc.monedas
 		user_data.skins_id.assign(dicc.skins_id)
 		user_data.banners_id.assign(dicc.banners_id)
+		user_data.favorite_color = Color(dicc.favorite_color if "favorite_color" in dicc else Color.BEIGE)
+		user_data.desafios.assign(dicc.desafios.map(Desafio.from_dicc) if "desafios" in dicc else [])
+		user_data.puntuacion_total = dicc.puntuacion_total if "puntuacion_total" in dicc else 0
+		user_data.mejor_puntuacion = dicc.mejor_puntuacion if "mejor_puntuacion" in dicc else 0
 		return user_data
 	func to_dicc() -> Dictionary:
 		return {
@@ -47,8 +67,49 @@ class UserData:
 			"name": name,
 			"monedas": monedas,
 			"skins_id": skins_id,
-			"banners_id": banners_id
+			"banners_id": banners_id,
+			"favorite_color": favorite_color.to_html(),
+			"desafios": desafios.map(func (desafio: Desafio) -> Dictionary: return desafio.to_dicc()),
+			"puntuacion_total": puntuacion_total,
+			"mejor_puntuacion": mejor_puntuacion,
 		}
+	func add_progreso(id_desafio: int, progress: int = 0, max_value: int = 0) -> void:
+		var completados: int = 0
+		var encontrado: bool = false
+		
+		for desafio in desafios:
+			if id_desafio == desafio.id:
+				desafio.progreso = clamp(desafio.progreso + progress, 0, max_value)
+				desafio.completado = progress >= max_value
+				encontrado = true
+				break
+				
+		if not encontrado:
+			var new_desafio: Desafio = Desafio.new()
+			new_desafio.id = id_desafio
+			new_desafio.progreso = clamp(progress, 0, max_value)
+			new_desafio.completado = progress >= max_value
+			desafios.append(new_desafio)
+			
+		for desafio in desafios:
+			if desafio.completado:
+				completados += 1
+		var desafio_index: int = desafios.find_custom(func (desafio: Desafio) -> bool: return desafio.id == DESAFIO_DIAMANTE.id)
+		var desafio_diamante: Desafio
+		
+		if desafio_index == -1:
+			desafio_diamante = Desafio.new()
+			desafio_diamante.id = DESAFIO_DIAMANTE.id
+			desafio_diamante.progreso = DESAFIO_DIAMANTE.max_valor
+			desafios.append(desafio_diamante)
+		else:
+			desafio_diamante = desafios[desafio_index]
+			
+		if completados >= DESAFIO_DIAMANTE.max_valor-1:
+			desafio_diamante.completado = true
+			desafio_diamante.progreso = DESAFIO_DIAMANTE.max_valor
+		else:
+			desafio_diamante.progreso = completados
 
 func load_game() -> void:
 	if not FileAccess.file_exists(save_path):
@@ -82,4 +143,21 @@ func comprar(tipo_elemento: String, id_elemento:int, valor_elemento: int, user: 
 		user.skins_id.append(id_elemento)
 	elif tipo_elemento == "Banner":
 		user.banners_id.append(id_elemento)
-	
+	save_game()
+
+class Desafio:
+	var id: int
+	var progreso: int
+	var completado: bool
+	static func from_dicc(dicc: Dictionary) -> Desafio:
+		var desafio = Desafio.new()
+		desafio.id = dicc.id
+		desafio.progreso = dicc.progreso
+		desafio.completado = dicc.completado if "completado" in dicc else false
+		return desafio
+	func to_dicc() -> Dictionary:
+		return {
+			"id": id,
+			"progreso": progreso,
+			"completado": completado,
+		}

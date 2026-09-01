@@ -5,6 +5,7 @@ const dash_distance = 3
 const dash_speed = 15.0
 var gravity = ProjectSettings.get_setting("physics/3d/default_gravity")
 var posicion = 0.5
+var saltos = 0
 
 @onready var grid_map: GridMap = $"../GridMap"
 
@@ -57,6 +58,7 @@ func _process(delta):
 		if rad_to_deg(atan2(-gravity_joy.y, -gravity_joy.x)) > Game.grado_de_flexion and is_on_floor() and not salto:
 			velocity.y = jump_velocity
 			salto = true
+			saltos += 1
 		elif rad_to_deg(atan2(-gravity_joy.y, -gravity_joy.x)) < 20 and salto:
 			salto = false
 		

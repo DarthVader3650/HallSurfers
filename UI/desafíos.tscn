@@ -4,36 +4,19 @@
 [ext_resource type="Script" uid="uid://ci73ewroifrj4" path="res://Scripts/desafíos_window.gd" id="2_h0or2"]
 [ext_resource type="PackedScene" uid="uid://cggrjrw22oxra" path="res://UI/tarjeta_desafío.tscn" id="3_ssl33"]
 [ext_resource type="Script" uid="uid://bsqeb1w70jer1" path="res://Scripts/desafios_data.gd" id="4_ssl33"]
-[ext_resource type="Resource" uid="uid://c70dw2cg7ksw3" path="res://Resources/Desafíos/desafio_1.tres" id="5_8cs1w"]
-[ext_resource type="Resource" uid="uid://dwyaca4hrasm5" path="res://Resources/Desafíos/desafio_2.tres" id="6_hd4it"]
-[ext_resource type="Resource" uid="uid://ma28mmja3x6l" path="res://Resources/Desafíos/desafio_3.tres" id="7_nvsuj"]
-[ext_resource type="Resource" uid="uid://b0qenc2ui211j" path="res://Resources/Desafíos/desafio_4.tres" id="8_b3fyc"]
-[ext_resource type="Resource" uid="uid://y14mj1xj2s8j" path="res://Resources/Desafíos/desafio_5.tres" id="9_aqdmc"]
-[ext_resource type="Resource" uid="uid://8j0s82mix5h4" path="res://Resources/Desafíos/desafio_6.tres" id="10_nnhbf"]
-[ext_resource type="Resource" uid="uid://1ryeuubk3sm3" path="res://Resources/Desafíos/desafio_7.tres" id="11_s8obg"]
-[ext_resource type="Resource" uid="uid://cksmcctf3418l" path="res://Resources/Desafíos/desafio_8.tres" id="12_2dwkl"]
+[ext_resource type="Resource" uid="uid://c70dw2cg7ksw3" path="res://Resources/Desafíos/desafio_completar_nivel.tres" id="5_8cs1w"]
+[ext_resource type="Resource" uid="uid://dwyaca4hrasm5" path="res://Resources/Desafíos/desafio_obten_todas_monedas.tres" id="6_hd4it"]
+[ext_resource type="Resource" uid="uid://ma28mmja3x6l" path="res://Resources/Desafíos/desafio_completar_un_intento.tres" id="7_nvsuj"]
+[ext_resource type="Resource" uid="uid://b0qenc2ui211j" path="res://Resources/Desafíos/desafio_25_saltos.tres" id="8_b3fyc"]
+[ext_resource type="Resource" uid="uid://y14mj1xj2s8j" path="res://Resources/Desafíos/desafio_todos_niveles.tres" id="9_aqdmc"]
+[ext_resource type="Resource" uid="uid://8j0s82mix5h4" path="res://Resources/Desafíos/desafio_sin_potenciadores.tres" id="10_nnhbf"]
+[ext_resource type="Resource" uid="uid://1ryeuubk3sm3" path="res://Resources/Desafíos/desafio_puntaje.tres" id="11_s8obg"]
+[ext_resource type="Resource" uid="uid://cksmcctf3418l" path="res://Resources/Desafíos/desafio_diamante.tres" id="12_2dwkl"]
+[ext_resource type="Resource" uid="uid://dlkd4j8kbydof" path="res://Resources/Desafíos/desafio_100_puntos.tres" id="13_hd4it"]
+[ext_resource type="PackedScene" uid="uid://ckw06x6js1fm0" path="res://UI/barra_controles.tscn" id="14_nvsuj"]
 
 [sub_resource type="Theme" id="Theme_d0u6y"]
 Label/fonts/font = ExtResource("1_xjyqm")
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g4v7s"]
-bg_color = Color(0, 0, 0, 1)
-corner_radius_top_left = 16
-corner_radius_bottom_left = 16
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yf5fn"]
-bg_color = Color(0.92941177, 0, 0.16470589, 1)
-corner_radius_top_left = 16
-corner_radius_top_right = 16
-corner_radius_bottom_right = 16
-corner_radius_bottom_left = 16
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_57qmd"]
-bg_color = Color(0.92156863, 0.7921569, 0, 1)
-corner_radius_top_left = 16
-corner_radius_top_right = 16
-corner_radius_bottom_right = 16
-corner_radius_bottom_left = 16
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h0or2"]
 bg_color = Color(0, 0, 0, 0.2627451)
@@ -102,14 +85,11 @@ layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 1.0
-offset_right = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme = SubResource("Theme_d0u6y")
 script = ExtResource("2_h0or2")
 tarjeta_scene = ExtResource("3_ssl33")
-desafios_data = Array[ExtResource("4_ssl33")]([ExtResource("5_8cs1w"), ExtResource("6_hd4it"), ExtResource("7_nvsuj"), ExtResource("8_b3fyc"), ExtResource("9_aqdmc"), ExtResource("10_nnhbf"), ExtResource("11_s8obg"), ExtResource("12_2dwkl")])
+desafios_data = Array[ExtResource("4_ssl33")]([ExtResource("5_8cs1w"), ExtResource("6_hd4it"), ExtResource("7_nvsuj"), ExtResource("8_b3fyc"), ExtResource("9_aqdmc"), ExtResource("10_nnhbf"), ExtResource("11_s8obg"), ExtResource("12_2dwkl"), ExtResource("13_hd4it")])
 
 [node name="Fondo" type="ColorRect" parent="." unique_id=107862363]
 layout_mode = 1
@@ -120,49 +100,6 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0.2901961, 0.6666667, 1)
 
-[node name="Fondo_2" type="Panel" parent="." unique_id=923310507]
-layout_mode = 1
-anchors_preset = 3
-anchor_left = 1.0
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -271.0
-offset_top = -40.0
-grow_horizontal = 0
-grow_vertical = 0
-theme_override_styles/panel = SubResource("StyleBoxFlat_g4v7s")
-
-[node name="button A" type="Panel" parent="." unique_id=773005456]
-layout_mode = 1
-anchors_preset = 3
-anchor_left = 1.0
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -257.0
-offset_top = -32.0
-offset_right = -229.0
-offset_bottom = -6.0
-grow_horizontal = 0
-grow_vertical = 0
-theme_override_styles/panel = SubResource("StyleBoxFlat_yf5fn")
-
-[node name="button B" type="Panel" parent="." unique_id=1680913639]
-layout_mode = 1
-anchors_preset = 3
-anchor_left = 1.0
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -124.0
-offset_top = -34.0
-offset_right = -96.0
-offset_bottom = -6.0
-grow_horizontal = 0
-grow_vertical = 0
-theme_override_styles/panel = SubResource("StyleBoxFlat_57qmd")
-
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=1217302325]
 layout_mode = 1
 anchors_preset = 15
@@ -170,6 +107,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = SubResource("Theme_d0u6y")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=923538191]
 layout_mode = 2
@@ -307,32 +245,5 @@ unique_name_in_owner = true
 layout_mode = 2
 columns = 2
 
-[node name="A-Button" type="Label" parent="." unique_id=688670356]
+[node name="Barra_controles" parent="." unique_id=487849450 instance=ExtResource("14_nvsuj")]
 layout_mode = 1
-anchors_preset = 3
-anchor_left = 1.0
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -248.0
-offset_top = -30.0
-offset_right = -133.0
-offset_bottom = -10.0
-grow_horizontal = 0
-grow_vertical = 0
-text = "A   Seleccionar"
-
-[node name="B-Button" type="Label" parent="." unique_id=316873590]
-layout_mode = 1
-anchors_preset = 3
-anchor_left = 1.0
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -115.0
-offset_top = -30.0
-offset_right = -41.0
-offset_bottom = -10.0
-grow_horizontal = 0
-grow_vertical = 0
-text = "B   Volver"

@@ -14,7 +14,8 @@ func setup_elementos(user: Game.UserData) -> void:
 	cantidad_monedas.text = "$" + str(user.monedas)
 
 func _ready() -> void:
-	grab_focus()
+	if get_index() == 1:
+		grab_focus()
 
 func _on_pressed() -> void:
 	Game.current_user_id = actual_user_id

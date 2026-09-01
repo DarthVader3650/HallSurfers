@@ -5,6 +5,7 @@ extends Control
 @onready var grado: SpinBox = %Grado
 @onready var tiempo_total: SpinBox = %TiempoTotal
 @onready var choques: SpinBox = %Choques
+@onready var volumen_slider: HSlider = $MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer/VolumenContainer/VolumenSlider
 
 func _ready() -> void:
 	velocidad.value = Game.player_speed
@@ -12,6 +13,7 @@ func _ready() -> void:
 	grado.value = Game.grado_de_flexion
 	tiempo_total.value = Game.tiempo_sesion
 	choques.value = Game.numero_intentos
+	volumen_slider.grab_focus.call_deferred()
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("volver"):

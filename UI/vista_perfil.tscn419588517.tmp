@@ -1,0 +1,465 @@
+[gd_scene format=3 uid="uid://yows022pju21"]
+
+[ext_resource type="Script" uid="uid://cwd85288sduql" path="res://Scripts/vista_perfil.gd" id="1_0yhtk"]
+[ext_resource type="Shader" uid="uid://c07dcmaurjfu5" path="res://Material/main_menu.gdshader" id="1_6dpht"]
+[ext_resource type="Texture2D" uid="uid://bh1byf0odu58h" path="res://icon.svg" id="2_0yhtk"]
+[ext_resource type="FontFile" uid="uid://7pbfwphor6x7" path="res://Fonts/Lexend_deca_font/static/LexendDeca-Medium.ttf" id="3_5pwcb"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_m1f37"]
+shader = ExtResource("1_6dpht")
+shader_parameter/color_izquierda = Color(0, 0.2901961, 0.6784314, 1)
+shader_parameter/color_derecha = Color(0.79607844, 0.42352942, 0.9019608, 1)
+shader_parameter/punto_inicio = 0.3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mi14j"]
+bg_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 16
+corner_radius_bottom_left = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kdrmh"]
+bg_color = Color(0.92156863, 0.7921569, 0, 1)
+corner_radius_top_left = 100
+corner_radius_top_right = 100
+corner_radius_bottom_right = 100
+corner_radius_bottom_left = 100
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_oefdo"]
+bg_color = Color(0.92941177, 0, 0.16470589, 1)
+corner_radius_top_left = 1000
+corner_radius_top_right = 1000
+corner_radius_bottom_right = 1000
+corner_radius_bottom_left = 1000
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6dpht"]
+bg_color = Color(0.61210114, 0.533487, 0.07304274, 0.6862745)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.5322962, 0.45582938, 0.17624083, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_57qmd"]
+bg_color = Color(0, 0, 0, 0.09803922)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.23753929, 0.23753911, 0.237539, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_d0u6y"]
+bg_color = Color(0.051970966, 0.051970966, 0.051970936, 0.69411767)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fcnqv"]
+bg_color = Color(0.9681273, 0, 0.04786423, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0yhtk"]
+bg_color = Color(0.6271752, 0.3188123, 0.96741813, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5pwcb"]
+bg_color = Color(0, 0.5136414, 0.9545794, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_m1f37"]
+bg_color = Color(0, 0.628112, 0.13522363, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[node name="VistaPerfil" type="Control" unique_id=1701497927]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_0yhtk")
+
+[node name="Fondo" type="ColorRect" parent="." unique_id=1117359587]
+material = SubResource("ShaderMaterial_m1f37")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.5568628, 0.8666667, 0.85490197, 1)
+
+[node name="Barra_controles" type="ColorRect" parent="." unique_id=272016930]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = 310.0
+offset_top = -40.0
+offset_right = 576.0
+grow_horizontal = 2
+grow_vertical = 0
+color = Color(0, 0, 0, 1)
+
+[node name="Corner" type="Panel" parent="Barra_controles" unique_id=2060331330]
+layout_mode = 0
+offset_left = -15.0
+offset_right = 25.0
+offset_bottom = 40.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_mi14j")
+
+[node name="Volver" type="Label" parent="Barra_controles" unique_id=651454017]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -103.0
+offset_top = -11.5
+offset_right = -14.0
+offset_bottom = 11.5
+grow_horizontal = 0
+grow_vertical = 2
+text = "Volver"
+
+[node name="B-button" type="Panel" parent="Barra_controles/Volver" unique_id=1024232026]
+layout_mode = 0
+offset_left = -29.0
+offset_top = -2.0
+offset_right = -4.0
+offset_bottom = 23.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_kdrmh")
+
+[node name="B" type="Label" parent="Barra_controles/Volver" unique_id=620939781]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -111.0
+offset_top = -13.5
+offset_right = -99.0
+offset_bottom = 9.5
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "B"
+
+[node name="Seleccionar" type="Label" parent="Barra_controles" unique_id=1442386709]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -229.0
+offset_top = -11.5
+offset_right = -140.0
+offset_bottom = 11.5
+grow_horizontal = 0
+grow_vertical = 2
+text = "Seleccionar"
+
+[node name="A-button" type="Panel" parent="Barra_controles/Seleccionar" unique_id=1423422099]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -118.0
+offset_top = -13.0
+offset_right = -93.0
+offset_bottom = 12.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_oefdo")
+
+[node name="A" type="Label" parent="Barra_controles/Seleccionar" unique_id=1462869819]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -111.0
+offset_top = -12.5
+offset_right = -99.0
+offset_bottom = 10.5
+grow_horizontal = 0
+grow_vertical = 2
+text = "A"
+
+[node name="MainContainer" type="MarginContainer" parent="." unique_id=589420452]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 50
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MainContainer" unique_id=1068093944]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="HeaderContainer" type="MarginContainer" parent="MainContainer/VBoxContainer" unique_id=569962879]
+custom_minimum_size = Vector2(0, 200)
+custom_maximum_size = Vector2(-1, 200)
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MainContainer/VBoxContainer/HeaderContainer" unique_id=647183734]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="IconoUsuario" type="TextureRect" parent="MainContainer/VBoxContainer/HeaderContainer/HBoxContainer" unique_id=780847974]
+unique_name_in_owner = true
+layout_mode = 2
+texture = ExtResource("2_0yhtk")
+expand_mode = 3
+stretch_mode = 4
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MainContainer/VBoxContainer/HeaderContainer/HBoxContainer" unique_id=614967176]
+layout_mode = 2
+alignment = 1
+
+[node name="TituloNombreUsuario" type="Label" parent="MainContainer/VBoxContainer/HeaderContainer/HBoxContainer/VBoxContainer" unique_id=1025745319]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_5pwcb")
+theme_override_font_sizes/font_size = 40
+text = "Nombre Usuario"
+
+[node name="MonedasContainer" type="PanelContainer" parent="MainContainer/VBoxContainer/HeaderContainer/HBoxContainer/VBoxContainer" unique_id=1447341466]
+custom_minimum_size = Vector2(0, 70)
+custom_maximum_size = Vector2(-1, 70)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_6dpht")
+
+[node name="MarginContainer" type="MarginContainer" parent="MainContainer/VBoxContainer/HeaderContainer/HBoxContainer/VBoxContainer/MonedasContainer" unique_id=123618894]
+layout_mode = 2
+theme_override_constants/margin_left = 35
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 35
+theme_override_constants/margin_bottom = 5
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MainContainer/VBoxContainer/HeaderContainer/HBoxContainer/VBoxContainer/MonedasContainer/MarginContainer" unique_id=1159896822]
+custom_maximum_size = Vector2(150, -1)
+layout_mode = 2
+alignment = 1
+
+[node name="CantidadMonedas" type="Label" parent="MainContainer/VBoxContainer/HeaderContainer/HBoxContainer/VBoxContainer/MonedasContainer/MarginContainer/VBoxContainer" unique_id=1215176029]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "🪙"
+
+[node name="Label2" type="Label" parent="MainContainer/VBoxContainer/HeaderContainer/HBoxContainer/VBoxContainer/MonedasContainer/MarginContainer/VBoxContainer" unique_id=299593824]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "monedas disponibles"
+
+[node name="BottomContainer" type="MarginContainer" parent="MainContainer/VBoxContainer" unique_id=1521140532]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_right = 20
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MainContainer/VBoxContainer/BottomContainer" unique_id=357130694]
+layout_mode = 2
+
+[node name="ColeccionablesContainer" type="PanelContainer" parent="MainContainer/VBoxContainer/BottomContainer/HBoxContainer" unique_id=902480219]
+custom_minimum_size = Vector2(525, 0)
+layout_mode = 2
+size_flags_horizontal = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_57qmd")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MainContainer/VBoxContainer/BottomContainer/HBoxContainer/ColeccionablesContainer" unique_id=311850442]
+layout_mode = 2
+alignment = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="MainContainer/VBoxContainer/BottomContainer/HBoxContainer/ColeccionablesContainer/VBoxContainer" unique_id=734955003]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_right = 10
+
+[node name="NivelesCompletados" type="VBoxContainer" parent="MainContainer/VBoxContainer/BottomContainer/HBoxContainer/ColeccionablesContainer/VBoxContainer/MarginContainer" unique_id=1076622844]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MainContainer/VBoxContainer/BottomContainer/HBoxContainer/ColeccionablesContainer/VBoxContainer/MarginContainer/NivelesCompletados" unique_id=1727365030]
+layout_mode = 2
+text = "🎮 Niveles Completados:"
+
+[node name="CantidadNiveles" type="Label" parent="MainContainer/VBoxContainer/BottomContainer/HBoxContainer/ColeccionablesContainer/VBoxContainer/MarginContainer/NivelesCompletados" unique_id=1092073211]
+unique_name_in_owner = true
+layout_mode = 2
+text = "0/10"
+
+[node name="NivelesBar" type="ProgressBar" parent="MainContainer/VBoxContainer/BottomContainer/HBoxContainer/ColeccionablesContainer/VBoxContainer/MarginContainer/NivelesCompletados" unique_id=342142551]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_d0u6y")
+theme_override_styles/fill = SubResource("StyleBoxFlat_fcnqv")
+
+[node name="MarginContainer2" type="MarginContainer" parent="MainContainer/VBoxContainer/BottomContainer/HBoxContainer/ColeccionablesContainer/VBoxContainer" unique_id=716521787]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_right = 10
+
+[node name="DesafiosCompletados" type="VBoxContainer" parent="MainContainer/VBoxContainer/BottomContainer/HBoxContainer/ColeccionablesContainer/VBoxContainer/MarginContainer2" unique_id=506606095]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MainContainer/VBoxContainer/BottomContainer/HBoxContainer/ColeccionablesContainer/VBoxContainer/MarginContainer2/DesafiosCompletados" unique_id=2101663942]
+layout_mode = 2
+text = "🎖 Desafios Completados:"
+
+[node name="CantidadDesafios" type="Label" parent="MainContainer/VBoxContainer/BottomContainer/HBoxContainer/ColeccionablesContainer/VBoxContainer/MarginContainer2/DesafiosCompletados" unique_id=2104650695]
+unique_name_in_owner = true
+layout_mode = 2
+text = "0/10"
+
+[node name="DesafiosBar" type="ProgressBar" parent="MainContainer/VBoxContainer/BottomContainer/HBoxContainer/ColeccionablesContainer/VBoxContainer/MarginContainer2/DesafiosCompletados" unique_id=514279972]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_d0u6y")
+theme_override_styles/fill = SubResource("StyleBoxFlat_0yhtk")
+
+[node name="MarginContainer3" type="MarginContainer" parent="MainContainer/VBoxContainer/BottomContainer/HBoxContainer/ColeccionablesContainer/VBoxContainer" unique_id=1180965105]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_right = 10
+
+[node name="SkinsColeccion" type="VBoxContainer" parent="MainContainer/VBoxContainer/BottomContainer/HBoxContainer/ColeccionablesContainer/VBoxContainer/MarginContainer3" unique_id=2096613378]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MainContainer/VBoxContainer/BottomContainer/HBoxContainer/ColeccionablesContainer/VBoxContainer/MarginContainer3/SkinsColeccion" unique_id=1876055547]
+layout_mode = 2
+text = "👤 Skins obtenidas:"
+
+[node name="CantidadSkins" type="Label" parent="MainContainer/VBoxContainer/BottomContainer/HBoxContainer/ColeccionablesContainer/VBoxContainer/MarginContainer3/SkinsColeccion" unique_id=215151951]
+unique_name_in_owner = true
+layout_mode = 2
+text = "0/10"
+
+[node name="SkinsBar" type="ProgressBar" parent="MainContainer/VBoxContainer/BottomContainer/HBoxContainer/ColeccionablesContainer/VBoxContainer/MarginContainer3/SkinsColeccion" unique_id=1403686034]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_d0u6y")
+theme_override_styles/fill = SubResource("StyleBoxFlat_5pwcb")
+
+[node name="MarginContainer4" type="MarginContainer" parent="MainContainer/VBoxContainer/BottomContainer/HBoxContainer/ColeccionablesContainer/VBoxContainer" unique_id=1820268577]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_right = 10
+
+[node name="BannersColeccion" type="VBoxContainer" parent="MainContainer/VBoxContainer/BottomContainer/HBoxContainer/ColeccionablesContainer/VBoxContainer/MarginContainer4" unique_id=96315264]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MainContainer/VBoxContainer/BottomContainer/HBoxContainer/ColeccionablesContainer/VBoxContainer/MarginContainer4/BannersColeccion" unique_id=1747860006]
+layout_mode = 2
+text = "🖼 Banners obtenidas:"
+
+[node name="CantidadBanners" type="Label" parent="MainContainer/VBoxContainer/BottomContainer/HBoxContainer/ColeccionablesContainer/VBoxContainer/MarginContainer4/BannersColeccion" unique_id=1404311073]
+unique_name_in_owner = true
+layout_mode = 2
+text = "0/10"
+
+[node name="BannersBar" type="ProgressBar" parent="MainContainer/VBoxContainer/BottomContainer/HBoxContainer/ColeccionablesContainer/VBoxContainer/MarginContainer4/BannersColeccion" unique_id=331092188]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_d0u6y")
+theme_override_styles/fill = SubResource("StyleBoxFlat_m1f37")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MainContainer/VBoxContainer/BottomContainer/HBoxContainer" unique_id=992452051]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="PanelContainer" type="PanelContainer" parent="MainContainer/VBoxContainer/BottomContainer/HBoxContainer/VBoxContainer" unique_id=74572150]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_57qmd")
+
+[node name="MarginContainer" type="MarginContainer" parent="MainContainer/VBoxContainer/BottomContainer/HBoxContainer/VBoxContainer/PanelContainer" unique_id=283512431]
+layout_mode = 2
+theme_override_constants/margin_left = 25
+theme_override_constants/margin_top = 25
+theme_override_constants/margin_right = 25
+theme_override_constants/margin_bottom = 25
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MainContainer/VBoxContainer/BottomContainer/HBoxContainer/VBoxContainer/PanelContainer/MarginContainer" unique_id=1339899567]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="IconoPuntuacion" type="TextureRect" parent="MainContainer/VBoxContainer/BottomContainer/HBoxContainer/VBoxContainer/PanelContainer/MarginContainer/HBoxContainer" unique_id=1044642299]
+unique_name_in_owner = true
+layout_mode = 2
+texture = ExtResource("2_0yhtk")
+expand_mode = 2
+stretch_mode = 4
+
+[node name="PuntuacionMasAlta" type="Label" parent="MainContainer/VBoxContainer/BottomContainer/HBoxContainer/VBoxContainer/PanelContainer/MarginContainer/HBoxContainer" unique_id=1705518963]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_5pwcb")
+theme_override_font_sizes/font_size = 24
+text = "Puntuación más alta: "
+
+[node name="PanelContainer2" type="PanelContainer" parent="MainContainer/VBoxContainer/BottomContainer/HBoxContainer/VBoxContainer" unique_id=1747038091]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_57qmd")
+
+[node name="MarginContainer" type="MarginContainer" parent="MainContainer/VBoxContainer/BottomContainer/HBoxContainer/VBoxContainer/PanelContainer2" unique_id=2085906535]
+layout_mode = 2
+theme_override_constants/margin_left = 25
+theme_override_constants/margin_top = 25
+theme_override_constants/margin_right = 25
+theme_override_constants/margin_bottom = 25
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MainContainer/VBoxContainer/BottomContainer/HBoxContainer/VBoxContainer/PanelContainer2/MarginContainer" unique_id=750361706]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="IconoIntentos" type="TextureRect" parent="MainContainer/VBoxContainer/BottomContainer/HBoxContainer/VBoxContainer/PanelContainer2/MarginContainer/HBoxContainer" unique_id=654769003]
+unique_name_in_owner = true
+layout_mode = 2
+texture = ExtResource("2_0yhtk")
+expand_mode = 2
+stretch_mode = 4
+
+[node name="IntentosTotales" type="Label" parent="MainContainer/VBoxContainer/BottomContainer/HBoxContainer/VBoxContainer/PanelContainer2/MarginContainer/HBoxContainer" unique_id=1965691998]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_5pwcb")
+theme_override_font_sizes/font_size = 24
+text = "Intentos totales: "

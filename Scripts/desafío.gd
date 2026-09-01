@@ -4,26 +4,42 @@ extends Button
 @onready var título: Label = $MarginContainer/HBoxContainer/VBoxContainer/Título
 @onready var descripción: Label = $MarginContainer/HBoxContainer/VBoxContainer/Descripción
 @onready var check: Label = $MarginContainer/HBoxContainer/Check
+@onready var barra_progreso: ProgressBar = %BarraProgreso
+@onready var label_progreso: Label = %LabelProgreso
 
 @export var platino: Texture2D
 @export var oro: Texture2D
 @export var plata: Texture2D
 @export var bronce: Texture2D
 
+var user: Game.UserData = Game.get_current_user()
+
 func setup_desafios(datos_desafios: DesafioData) -> void:
+	var esta_completado: bool = false
+	var progreso_desafio: int = 0
+	if datos_desafios.max_valor != 0:
+		barra_progreso.visible = true
+	for desafio: Game.Desafio in user.desafios:
+		if datos_desafios.id == desafio.id:
+			progreso_desafio = desafio.progreso
+			esta_completado = desafio.completado
+	barra_progreso.max_value = datos_desafios.max_valor
+	barra_progreso.value = progreso_desafio
+	label_progreso.text = "%d/%d" % [progreso_desafio, datos_desafios.max_valor]
 	título.text = datos_desafios.titulo
 	descripción.text = datos_desafios.descripcion
 	match datos_desafios.categoria:
-		"Diamante":
+		Game.Category.DIAMANTE:
 			ícono.texture = platino
-		"Oro":
+		Game.Category.ORO:
 			ícono.texture = oro
-		"Plata":
+		Game.Category.PLATA:
 			ícono.texture = plata
-		"Bronce":
+		Game.Category.BRONCE:
 			ícono.texture = bronce
-	var esta_completado: bool = datos_desafios.estado
 	check.visible = esta_completado
 
 func _ready() -> void:
-	grab_focus()
+	barra_progreso.hide()
+	if get_index() == 0:
+		grab_focus()

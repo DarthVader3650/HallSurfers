@@ -3,25 +3,7 @@
 [ext_resource type="Script" uid="uid://dhwnt1tur4g6l" path="res://Scripts/marcadores.gd" id="1_g1fqf"]
 [ext_resource type="FontFile" uid="uid://cdsle2tknjyts" path="res://Fonts/Lexend_deca_font/LexendDeca-VariableFont_wght.ttf" id="2_4q8r6"]
 [ext_resource type="PackedScene" uid="uid://dnqbebyw7nccy" path="res://UI/fila_leaderboard.tscn" id="2_8q5o0"]
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yf5fn"]
-bg_color = Color(0, 0, 0, 1)
-corner_radius_top_left = 16
-corner_radius_bottom_left = 16
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4q8r6"]
-bg_color = Color(0.92156863, 0.7921569, 0, 1)
-corner_radius_top_left = 100
-corner_radius_top_right = 100
-corner_radius_bottom_right = 100
-corner_radius_bottom_left = 100
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8q5o0"]
-bg_color = Color(0.92941177, 0, 0.16470589, 1)
-corner_radius_top_left = 1000
-corner_radius_top_right = 1000
-corner_radius_bottom_right = 1000
-corner_radius_bottom_left = 1000
+[ext_resource type="PackedScene" uid="uid://ckw06x6js1fm0" path="res://UI/barra_controles.tscn" id="3_rs67q"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g4v7s"]
 bg_color = Color(0, 0, 0, 0.2627451)
@@ -74,110 +56,8 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0.2901961, 0.6666667, 1)
 
-[node name="Barra_controles" type="ColorRect" parent="." unique_id=1893399563]
+[node name="Barra_controles" parent="." unique_id=487849450 instance=ExtResource("3_rs67q")]
 layout_mode = 1
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = 310.0
-offset_top = -40.0
-offset_right = 576.0
-grow_horizontal = 2
-grow_vertical = 0
-color = Color(0, 0, 0, 1)
-
-[node name="Corner" type="Panel" parent="Barra_controles" unique_id=343283197]
-layout_mode = 0
-offset_left = -15.0
-offset_right = 25.0
-offset_bottom = 40.0
-theme_override_styles/panel = SubResource("StyleBoxFlat_yf5fn")
-
-[node name="Volver" type="Label" parent="Barra_controles" unique_id=1719648825]
-layout_mode = 1
-anchors_preset = 6
-anchor_left = 1.0
-anchor_top = 0.5
-anchor_right = 1.0
-anchor_bottom = 0.5
-offset_left = -103.0
-offset_top = -11.5
-offset_right = -14.0
-offset_bottom = 11.5
-grow_horizontal = 0
-grow_vertical = 2
-text = "Volver"
-
-[node name="B-button" type="Panel" parent="Barra_controles/Volver" unique_id=1346535292]
-layout_mode = 0
-offset_left = -29.0
-offset_top = -2.0
-offset_right = -4.0
-offset_bottom = 23.0
-theme_override_styles/panel = SubResource("StyleBoxFlat_4q8r6")
-
-[node name="B" type="Label" parent="Barra_controles/Volver" unique_id=1221940947]
-layout_mode = 1
-anchors_preset = 6
-anchor_left = 1.0
-anchor_top = 0.5
-anchor_right = 1.0
-anchor_bottom = 0.5
-offset_left = -111.0
-offset_top = -13.5
-offset_right = -99.0
-offset_bottom = 9.5
-grow_horizontal = 0
-grow_vertical = 2
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-text = "B"
-
-[node name="Seleccionar" type="Label" parent="Barra_controles" unique_id=712042348]
-layout_mode = 1
-anchors_preset = 6
-anchor_left = 1.0
-anchor_top = 0.5
-anchor_right = 1.0
-anchor_bottom = 0.5
-offset_left = -229.0
-offset_top = -11.5
-offset_right = -140.0
-offset_bottom = 11.5
-grow_horizontal = 0
-grow_vertical = 2
-text = "Seleccionar"
-
-[node name="A-button" type="Panel" parent="Barra_controles/Seleccionar" unique_id=576704600]
-layout_mode = 1
-anchors_preset = 6
-anchor_left = 1.0
-anchor_top = 0.5
-anchor_right = 1.0
-anchor_bottom = 0.5
-offset_left = -118.0
-offset_top = -13.0
-offset_right = -93.0
-offset_bottom = 12.0
-grow_horizontal = 0
-grow_vertical = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_8q5o0")
-
-[node name="A" type="Label" parent="Barra_controles/Seleccionar" unique_id=1660329607]
-layout_mode = 1
-anchors_preset = 6
-anchor_left = 1.0
-anchor_top = 0.5
-anchor_right = 1.0
-anchor_bottom = 0.5
-offset_left = -111.0
-offset_top = -13.5
-offset_right = -99.0
-offset_bottom = 9.5
-grow_horizontal = 0
-grow_vertical = 2
-text = "A"
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=854194320]
 layout_mode = 1

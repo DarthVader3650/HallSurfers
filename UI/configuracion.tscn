@@ -2,6 +2,7 @@
 
 [ext_resource type="FontFile" uid="uid://7pbfwphor6x7" path="res://Fonts/Lexend_deca_font/static/LexendDeca-Medium.ttf" id="1_uk8ga"]
 [ext_resource type="Script" uid="uid://ukuaw5t3vyl8" path="res://Scripts/configuracion.gd" id="2_vw167"]
+[ext_resource type="Script" uid="uid://cdvfgrgeq6yk0" path="res://Scripts/spin_box_value.gd" id="3_eoruc"]
 
 [sub_resource type="Theme" id="Theme_g4v7s"]
 Label/font_sizes/font_size = 32
@@ -44,15 +45,12 @@ grow_vertical = 2
 color = Color(0.62748706, 0.46541923, 0.9493359, 1)
 
 [node name="Barra_controles" type="ColorRect" parent="." unique_id=171146126]
+custom_minimum_size = Vector2(0, 35)
 layout_mode = 1
-anchors_preset = 7
-anchor_left = 0.5
+anchors_preset = 12
 anchor_top = 1.0
-anchor_right = 0.5
+anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -576.0
-offset_top = -40.0
-offset_right = 576.0
 grow_horizontal = 2
 grow_vertical = 0
 color = Color(0, 0, 0, 1)
@@ -181,10 +179,10 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_g4v7s")
 [node name="MainContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer" unique_id=1828580731]
 layout_mode = 2
 size_flags_vertical = 3
-theme_override_constants/margin_left = 15
-theme_override_constants/margin_top = 15
-theme_override_constants/margin_right = 15
-theme_override_constants/margin_bottom = 15
+theme_override_constants/margin_left = 200
+theme_override_constants/margin_top = 60
+theme_override_constants/margin_right = 200
+theme_override_constants/margin_bottom = 60
 
 [node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/VBoxContainer/MainContainer" unique_id=181286711]
 layout_mode = 2
@@ -199,6 +197,7 @@ layout_mode = 2
 
 [node name="Label" type="Label" parent="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer/VolumenContainer" unique_id=2091698985]
 layout_mode = 2
+size_flags_horizontal = 3
 text = "Volumen: "
 
 [node name="VolumenSlider" type="HSlider" parent="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer/VolumenContainer" unique_id=1876835507]
@@ -212,20 +211,22 @@ layout_mode = 2
 
 [node name="Label" type="Label" parent="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer/VelocidadContainer" unique_id=1673487646]
 layout_mode = 2
+size_flags_horizontal = 3
 text = "Velocidad del jugador: "
 
 [node name="Velocidad" type="SpinBox" parent="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer/VelocidadContainer" unique_id=95639526]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_constants/buttons_width = 32
 rounded = true
 alignment = 1
+script = ExtResource("3_eoruc")
 
 [node name="ObstaculosContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer" unique_id=1081017678]
 layout_mode = 2
 
 [node name="Label" type="Label" parent="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer/ObstaculosContainer" unique_id=1838978314]
 layout_mode = 2
+size_flags_horizontal = 3
 text = "Cantidad de obstáculos: "
 
 [node name="Cantidad" type="SpinBox" parent="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer/ObstaculosContainer" unique_id=205677150]
@@ -233,12 +234,14 @@ unique_name_in_owner = true
 layout_mode = 2
 rounded = true
 alignment = 1
+script = ExtResource("3_eoruc")
 
 [node name="GradoContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer" unique_id=890338659]
 layout_mode = 2
 
 [node name="Label" type="Label" parent="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer/GradoContainer" unique_id=444033347]
 layout_mode = 2
+size_flags_horizontal = 3
 text = "Grado de flexión del brazo: "
 
 [node name="Grado" type="SpinBox" parent="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer/GradoContainer" unique_id=936461118]
@@ -246,12 +249,14 @@ unique_name_in_owner = true
 layout_mode = 2
 rounded = true
 alignment = 1
+script = ExtResource("3_eoruc")
 
 [node name="TiempoContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer" unique_id=666578620]
 layout_mode = 2
 
 [node name="Label" type="Label" parent="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer/TiempoContainer" unique_id=514051997]
 layout_mode = 2
+size_flags_horizontal = 3
 text = "Tiempo de la sesión (en segundos): "
 
 [node name="TiempoTotal" type="SpinBox" parent="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer/TiempoContainer" unique_id=1630811697]
@@ -260,6 +265,7 @@ layout_mode = 2
 max_value = 300.0
 rounded = true
 alignment = 1
+script = ExtResource("3_eoruc")
 
 [node name="PerfilesContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer" unique_id=1628224914]
 layout_mode = 2
@@ -273,6 +279,7 @@ layout_mode = 2
 
 [node name="Label" type="Label" parent="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer/IntentosContainer" unique_id=117124584]
 layout_mode = 2
+size_flags_horizontal = 3
 text = "Choques permitidos: "
 
 [node name="Choques" type="SpinBox" parent="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer/IntentosContainer" unique_id=223557020]
@@ -280,6 +287,7 @@ unique_name_in_owner = true
 layout_mode = 2
 rounded = true
 alignment = 1
+script = ExtResource("3_eoruc")
 
 [connection signal="value_changed" from="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer/VolumenContainer/VolumenSlider" to="." method="_on_volumen_slider_value_changed"]
 [connection signal="value_changed" from="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer/VelocidadContainer/Velocidad" to="." method="_on_velocidad_value_changed"]

@@ -10,9 +10,13 @@ extends Control
 
 @onready var desafios_container: GridContainer = %DesafiosContainer
 
+const DESAFIO_DIAMANTE = preload("uid://cksmcctf3418l")
+var user: Game.UserData = Game.get_current_user()
+
 func _ready() -> void:
 	generar_lista_ui()
 	contar_trofeos(desafios_data)
+	progreso_trofeos.value = user.desafios.filter(func (desafio: Game.Desafio) -> bool: return desafio.completado).size()
 	
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("volver"):
@@ -32,17 +36,17 @@ func contar_trofeos(lista: Array[DesafioData]) -> void:
 	var contador_total: int = 0
 	for desafio in lista:
 		match desafio.categoria:
-			"Diamante":
+			Game.Category.DIAMANTE:
 				contador_diamond += 1
-			"Oro":
+			Game.Category.ORO:
 				contador_oro += 1
-			"Plata":
+			Game.Category.PLATA:
 				contador_plata += 1
-			"Bronce":
+			Game.Category.BRONCE:
 				contador_bronce += 1
 	label_diamante.text += " 0/%d" % contador_diamond
 	label_oro.text += " 0/%d" % contador_oro
 	label_plata.text += " 0/%d" % contador_plata
 	label_bronce.text += " 0/%d" % contador_bronce
 	contador_total += contador_diamond + contador_bronce + contador_oro + contador_plata
-	progreso_trofeos.max_value = contador_total
+	progreso_trofeos.max_value = DESAFIO_DIAMANTE.max_valor

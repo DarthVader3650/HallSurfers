@@ -4,7 +4,6 @@
 [ext_resource type="Shader" uid="uid://c07dcmaurjfu5" path="res://Material/main_menu.gdshader" id="1_x84jf"]
 [ext_resource type="FontFile" uid="uid://8o3atitilpiu" path="res://Fonts/Lexend_deca_font/static/LexendDeca-Bold.ttf" id="2_pj5ft"]
 [ext_resource type="PackedScene" uid="uid://cusblbkmlbo65" path="res://UI/tarjeta_usuario.tscn" id="2_u71sd"]
-[ext_resource type="Script" uid="uid://dcud8ene8ohxa" path="res://Scripts/nuevo_perfil.gd" id="3_m4vge"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_pj5ft"]
 shader = ExtResource("1_x84jf")
@@ -78,15 +77,12 @@ grow_vertical = 2
 color = Color(0.5568628, 0.8666667, 0.85490197, 1)
 
 [node name="Barra_controles" type="ColorRect" parent="." unique_id=1657962640]
+custom_minimum_size = Vector2(0, 35)
 layout_mode = 1
-anchors_preset = 7
-anchor_left = 0.5
+anchors_preset = 12
 anchor_top = 1.0
-anchor_right = 0.5
+anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -576.0
-offset_top = -40.0
-offset_right = 576.0
 grow_horizontal = 2
 grow_vertical = 0
 color = Color(0, 0, 0, 1)
@@ -168,9 +164,9 @@ anchor_top = 0.5
 anchor_right = 1.0
 anchor_bottom = 0.5
 offset_left = -111.0
-offset_top = -13.5
+offset_top = -12.5
 offset_right = -99.0
-offset_bottom = 9.5
+offset_bottom = 10.5
 grow_horizontal = 0
 grow_vertical = 2
 text = "A"
@@ -206,60 +202,6 @@ theme_override_fonts/font = ExtResource("2_pj5ft")
 theme_override_font_sizes/font_size = 20
 text = "Selecciona un perfil o crea el tuyo"
 
-[node name="TarjetasContainer" type="HBoxContainer" parent="." unique_id=16701484]
-custom_minimum_size = Vector2(0, 300)
-custom_maximum_size = Vector2(750, -1)
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -20.0
-offset_top = -20.0
-offset_right = 20.0
-offset_bottom = 20.0
-grow_horizontal = 2
-grow_vertical = 2
-alignment = 1
-
-[node name="NuevoPerfil" type="Button" parent="TarjetasContainer" unique_id=1521565962]
-custom_minimum_size = Vector2(250, 0)
-layout_mode = 2
-theme_override_styles/normal = SubResource("StyleBoxFlat_g4v7s")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_pj5ft")
-theme_override_styles/focus = SubResource("StyleBoxFlat_yf5fn")
-script = ExtResource("3_m4vge")
-
-[node name="VBoxContainer" type="VBoxContainer" parent="TarjetasContainer/NuevoPerfil" unique_id=1017717236]
-custom_minimum_size = Vector2(200, 210)
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -20.0
-offset_top = -20.0
-offset_right = 20.0
-offset_bottom = 20.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="Label" type="Label" parent="TarjetasContainer/NuevoPerfil/VBoxContainer" unique_id=133924140]
-layout_mode = 2
-theme_override_font_sizes/font_size = 90
-text = "+"
-horizontal_alignment = 1
-
-[node name="Label2" type="Label" parent="TarjetasContainer/NuevoPerfil/VBoxContainer" unique_id=1344843429]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.8732984, 0.8732984, 0.8732984, 1)
-theme_override_fonts/font = ExtResource("2_pj5ft")
-theme_override_font_sizes/font_size = 24
-text = "Nuevo Perfil"
-horizontal_alignment = 1
-
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=1951946145]
 layout_mode = 1
 anchors_preset = 15
@@ -268,7 +210,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/margin_left = 120
-theme_override_constants/margin_top = 120
+theme_override_constants/margin_top = 180
 theme_override_constants/margin_right = 120
 theme_override_constants/margin_bottom = 60
 
@@ -278,15 +220,16 @@ follow_focus = true
 
 [node name="TarjetasBigContainer" type="GridContainer" parent="MarginContainer/ScrollContainer" unique_id=1793585065]
 layout_mode = 2
+size_flags_horizontal = 6
 columns = 3
 
 [node name="NuevoPerfil2" type="Button" parent="MarginContainer/ScrollContainer/TarjetasBigContainer" unique_id=2009755638]
 custom_minimum_size = Vector2(250, 300)
 layout_mode = 2
+size_flags_horizontal = 6
 theme_override_styles/normal = SubResource("StyleBoxFlat_g4v7s")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_pj5ft")
 theme_override_styles/focus = SubResource("StyleBoxFlat_yf5fn")
-script = ExtResource("3_m4vge")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/ScrollContainer/TarjetasBigContainer/NuevoPerfil2" unique_id=387847280]
 custom_minimum_size = Vector2(200, 210)
@@ -317,4 +260,4 @@ theme_override_font_sizes/font_size = 24
 text = "Nuevo Perfil"
 horizontal_alignment = 1
 
-[connection signal="pressed" from="TarjetasContainer/NuevoPerfil" to="." method="_on_nuevo_perfil_pressed"]
+[connection signal="pressed" from="MarginContainer/ScrollContainer/TarjetasBigContainer/NuevoPerfil2" to="." method="_on_nuevo_perfil_pressed"]

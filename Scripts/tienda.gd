@@ -14,6 +14,7 @@ func _ready() -> void:
 	var user: Game.UserData = Game.get_current_user()
 	cantidad_monedas.text = str(user.monedas) + " monedas"
 	generar_lista_skins()
+	user.change_monedas.connect(_on_monedas_change)
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("volver"):
@@ -41,3 +42,6 @@ func _on_banners_pressed() -> void:
 	if banners_mostrados == false:
 		banners_mostrados = true
 		generar_lista_banners()
+
+func _on_monedas_change(value: int) -> void:
+	cantidad_monedas.text = str(value) + " monedas"

@@ -30,3 +30,6 @@ func _on_tienda_pressed() -> void:
 
 func _on_desafios_pressed() -> void:
 	get_tree().change_scene_to_file("res://UI/desafíos.tscn")
+
+func _on_perfil_pressed() -> void:
+	get_tree().change_scene_to_file("res://UI/vista_perfil.tscn")

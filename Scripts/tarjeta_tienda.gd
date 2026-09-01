@@ -9,7 +9,8 @@ var user: Game.UserData = Game.get_current_user()
 var id_elemento: int
 
 func _ready() -> void:
-	grab_focus()
+	if get_index() == 0:
+		grab_focus()
 
 #func setup_elemento(datos_tienda: Dictionary) -> void:
 	#ícono.texture = ICON
@@ -47,3 +48,4 @@ func _on_pressed() -> void:
 			print("Se compró")
 		else:
 			print("No hay plata :(")
+	

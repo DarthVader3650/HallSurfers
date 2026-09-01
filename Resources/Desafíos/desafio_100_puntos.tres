@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="DesafioData" format=3 uid="uid://dlkd4j8kbydof"]
+
+[ext_resource type="Script" uid="uid://bsqeb1w70jer1" path="res://Scripts/desafios_data.gd" id="1_qfe3n"]
+
+[resource]
+script = ExtResource("1_qfe3n")
+id = 8
+titulo = "¡100 puntos!"
+descripcion = "Consigue 100 puntos en un nivel."
+categoria = 3
+max_valor = 100
+metadata/_custom_type_script = "uid://bsqeb1w70jer1"

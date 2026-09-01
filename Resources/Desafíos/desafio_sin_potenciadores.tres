@@ -1,11 +1,11 @@
 [gd_resource type="Resource" script_class="DesafioData" format=3 uid="uid://8j0s82mix5h4"]
 
-[ext_resource type="Script" uid="uid://bsqeb1w70jer1" path="res://Scripts/desafios_data.gd" id="1_74w5p"]
+[ext_resource type="Script" uid="uid://bsqeb1w70jer1" path="res://Scripts/desafios_data.gd" id="1_swqcb"]
 
 [resource]
-script = ExtResource("1_74w5p")
+script = ExtResource("1_swqcb")
 id = 5
 titulo = "¡Sin poderes!"
 descripcion = "Completa un nivel sin usar potenciadores."
-categoria = "Plata"
+categoria = 2
 metadata/_custom_type_script = "uid://bsqeb1w70jer1"
