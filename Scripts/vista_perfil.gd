@@ -15,10 +15,21 @@ var user: Game.UserData = Game.get_current_user()
 @onready var banners_bar: ProgressBar = %BannersBar
 @onready var puntuacion_mas_alta: Label = %PuntuacionMasAlta
 @onready var intentos_totales: Label = %IntentosTotales
+const DESAFIO_DIAMANTE = preload("uid://cksmcctf3418l")
 
 func _ready() -> void:
 	titulo_nombre_usuario.text = user.name
 	cantidad_monedas.text += str(user.monedas)
+	cantidad_desafios.text = "%d/9" % user.desafios.filter(func (desafio: Game.Desafio) -> bool: return desafio.completado).size()
+	desafios_bar.max_value = DESAFIO_DIAMANTE.max_valor
+	desafios_bar.value = user.desafios.filter(func (desafio: Game.Desafio) -> bool: return desafio.completado).size()
+	cantidad_skins.text = "%d/3" % user.skins_id.size()
+	skins_bar.max_value = 3
+	skins_bar.value = user.skins_id.size()
+	cantidad_banners.text = "%d/1" % user.banners_id.size()
+	banners_bar.max_value = 1
+	banners_bar.value = user.banners_id.size()
+	puntuacion_mas_alta.text += "%d" % user.mejor_puntuacion
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("volver"):

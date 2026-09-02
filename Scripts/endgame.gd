@@ -5,6 +5,7 @@ extends CanvasLayer
 @onready var timer: Timer = $"../Timer"
 @onready var titulo_fin: Label = %TituloFin
 @onready var player: CharacterBody3D = $"../Player"
+
 const DESAFIO_PUNTAJE = preload("uid://1ryeuubk3sm3")
 const DESAFIO_25_SALTOS = preload("uid://b0qenc2ui211j")
 const DESAFIO_COMPLETAR_NIVEL = preload("uid://c70dw2cg7ksw3")
@@ -15,24 +16,33 @@ const DESAFIO_SIN_POTENCIADORES = preload("uid://8j0s82mix5h4")
 const DESAFIO_TODOS_NIVELES = preload("uid://y14mj1xj2s8j")
 const DESAFIO_100_PUNTOS = preload("uid://dlkd4j8kbydof")
 
+var perdio_jugador: bool
+
 func _ready() -> void:
 	hide()
-	timer.timeout.connect(toggle_pause)
+	timer.timeout.connect(finalizar_partida.bind(false))
 
-func cambiar_titulo_fin_intentos() -> void:
-	titulo_fin.text = "Fin del juego"
+func finalizar_partida(es_derrota: bool = false) -> void:
+	perdio_jugador = es_derrota
+	if es_derrota:
+		titulo_fin.text = "Fin del juego"
+	else:
+		titulo_fin.text = "¡Nivel completado!"
+	toggle_pause()
 
 func toggle_pause() -> void:
 	var user: Game.UserData = Game.get_current_user()
 	var puntuacion_obtenida: int = player.monedas_recolectadas*10 + (-int(player.position.z))*10
-	user.add_progreso(DESAFIO_PUNTAJE.id, puntuacion_obtenida, DESAFIO_PUNTAJE.max_valor)
-	user.add_progreso(DESAFIO_100_PUNTOS.id, puntuacion_obtenida, DESAFIO_100_PUNTOS.max_valor)
-	user.puntuacion_total += puntuacion_obtenida
-	if user.mejor_puntuacion < puntuacion_obtenida:
-		user.mejor_puntuacion = puntuacion_obtenida
-	user.add_progreso(DESAFIO_COMPLETAR_NIVEL.id)
-	user.add_progreso(DESAFIO_25_SALTOS.id, clamp(player.saltos, 0, DESAFIO_25_SALTOS.max_valor), DESAFIO_25_SALTOS.max_valor)
-	Game.save_game()
+	if not perdio_jugador:
+		user.add_progreso(DESAFIO_PUNTAJE.id, puntuacion_obtenida, DESAFIO_PUNTAJE.max_valor)
+		user.add_progreso(DESAFIO_100_PUNTOS.id, puntuacion_obtenida, DESAFIO_100_PUNTOS.max_valor)
+		user.puntuacion_total += puntuacion_obtenida
+		if user.mejor_puntuacion < puntuacion_obtenida:
+			user.mejor_puntuacion = puntuacion_obtenida
+		user.add_progreso(DESAFIO_COMPLETAR_NIVEL.id)
+		user.add_progreso(DESAFIO_25_SALTOS.id, clamp(player.saltos, 0, DESAFIO_25_SALTOS.max_valor), DESAFIO_25_SALTOS.max_valor)
+		user.monedas += player.monedas_recolectadas
+		Game.save_game()
 	await get_tree().create_timer(0.1).timeout
 	var pausar = not get_tree().paused
 	get_tree().paused = pausar

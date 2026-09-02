@@ -9,10 +9,12 @@ func _ready() -> void:
 	añadir_fila()
 
 func añadir_fila() -> void:
-	for user in lista_usuarios:
+	var usuarios_con_record = lista_usuarios.filter(func (user: Game.UserData) -> bool: return (user.mejor_puntuacion != 0))
+	usuarios_con_record.sort_custom(func (a, b): return a.mejor_puntuacion > b.mejor_puntuacion)
+	for user in usuarios_con_record:
 		var fila = filas.instantiate()
 		leaderboard.add_child(fila)
-		fila.set_data(user.id, user.name, 1000, user.id + 1)
+		fila.set_data(user.id, user.name, user.mejor_puntuacion, user.monedas)
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("volver"):

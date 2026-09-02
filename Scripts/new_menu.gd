@@ -6,6 +6,7 @@ var user: Game.UserData = Game.get_current_user()
 @onready var nombre_usuario: Label = %NombreUsuario
 @onready var monedas_usuario: Label = %MonedasUsuario
 @onready var start: Button = $MarginContainer/GranContainer/BotonesContainer/Start
+@onready var perfil: Button = %Perfil
 
 const ICON = preload("uid://bh1byf0odu58h")
 
@@ -13,6 +14,10 @@ func _ready() -> void:
 	foto_perfil.texture = ICON
 	nombre_usuario.text = user.name
 	monedas_usuario.text = "$" + str(user.monedas)
+	var style_perfil_actual = perfil.get_theme_stylebox("normal")
+	var nuevo_style: StyleBoxFlat = style_perfil_actual.duplicate()
+	nuevo_style.bg_color = user.favorite_color
+	perfil.add_theme_stylebox_override("normal", nuevo_style)
 	start.grab_focus()
 
 func _unhandled_input(event: InputEvent) -> void:

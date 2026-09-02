@@ -7,5 +7,6 @@ script = ExtResource("1_qtbxa")
 id = 7
 titulo = "Héroe Completo"
 descripcion = "Completa todos los desafíos."
+categoria = 0
 max_valor = 9
 metadata/_custom_type_script = "uid://bsqeb1w70jer1"
