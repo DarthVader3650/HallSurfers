@@ -1,0 +1,73 @@
+[gd_scene format=3 uid="uid://c6c0utqn2a2om"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_4aoai"]
+size = Vector3(1.338623, 1.6109009, 2.237793)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_57qmd"]
+albedo_color = Color(0.49747366, 0.49747366, 0.49747366, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_heh55"]
+size = Vector3(1.3369141, 1.610321, 2.2354736)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_4biky"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mbkt0"]
+albedo_color = Color(0.5640248, 0.36477503, 0.26689273, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_g4v7s"]
+size = Vector3(1, 0.6659546, 0.34005737)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yf5fn"]
+
+[node name="Tren3D" type="VehicleBody3D" unique_id=417476601]
+
+[node name="MeshCuerpo" type="MeshInstance3D" parent="." unique_id=860878705]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.015014648, 0.30545044, 0.6188965)
+mesh = SubResource("BoxMesh_4aoai")
+surface_material_override/0 = SubResource("StandardMaterial3D_57qmd")
+
+[node name="CollisionCuerpo" type="CollisionShape3D" parent="." unique_id=1101619557]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.017089844, 0.30516052, 0.6177368)
+shape = SubResource("BoxShape3D_heh55")
+debug_color = Color(0, 0.6, 0.69803923, 1)
+
+[node name="VehicleWheel3D" type="VehicleWheel3D" parent="." unique_id=89722884]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6748514, -0.5112288, 1.6270411)
+use_as_steering = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="VehicleWheel3D" unique_id=659897865]
+transform = Transform3D(-4.371139e-08, 0.15, 0, -1, -6.5567085e-09, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("CylinderMesh_4biky")
+surface_material_override/0 = SubResource("StandardMaterial3D_mbkt0")
+
+[node name="VehicleWheel3D2" type="VehicleWheel3D" parent="." unique_id=178164087]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.675, -0.511, -0.37)
+use_as_traction = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="VehicleWheel3D2" unique_id=825231250]
+transform = Transform3D(-4.371139e-08, 0.15, 0, -1, -6.5567085e-09, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("CylinderMesh_4biky")
+surface_material_override/0 = SubResource("StandardMaterial3D_mbkt0")
+
+[node name="VehicleWheel3D3" type="VehicleWheel3D" parent="." unique_id=1253217065]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7101722, -0.511, -0.37)
+use_as_traction = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="VehicleWheel3D3" unique_id=1788449107]
+transform = Transform3D(-4.371139e-08, 0.15, 0, -1, -6.5567085e-09, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("CylinderMesh_4biky")
+surface_material_override/0 = SubResource("StandardMaterial3D_mbkt0")
+
+[node name="VehicleWheel3D4" type="VehicleWheel3D" parent="." unique_id=1114952056]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.69410247, -0.511, 1.627)
+use_as_steering = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="VehicleWheel3D4" unique_id=1482508181]
+transform = Transform3D(-4.371139e-08, 0.15, 0, -1, -6.5567085e-09, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("CylinderMesh_4biky")
+surface_material_override/0 = SubResource("StandardMaterial3D_mbkt0")
+
+[node name="MeshVentana" type="MeshInstance3D" parent="." unique_id=264204637]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.52061987, 1.746001)
+mesh = SubResource("BoxMesh_g4v7s")
+surface_material_override/0 = SubResource("StandardMaterial3D_yf5fn")

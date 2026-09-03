@@ -45,7 +45,7 @@ corner_radius_bottom_right = 20
 corner_radius_bottom_left = 20
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yf5fn"]
-bg_color = Color(0.36862746, 0, 0.27450982, 0.5882353)
+bg_color = Color(0, 0, 0, 0.5882353)
 border_width_left = 5
 border_width_top = 5
 border_width_right = 5
@@ -274,10 +274,12 @@ alignment = 1
 [node name="NombreUsuario" type="Label" parent="MarginContainer/GranContainer/PerfilContainer/Perfil/MarginContainer/ContainerPadre/LabelContainer" unique_id=1897610783]
 unique_name_in_owner = true
 layout_mode = 2
+theme_override_font_sizes/font_size = 20
 
 [node name="MonedasUsuario" type="Label" parent="MarginContainer/GranContainer/PerfilContainer/Perfil/MarginContainer/ContainerPadre/LabelContainer" unique_id=34836436]
 unique_name_in_owner = true
 layout_mode = 2
+theme_override_font_sizes/font_size = 20
 
 [node name="Control" type="Control" parent="MarginContainer/GranContainer/PerfilContainer" unique_id=1428090180]
 custom_minimum_size = Vector2(0, 35)

@@ -24,6 +24,8 @@ glow_enabled = true
 volumetric_fog_length = 10.0
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_g4v7s"]
+radius = 0.35
+height = 1.4
 
 [node name="World" type="Node3D" unique_id=1533165417]
 script = ExtResource("1_5ukr8")
@@ -50,7 +52,7 @@ transform = Transform3D(1, 0, 0, 0, 0.9396927, 0.34202015, 0, -0.34202015, 0.939
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.088624)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Player/AreaChoque" unique_id=2057177625]
-transform = Transform3D(0.8, 0, 0, 0, 0.7, 0, 0, 0, 0.7, 0, 0, -0.04)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.04)
 shape = SubResource("CapsuleShape3D_g4v7s")
 debug_color = Color(0.96456236, 1.1551381e-06, 0.4891029, 1)
 

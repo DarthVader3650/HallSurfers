@@ -80,3 +80,4 @@ func _on_area_choque_body_entered(body: Node3D) -> void:
 		if cantidad_choques == Game.numero_intentos:
 			timer.stop()
 			endgame.finalizar_partida(true)
+	print(cantidad_choques)
