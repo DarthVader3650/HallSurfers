@@ -1,0 +1,187 @@
+[gd_scene format=3 uid="uid://02i7s3d60umn"]
+
+[ext_resource type="FontFile" uid="uid://deab1evts1e1a" path="res://Fonts/Space_Grotesk_font/static/SpaceGrotesk-Bold.ttf" id="1_ac6at"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3fbyu"]
+content_margin_left = 15.0
+bg_color = Color(0.23529412, 0.6666667, 0.73333335, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_57qmd"]
+bg_color = Color(0.10475788, 0.36462408, 0.404242, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 300
+corner_radius_bottom_left = 300
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g8g8r"]
+content_margin_left = 15.0
+bg_color = Color(0.8089317, 0.68412924, 0.09385923, 1)
+border_color = Color(0.76244295, 0.70512587, 0.093325876, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_41ovj"]
+bg_color = Color(0.45218801, 0.3794292, 0.04028361, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 300
+corner_radius_bottom_left = 300
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_03hf2"]
+content_margin_left = 15.0
+bg_color = Color(0.6174946, 0.5957261, 0.58475536, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qqncy"]
+bg_color = Color(0.2495245, 0.24392894, 0.23748693, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 300
+corner_radius_bottom_left = 300
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_j2jhb"]
+content_margin_left = 15.0
+bg_color = Color(0.8379389, 0.5066154, 0.28563485, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qufeb"]
+bg_color = Color(0.4103937, 0.22243348, 0.09111511, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 300
+corner_radius_bottom_left = 300
+
+[node name="HUDNiveles" type="CanvasLayer" unique_id=1829444099]
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=259026391]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 30
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 30
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=1141835863]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer" unique_id=526584145]
+custom_minimum_size = Vector2(250, 0)
+custom_maximum_size = Vector2(-1, 150)
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="PuntosContainer" type="MarginContainer" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=539778547]
+custom_maximum_size = Vector2(400, -1)
+layout_mode = 2
+
+[node name="PuntuacionPartida" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer/PuntosContainer" unique_id=1748314158]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_ac6at")
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_3fbyu")
+text = "Pts:"
+
+[node name="Panel" type="Panel" parent="MarginContainer/HBoxContainer/VBoxContainer/PuntosContainer/PuntuacionPartida" unique_id=456500105]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -122.0
+offset_top = 29.0
+offset_right = 118.0
+offset_bottom = 32.0
+grow_horizontal = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_57qmd")
+
+[node name="MonedasContainer" type="MarginContainer" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=1218426703]
+custom_maximum_size = Vector2(400, -1)
+layout_mode = 2
+
+[node name="MonedasPartida" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer/MonedasContainer" unique_id=1559591590]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_ac6at")
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_g8g8r")
+text = "Coins:"
+
+[node name="Panel" type="Panel" parent="MarginContainer/HBoxContainer/VBoxContainer/MonedasContainer/MonedasPartida" unique_id=1090512353]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -122.0
+offset_top = 29.0
+offset_right = 118.0
+offset_bottom = 32.0
+grow_horizontal = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_41ovj")
+
+[node name="Control" type="Control" parent="MarginContainer/HBoxContainer" unique_id=1505754632]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="MarginContainer/HBoxContainer" unique_id=979995550]
+custom_minimum_size = Vector2(300, 0)
+custom_maximum_size = Vector2(-1, 150)
+layout_mode = 2
+
+[node name="DistanciaContainer" type="MarginContainer" parent="MarginContainer/HBoxContainer/VBoxContainer2" unique_id=989785385]
+custom_maximum_size = Vector2(400, -1)
+layout_mode = 2
+
+[node name="DistanciaPartida" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer2/DistanciaContainer" unique_id=457922468]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_ac6at")
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_03hf2")
+text = "Distancia:"
+
+[node name="Panel" type="Panel" parent="MarginContainer/HBoxContainer/VBoxContainer2/DistanciaContainer/DistanciaPartida" unique_id=1148136396]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -147.0
+offset_top = 29.0
+offset_right = 143.0
+offset_bottom = 32.0
+grow_horizontal = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_qqncy")
+
+[node name="TiempoContainer" type="MarginContainer" parent="MarginContainer/HBoxContainer/VBoxContainer2" unique_id=425053448]
+custom_maximum_size = Vector2(400, -1)
+layout_mode = 2
+
+[node name="TiempoPartida" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer2/TiempoContainer" unique_id=335928428]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_ac6at")
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_j2jhb")
+text = "Tiempo:"
+
+[node name="Panel" type="Panel" parent="MarginContainer/HBoxContainer/VBoxContainer2/TiempoContainer/TiempoPartida" unique_id=1058186388]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -147.0
+offset_top = 29.0
+offset_right = 143.0
+offset_bottom = 32.0
+grow_horizontal = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_qufeb")

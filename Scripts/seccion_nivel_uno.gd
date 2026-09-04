@@ -1,0 +1,45 @@
+extends Node3D
+
+@export var monedas: PackedScene
+
+@onready var grid_map: GridMap = $GridMap
+@onready var inicio_suelo: Marker3D = $InicioSuelo
+@onready var fin_suelo: Marker3D = $FinSuelo
+@onready var tren_3d: VehicleBody3D = $Tren3D
+@onready var tren_3d_2: VehicleBody3D = $Tren3D2
+@onready var tren_3d_3: VehicleBody3D = $Tren3D3
+@onready var tren_3d_4: VehicleBody3D = $Tren3D4
+
+var posicion_partida: int
+var posicion_fin: int
+var carriles: Array[int] = [-3, 0, 3]
+
+func _ready() -> void:
+	posicion_partida = int(inicio_suelo.position.z)
+	posicion_fin = int(fin_suelo.position.z)
+	var espacios_libres = posiciones_libres_suelo(posicion_partida, posicion_fin, 1)
+	spawn_monedas(espacios_libres)
+	#print(posiciones_libres_suelo(posicion_partida, posicion_fin, 1))
+	#print(posiciones_libres_suelo(posicion_partida, posicion_fin, 5))
+
+func spawn_monedas(posiciones: Array[Vector3i]) -> void:
+	for i in range(0,40):
+		var moneda = monedas.instantiate()
+		moneda.position = posiciones.pick_random()
+		add_child(moneda)
+
+func posiciones_libres_suelo(inicio: int, fin: int, nivel_suelo: int) -> Array[Vector3i]:
+	var posiciones_libres: Array[Vector3i] = []
+	for carril in carriles:
+		for z in range(fin, inicio):
+			var celda = Vector3i(carril, nivel_suelo, z)
+			if grid_map.get_cell_item(celda) == -1:
+				posiciones_libres.append(celda)
+	return posiciones_libres
+
+func _on_area_3d_body_entered(body: Node3D) -> void:
+	if body is CharacterBody3D:
+		tren_3d.ENGINE_POWER = 200
+		tren_3d_2.ENGINE_POWER = 200
+		tren_3d_3.ENGINE_POWER = 200
+		tren_3d_4.ENGINE_POWER = 200

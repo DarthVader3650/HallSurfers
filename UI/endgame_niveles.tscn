@@ -1,0 +1,158 @@
+[gd_scene format=3 uid="uid://kh31kxi2pcg2"]
+
+[ext_resource type="FontFile" uid="uid://8o3atitilpiu" path="res://Fonts/Lexend_deca_font/static/LexendDeca-Bold.ttf" id="1_2gnrd"]
+[ext_resource type="FontFile" uid="uid://deab1evts1e1a" path="res://Fonts/Space_Grotesk_font/static/SpaceGrotesk-Bold.ttf" id="2_xucee"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yf5fn"]
+bg_color = Color(0, 0, 0, 0.5882353)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yldbp"]
+bg_color = Color(0.29985002, 0.40339285, 0.7731386, 0.78431374)
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_i32bv"]
+bg_color = Color(0, 0, 0, 0.78431374)
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_st13k"]
+bg_color = Color(0.29985002, 0.40339285, 0.7731386, 0.78431374)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_57qmd"]
+bg_color = Color(0.43148714, 0.57020026, 1, 1)
+border_width_right = 10
+border_width_bottom = 10
+border_color = Color(0.7208634, 0.79547405, 1, 1)
+border_blend = true
+corner_radius_bottom_right = 150
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_epxnd"]
+bg_color = Color(0.43148714, 0.57020026, 1, 1)
+border_width_left = 10
+border_width_bottom = 10
+border_color = Color(0.7208634, 0.79547405, 1, 1)
+border_blend = true
+corner_radius_bottom_left = 150
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_t3ox2"]
+bg_color = Color(0.43148714, 0.57020026, 1, 1)
+border_width_top = 10
+border_width_right = 10
+border_color = Color(0.7208634, 0.79547405, 1, 1)
+border_blend = true
+corner_radius_top_right = 150
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_r3kgr"]
+bg_color = Color(0.43148714, 0.57020026, 1, 1)
+border_width_left = 10
+border_width_top = 10
+border_color = Color(0.7208634, 0.79547405, 1, 1)
+border_blend = true
+corner_radius_top_left = 150
+
+[node name="EndgameNiveles" type="CanvasLayer" unique_id=1558027004]
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1977106734]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_yf5fn")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1311132581]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 30
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 30
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=151035879]
+layout_mode = 2
+theme_override_constants/separation = 15
+alignment = 1
+
+[node name="TituloEndgame" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1977486680]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("1_2gnrd")
+theme_override_font_sizes/font_size = 65
+text = "¡Nivel Completado!"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1277151006]
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 6
+
+[node name="Reiniciar" type="Button" parent="MarginContainer/VBoxContainer/VBoxContainer" unique_id=953280842]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_xucee")
+theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("StyleBoxFlat_yldbp")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_i32bv")
+theme_override_styles/hover = SubResource("StyleBoxFlat_st13k")
+theme_override_styles/focus = SubResource("StyleBoxFlat_st13k")
+text = "Reiniciar"
+
+[node name="Volver" type="Button" parent="MarginContainer/VBoxContainer/VBoxContainer" unique_id=1103088781]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_xucee")
+theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("StyleBoxFlat_yldbp")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_i32bv")
+theme_override_styles/hover = SubResource("StyleBoxFlat_st13k")
+theme_override_styles/focus = SubResource("StyleBoxFlat_st13k")
+text = "Volver al Menú"
+
+[node name="Panel" type="Panel" parent="." unique_id=59953722]
+offset_right = 100.0
+offset_bottom = 100.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_57qmd")
+
+[node name="Panel2" type="Panel" parent="." unique_id=1456382886]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -100.0
+offset_bottom = 100.0
+grow_horizontal = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_epxnd")
+
+[node name="Panel3" type="Panel" parent="." unique_id=2046988404]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -100.0
+offset_right = 100.0
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_t3ox2")
+
+[node name="Panel4" type="Panel" parent="." unique_id=269095226]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -100.0
+offset_top = -100.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_r3kgr")

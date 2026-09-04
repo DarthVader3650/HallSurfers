@@ -72,7 +72,7 @@ func spawn_monedas() -> void:
 		moneda.position = Vector3i(carriles.pick_random(), 1, posicion_z_libre.pick_random())
 		add_child(moneda)
 	posicion_monedas_inicial = posicion_monedas_final
-	posicion_monedas_final += -70	
+	posicion_monedas_final += -70
 	
 func _on_area_choque_body_entered(body: Node3D) -> void:
 	if body is GridMap:
