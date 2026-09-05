@@ -25,7 +25,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_tree().change_scene_to_file("res://UI/main_menu.tscn")
 
 func _on_start_pressed() -> void:
-	get_tree().change_scene_to_file("res://Scenes/world.tscn")
+	get_tree().change_scene_to_file("res://UI/selector_jugabilidad.tscn")
 
 func _on_marcadores_pressed() -> void:
 	get_tree().change_scene_to_file("res://UI/marcadores.tscn")

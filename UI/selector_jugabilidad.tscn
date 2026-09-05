@@ -1,0 +1,228 @@
+[gd_scene format=3 uid="uid://ca0bao8bxqf7i"]
+
+[ext_resource type="Shader" uid="uid://c07dcmaurjfu5" path="res://Material/main_menu.gdshader" id="1_8xnw8"]
+[ext_resource type="Script" uid="uid://c473hg2pcxmvt" path="res://Scripts/selector_jugabilidad.gd" id="1_kw3re"]
+[ext_resource type="PackedScene" uid="uid://ckw06x6js1fm0" path="res://UI/barra_controles.tscn" id="2_tksmj"]
+[ext_resource type="FontFile" uid="uid://deab1evts1e1a" path="res://Fonts/Space_Grotesk_font/static/SpaceGrotesk-Bold.ttf" id="3_kw3re"]
+[ext_resource type="FontFile" uid="uid://8o3atitilpiu" path="res://Fonts/Lexend_deca_font/static/LexendDeca-Bold.ttf" id="4_dfdeg"]
+[ext_resource type="Script" uid="uid://cfjk20q0olly2" path="res://Scripts/start_button.gd" id="6_dfdeg"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_cnrmj"]
+shader = ExtResource("1_8xnw8")
+shader_parameter/color_izquierda = Color(0, 0.2901961, 0.6784314, 1)
+shader_parameter/color_derecha = Color(0.79607844, 0.42352942, 0.9019608, 1)
+shader_parameter/punto_inicio = 0.3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yf5fn"]
+bg_color = Color(0.5377662, 0.5941488, 0.76813096, 0.78431374)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_57qmd"]
+bg_color = Color(0.7856281, 0.53482467, 0.3654452, 1)
+corner_radius_top_left = 45
+corner_radius_top_right = 45
+corner_radius_bottom_right = 45
+corner_radius_bottom_left = 45
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8xnw8"]
+bg_color = Color(0.78431374, 0.53333336, 0.3647059, 0.8235294)
+border_width_left = 6
+border_width_top = 6
+border_width_right = 6
+border_width_bottom = 6
+border_color = Color(1, 1, 1, 0.8235294)
+corner_radius_top_left = 45
+corner_radius_top_right = 45
+corner_radius_bottom_right = 45
+corner_radius_bottom_left = 45
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_d0u6y"]
+bg_color = Color(0.7856281, 0.53482467, 0.3654452, 1)
+border_width_left = 6
+border_width_top = 6
+border_width_right = 6
+border_width_bottom = 6
+corner_radius_top_left = 45
+corner_radius_top_right = 45
+corner_radius_bottom_right = 45
+corner_radius_bottom_left = 45
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kw3re"]
+bg_color = Color(0.7856281, 0.53482467, 0.3654452, 1)
+corner_radius_top_left = 45
+corner_radius_top_right = 45
+corner_radius_bottom_right = 45
+corner_radius_bottom_left = 45
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dfdeg"]
+bg_color = Color(0.78431374, 0.53333336, 0.3647059, 0.8235294)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1, 1, 1, 0.8235294)
+corner_radius_top_left = 45
+corner_radius_top_right = 45
+corner_radius_bottom_right = 45
+corner_radius_bottom_left = 45
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cnrmj"]
+bg_color = Color(0.7856281, 0.53482467, 0.3654452, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+corner_radius_top_left = 45
+corner_radius_top_right = 45
+corner_radius_bottom_right = 45
+corner_radius_bottom_left = 45
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6nweq"]
+bg_color = Color(0.7856281, 0.53482467, 0.3654452, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+corner_radius_top_left = 45
+corner_radius_top_right = 45
+corner_radius_bottom_right = 45
+corner_radius_bottom_left = 45
+
+[node name="SelectorJugabilidad" type="Control" unique_id=467486857]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_kw3re")
+
+[node name="Fondo" type="ColorRect" parent="." unique_id=1248295369]
+material = SubResource("ShaderMaterial_cnrmj")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.5568628, 0.8666667, 0.85490197, 1)
+
+[node name="Barra_controles" parent="." unique_id=487849450 instance=ExtResource("2_tksmj")]
+layout_mode = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=121780904]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 25
+theme_override_constants/margin_top = 35
+theme_override_constants/margin_right = 25
+theme_override_constants/margin_bottom = 35
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1356870075]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer" unique_id=2086289921]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+theme_override_fonts/font = ExtResource("3_kw3re")
+theme_override_font_sizes/font_size = 45
+text = "Selecciona la jugabilidad"
+
+[node name="Panel" type="Panel" parent="MarginContainer/VBoxContainer/Label" unique_id=1696033872]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -270.0
+offset_top = -4.0
+offset_right = 270.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_yf5fn")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1609788340]
+layout_mode = 2
+size_flags_vertical = 6
+theme_override_constants/separation = 15
+alignment = 1
+
+[node name="CorrerSinParar" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=219438772]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(350, 350)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_dfdeg")
+theme_override_font_sizes/font_size = 28
+theme_override_styles/normal = SubResource("StyleBoxFlat_57qmd")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_8xnw8")
+theme_override_styles/hover = SubResource("StyleBoxFlat_d0u6y")
+theme_override_styles/focus = SubResource("StyleBoxFlat_d0u6y")
+text = "¡Correr sin parar!"
+script = ExtResource("6_dfdeg")
+
+[node name="Niveles" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=506530246]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(350, 350)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_dfdeg")
+theme_override_font_sizes/font_size = 28
+theme_override_styles/normal = SubResource("StyleBoxFlat_57qmd")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_8xnw8")
+theme_override_styles/hover = SubResource("StyleBoxFlat_d0u6y")
+theme_override_styles/focus = SubResource("StyleBoxFlat_d0u6y")
+text = "Niveles emocionantes"
+
+[node name="NivelesContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/HBoxContainer/Niveles" unique_id=885083211]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_left = 365.0
+offset_right = 737.0
+offset_bottom = 350.0
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+alignment = 1
+
+[node name="Nivel1" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer/Niveles/NivelesContainer" unique_id=324541284]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_dfdeg")
+theme_override_font_sizes/font_size = 26
+theme_override_styles/normal = SubResource("StyleBoxFlat_kw3re")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_dfdeg")
+theme_override_styles/hover = SubResource("StyleBoxFlat_cnrmj")
+theme_override_styles/focus = SubResource("StyleBoxFlat_6nweq")
+text = "Nivel 1"
+
+[node name="Nivel2" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer/Niveles/NivelesContainer" unique_id=2116182930]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_dfdeg")
+theme_override_font_sizes/font_size = 26
+theme_override_styles/normal = SubResource("StyleBoxFlat_kw3re")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_dfdeg")
+theme_override_styles/hover = SubResource("StyleBoxFlat_cnrmj")
+theme_override_styles/focus = SubResource("StyleBoxFlat_6nweq")
+text = "Nivel 2"
+
+[node name="Nivel3" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer/Niveles/NivelesContainer" unique_id=1635761619]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_dfdeg")
+theme_override_font_sizes/font_size = 26
+theme_override_styles/normal = SubResource("StyleBoxFlat_kw3re")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_dfdeg")
+theme_override_styles/hover = SubResource("StyleBoxFlat_cnrmj")
+theme_override_styles/focus = SubResource("StyleBoxFlat_6nweq")
+text = "Nivel 3"
+
+[connection signal="pressed" from="MarginContainer/VBoxContainer/HBoxContainer/CorrerSinParar" to="." method="_on_correr_sin_parar_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/HBoxContainer/Niveles" to="." method="_on_niveles_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/HBoxContainer/Niveles/NivelesContainer/Nivel1" to="." method="_on_nivel_1_pressed"]

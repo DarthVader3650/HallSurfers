@@ -7,6 +7,9 @@
 [ext_resource type="MeshLibrary" uid="uid://ib8tsjg65p4i" path="res://partes_suelo.tres" id="2_n4pj7"]
 [ext_resource type="PackedScene" uid="uid://b2wgjcragtl11" path="res://Scenes/seccion_nivel_uno.tscn" id="4_014jt"]
 [ext_resource type="PackedScene" uid="uid://be7ghgdsmpmtn" path="res://UI/menu_pausa.tscn" id="6_ufn43"]
+[ext_resource type="PackedScene" uid="uid://kh31kxi2pcg2" path="res://UI/endgame_niveles.tscn" id="8_4pvja"]
+[ext_resource type="PackedScene" uid="uid://02i7s3d60umn" path="res://UI/hud_niveles.tscn" id="9_v4pwu"]
+[ext_resource type="Script" uid="uid://0cmue3u8ntq1" path="res://Scripts/hud_niveles.gd" id="10_ufn43"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_hwrv0"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -62,6 +65,12 @@ cell_center_x = false
 cell_center_y = false
 metadata/_editor_floor_ = Vector3(0, 1, 0)
 
+[node name="HUDNiveles" parent="." unique_id=1829444099 instance=ExtResource("9_v4pwu")]
+script = ExtResource("10_ufn43")
+
 [node name="PauseMenu" parent="." unique_id=667281969 instance=ExtResource("6_ufn43")]
+
+[node name="EndgameNiveles" parent="." unique_id=1558027004 instance=ExtResource("8_4pvja")]
+visible = false
 
 [connection signal="body_entered" from="Player/AreaChoque" to="." method="_on_area_choque_body_entered"]

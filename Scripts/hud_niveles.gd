@@ -1,0 +1,14 @@
+extends CanvasLayer
+
+@onready var puntuacion_partida: Label = %PuntuacionPartida
+@onready var monedas_partida: Label = %MonedasPartida
+@onready var distancia_partida: Label = %DistanciaPartida
+@onready var tiempo_partida: Label = %TiempoPartida
+@onready var player: CharacterBody3D = $"../Player"
+
+var user: Game.UserData = Game.get_current_user()
+
+func _physics_process(delta: float) -> void:
+	monedas_partida.text = "Monedas: " + str(player.monedas_recolectadas)
+	distancia_partida.text = "Distancia: " + str(-int(player.position.z)) + " m"
+	puntuacion_partida.text = "Puntuación: " + str(player.monedas_recolectadas*10 + (-int(player.position.z))*10)

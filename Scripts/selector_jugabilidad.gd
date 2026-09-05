@@ -1,0 +1,55 @@
+extends Control
+
+@onready var correr_sin_parar: Button = %CorrerSinParar
+@onready var niveles: Button = %Niveles
+@onready var niveles_container: VBoxContainer = %NivelesContainer
+@onready var nivel_1: Button = %Nivel1
+
+var niveles_presionado: bool = false
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("volver") and niveles_presionado:
+		if niveles_presionado:
+			correr_sin_parar.show()
+			var tween = get_tree().create_tween()
+			tween.set_parallel(true)
+			tween.tween_property(correr_sin_parar, "modulate:a", 1.0, 0.5)
+			tween.tween_property(niveles, "position", Vector2(580.0, 0.0), 3.0)\
+			.set_ease(Tween.EASE_OUT)\
+			.set_trans(Tween.TRANS_QUINT)
+			correr_sin_parar.mouse_filter = Control.MOUSE_FILTER_STOP
+			correr_sin_parar.focus_mode = Control.FOCUS_ALL
+			niveles.mouse_filter = Control.MOUSE_FILTER_STOP
+			niveles.focus_mode = Control.FOCUS_ALL
+			niveles_presionado = false
+			niveles_container.visible = false
+	elif event.is_action_pressed("volver") and not niveles_presionado:
+		get_tree().change_scene_to_file("res://UI/new_menu.tscn")
+
+func _on_correr_sin_parar_pressed() -> void:
+	get_tree().change_scene_to_file("res://Scenes/world.tscn")
+
+func _on_niveles_pressed() -> void:
+	if not niveles_presionado:
+		correr_sin_parar.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		correr_sin_parar.focus_mode = Control.FOCUS_NONE
+		niveles.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		niveles.focus_mode = Control.FOCUS_NONE
+		#correr_sin_parar.release_focus()
+		var tween = get_tree().create_tween()
+		tween.set_parallel(true)
+		tween.tween_property(niveles, "position", correr_sin_parar.position, 3.0)\
+		.set_ease(Tween.EASE_OUT)\
+		.set_trans(Tween.TRANS_QUINT)
+		tween.tween_property(correr_sin_parar, "modulate:a", 0.0, 2.0)\
+			.set_ease(Tween.EASE_OUT)\
+			.set_trans(Tween.TRANS_QUINT)
+		tween.set_parallel(false)
+		await tween.finished
+		niveles_container.visible = true
+		niveles_presionado = true
+	else:
+		pass
+
+func _on_nivel_1_pressed() -> void:
+	get_tree().change_scene_to_file("res://Scenes/nivel_uno.tscn")
