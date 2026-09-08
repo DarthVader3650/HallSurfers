@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://c2v8ku7oreprd"
+path="res://.godot/imported/pipe_180_B_blue.obj-6a5423000ca1be787eca5e41cb5a8469.mesh"
+
+[deps]
+
+files=["res://.godot/imported/pipe_180_B_blue.obj-6a5423000ca1be787eca5e41cb5a8469.mesh"]
+
+source_file="res://Assets/KayKit_Platformer_Pack_1.0_FREE/Assets/obj/blue/pipe_180_B_blue.obj"
+dest_files=["res://.godot/imported/pipe_180_B_blue.obj-6a5423000ca1be787eca5e41cb5a8469.mesh", "res://.godot/imported/pipe_180_B_blue.obj-6a5423000ca1be787eca5e41cb5a8469.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

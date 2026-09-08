@@ -5,7 +5,7 @@
 [ext_resource type="FontFile" uid="uid://deab1evts1e1a" path="res://Fonts/Space_Grotesk_font/static/SpaceGrotesk-Bold.ttf" id="2_xucee"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yf5fn"]
-bg_color = Color(0, 0, 0, 0.5882353)
+bg_color = Color(0, 0, 0, 0.78431374)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yldbp"]
 bg_color = Color(0.29985002, 0.40339285, 0.7731386, 0.78431374)
@@ -105,7 +105,7 @@ layout_mode = 2
 size_flags_horizontal = 4
 theme_override_constants/separation = 6
 
-[node name="Reiniciar" type="Button" parent="MarginContainer/VBoxContainer/VBoxContainer" unique_id=953280842]
+[node name="ReiniciarNivel" type="Button" parent="MarginContainer/VBoxContainer/VBoxContainer" unique_id=953280842]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_fonts/font = ExtResource("2_xucee")
@@ -116,7 +116,7 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_st13k")
 theme_override_styles/focus = SubResource("StyleBoxFlat_st13k")
 text = "Reiniciar"
 
-[node name="Volver" type="Button" parent="MarginContainer/VBoxContainer/VBoxContainer" unique_id=1103088781]
+[node name="VolverNivel" type="Button" parent="MarginContainer/VBoxContainer/VBoxContainer" unique_id=1103088781]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_fonts/font = ExtResource("2_xucee")
@@ -162,5 +162,5 @@ grow_horizontal = 0
 grow_vertical = 0
 theme_override_styles/panel = SubResource("StyleBoxFlat_r3kgr")
 
-[connection signal="pressed" from="MarginContainer/VBoxContainer/VBoxContainer/Reiniciar" to="." method="_on_reiniciar_pressed"]
-[connection signal="pressed" from="MarginContainer/VBoxContainer/VBoxContainer/Volver" to="." method="_on_volver_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/VBoxContainer/ReiniciarNivel" to="." method="_on_reiniciar_nivel_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/VBoxContainer/VolverNivel" to="." method="_on_volver_nivel_pressed"]

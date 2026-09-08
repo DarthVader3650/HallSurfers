@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://s86ehvaay23j"
+path="res://.godot/imported/platform_slope_2x6x4_green.obj-e3afd7202188d75ad4fe232f436f6484.mesh"
+
+[deps]
+
+files=["res://.godot/imported/platform_slope_2x6x4_green.obj-e3afd7202188d75ad4fe232f436f6484.mesh"]
+
+source_file="res://Assets/KayKit_Platformer_Pack_1.0_FREE/Assets/obj/green/platform_slope_2x6x4_green.obj"
+dest_files=["res://.godot/imported/platform_slope_2x6x4_green.obj-e3afd7202188d75ad4fe232f436f6484.mesh", "res://.godot/imported/platform_slope_2x6x4_green.obj-e3afd7202188d75ad4fe232f436f6484.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(0.5, 0.24, 0.17)
+offset_mesh=Vector3(0, -0.5, 0)
+force_disable_mesh_compression=false

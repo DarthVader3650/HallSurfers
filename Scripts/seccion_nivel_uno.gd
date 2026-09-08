@@ -9,6 +9,7 @@ extends Node3D
 @onready var tren_3d_2: VehicleBody3D = $Tren3D2
 @onready var tren_3d_3: VehicleBody3D = $Tren3D3
 @onready var tren_3d_4: VehicleBody3D = $Tren3D4
+@onready var tren_3d_5: VehicleBody3D = $Tren3D5
 
 var posicion_partida: int
 var posicion_fin: int
@@ -43,3 +44,4 @@ func _on_area_3d_body_entered(body: Node3D) -> void:
 		tren_3d_2.ENGINE_POWER = 200
 		tren_3d_3.ENGINE_POWER = 200
 		tren_3d_4.ENGINE_POWER = 200
+		tren_3d_5.ENGINE_POWER = 200

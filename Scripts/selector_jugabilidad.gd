@@ -14,15 +14,17 @@ func _unhandled_input(event: InputEvent) -> void:
 			var tween = get_tree().create_tween()
 			tween.set_parallel(true)
 			tween.tween_property(correr_sin_parar, "modulate:a", 1.0, 0.5)
-			tween.tween_property(niveles, "position", Vector2(580.0, 0.0), 3.0)\
+			tween.tween_property(niveles, "position", Vector2(740.0, 0.0), 2.0)\
 			.set_ease(Tween.EASE_OUT)\
 			.set_trans(Tween.TRANS_QUINT)
 			correr_sin_parar.mouse_filter = Control.MOUSE_FILTER_STOP
 			correr_sin_parar.focus_mode = Control.FOCUS_ALL
 			niveles.mouse_filter = Control.MOUSE_FILTER_STOP
 			niveles.focus_mode = Control.FOCUS_ALL
+			niveles.grab_focus()
 			niveles_presionado = false
 			niveles_container.visible = false
+			nivel_1.release_focus()
 	elif event.is_action_pressed("volver") and not niveles_presionado:
 		get_tree().change_scene_to_file("res://UI/new_menu.tscn")
 
@@ -46,6 +48,7 @@ func _on_niveles_pressed() -> void:
 			.set_trans(Tween.TRANS_QUINT)
 		tween.set_parallel(false)
 		await tween.finished
+		nivel_1.grab_focus()
 		niveles_container.visible = true
 		niveles_presionado = true
 	else:

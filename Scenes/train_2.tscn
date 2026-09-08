@@ -1,6 +1,10 @@
 [gd_scene format=3 uid="uid://wtqgpqxt3wx4"]
 
 [ext_resource type="PackedScene" uid="uid://bqm5vof0jsjmf" path="res://train_2.glb" id="1_qeelb"]
+[ext_resource type="ArrayMesh" uid="uid://lwexvmd5d7i8" path="res://Assets/KayKit_BlockBits_1.0_FREE/Assets/obj/dirt_with_grass.obj" id="2_vilf6"]
+[ext_resource type="ArrayMesh" uid="uid://ckeyd4ci2h3ap" path="res://Assets/KayKit_BlockBits_1.0_FREE/Assets/obj/dirt.obj" id="3_hvsm8"]
+[ext_resource type="ArrayMesh" uid="uid://s86ehvaay23j" path="res://Assets/KayKit_Platformer_Pack_1.0_FREE/Assets/obj/green/platform_slope_2x6x4_green.obj" id="4_x35nf"]
+[ext_resource type="ArrayMesh" uid="uid://dbrlaym237dtj" path="res://Assets/KayKit_Platformer_Pack_1.0_FREE/Assets/obj/green/platform_slope_2x4x4_green.obj" id="5_crjtv"]
 
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_vilf6"]
 points = PackedVector3Array(-0.18706422, -0.18702792, 0.9122012, 0.49419978, 0.49419978, 0.5, 0.3041924, -0.48847935, -0.5113278, -0.5, 0.4968444, -0.49535593, -0.5, -0.5, -0.49535593, 0.49419978, -0.49735537, 0.5, 0.5, 0.5, -0.49970508, -0.49711636, 0.49396077, 0.5, -0.49711636, -0.49711636, 0.5, 0.18469086, 0.1846544, 0.9151471, 0.4968444, -0.5, -0.49521714, 0.18391763, -0.18703692, 0.9122351, -0.18706422, 0.18387233, 0.9122012, 0.22597606, 0.22593153, 0.8639021, 0.27705473, 0.5, -0.49984476)
@@ -40,22 +44,34 @@ shape = SubResource("ConvexPolygonShape3D_hvsm8")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Cube_002/StaticBody3D" index="0" unique_id=458666961]
 shape = SubResource("ConvexPolygonShape3D_x35nf")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Cube_003" parent_id_path=PackedInt32Array(1009192177) index="0" unique_id=313265483]
+[node name="Cube_003" parent="." index="3" unique_id=1009192177]
+mesh = ExtResource("2_vilf6")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Cube_003" index="0" unique_id=313265483]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Cube_003/StaticBody3D" index="0" unique_id=1692388597]
 shape = SubResource("ConvexPolygonShape3D_crjtv")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Cube_004" parent_id_path=PackedInt32Array(1750918043) index="0" unique_id=1089305145]
+[node name="Cube_004" parent="." index="4" unique_id=1750918043]
+mesh = ExtResource("3_hvsm8")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Cube_004" index="0" unique_id=1089305145]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Cube_004/StaticBody3D" index="0" unique_id=772022143]
 shape = SubResource("ConvexPolygonShape3D_3evy4")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Cube_005" parent_id_path=PackedInt32Array(1974266594) index="0" unique_id=285815020]
+[node name="Cube_005" parent="." index="5" unique_id=1974266594]
+mesh = ExtResource("4_x35nf")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Cube_005" index="0" unique_id=285815020]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Cube_005/StaticBody3D" index="0" unique_id=2135265481]
 shape = SubResource("ConvexPolygonShape3D_2w42p")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Cube_006" parent_id_path=PackedInt32Array(1583502048) index="0" unique_id=798747127]
+[node name="Cube_006" parent="." index="6" unique_id=1583502048]
+mesh = ExtResource("5_crjtv")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Cube_006" index="0" unique_id=798747127]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Cube_006/StaticBody3D" index="0" unique_id=1608486142]
 shape = SubResource("ConvexPolygonShape3D_llqqy")

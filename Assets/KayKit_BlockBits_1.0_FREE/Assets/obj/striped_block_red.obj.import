@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://da7vb16mj1bj5"
+path="res://.godot/imported/striped_block_red.obj-8390c2db3ec79ba8029a909b065b0cbd.mesh"
+
+[deps]
+
+files=["res://.godot/imported/striped_block_red.obj-8390c2db3ec79ba8029a909b065b0cbd.mesh"]
+
+source_file="res://Assets/KayKit_BlockBits_1.0_FREE/Assets/obj/striped_block_red.obj"
+dest_files=["res://.godot/imported/striped_block_red.obj-8390c2db3ec79ba8029a909b065b0cbd.mesh", "res://.godot/imported/striped_block_red.obj-8390c2db3ec79ba8029a909b065b0cbd.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

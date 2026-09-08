@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://cnq6yk0m4b3bv"
+path="res://.godot/imported/barrier_3x1x4_yellow.obj-e74ef712ad4f0b4d2fa0233b0c745c4b.mesh"
+
+[deps]
+
+files=["res://.godot/imported/barrier_3x1x4_yellow.obj-e74ef712ad4f0b4d2fa0233b0c745c4b.mesh"]
+
+source_file="res://Assets/KayKit_Platformer_Pack_1.0_FREE/Assets/obj/yellow/barrier_3x1x4_yellow.obj"
+dest_files=["res://.godot/imported/barrier_3x1x4_yellow.obj-e74ef712ad4f0b4d2fa0233b0c745c4b.mesh", "res://.godot/imported/barrier_3x1x4_yellow.obj-e74ef712ad4f0b4d2fa0233b0c745c4b.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

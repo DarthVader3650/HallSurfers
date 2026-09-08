@@ -3,6 +3,7 @@ extends Node3D
 @onready var suelo: StaticBody3D = $Suelo
 @onready var player: CharacterBody3D = $Player
 @onready var grid_map: GridMap = $GridMap
+@onready var endgame_niveles: CanvasLayer = $EndgameNiveles
 
 @export var suelos: PackedScene
 @export var monedas: PackedScene
@@ -50,11 +51,6 @@ func spawn_seccion() -> void:
 	posicion_obstaculo_inicial -= 280
 	posicion_obstaculo_final -= 280
 	respawn_seccion = true
-	print("Posición final del suelo:" + str(final_suelo))
-	print("Posición de respawn del suelo:" + str(posicion_spawn))
-	print("Monedas inicio y final: " + str(posicion_monedas_inicial) + "," + str(posicion_monedas_final))
-	print("Obstáculos inicio y final: " + str(posicion_obstaculo_inicial) + "," + str(posicion_obstaculo_final))
-	print("------------------------------------------------------")
 
 func spawn_suelo() -> void:
 	var nuevo_suelo = suelos.instantiate()
@@ -62,11 +58,11 @@ func spawn_suelo() -> void:
 	add_child(nuevo_suelo)
 	final_suelo -= spawn_distance
 	posicion_spawn -= spawn_distance
-	print("Posición final del suelo:" + str(final_suelo))
-	print("Posición de respawn del suelo:" + str(posicion_spawn))
-	print("Monedas inicio y final: " + str(posicion_monedas_inicial) + "," + str(posicion_monedas_final))
-	print("Obstáculos inicio y final: " + str(posicion_obstaculo_inicial) + "," + str(posicion_obstaculo_final))
-	print("------------------------------------------------------")
+	#print("Posición final del suelo:" + str(final_suelo))
+	#print("Posición de respawn del suelo:" + str(posicion_spawn))
+	#print("Monedas inicio y final: " + str(posicion_monedas_inicial) + "," + str(posicion_monedas_final))
+	#print("Obstáculos inicio y final: " + str(posicion_obstaculo_inicial) + "," + str(posicion_obstaculo_final))
+	#print("------------------------------------------------------")
 	
 func spawn_obstaculos() -> void:
 	for i in Game.cantidad_obstaculos:
@@ -96,5 +92,4 @@ func _on_area_choque_body_entered(body: Node3D) -> void:
 	if body is GridMap:
 		cantidad_choques += 1
 		if cantidad_choques == Game.numero_intentos:
-			pass
-	print(cantidad_choques)
+			endgame_niveles.finalizar_partida(true)

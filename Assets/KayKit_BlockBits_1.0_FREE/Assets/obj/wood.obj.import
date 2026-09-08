@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://i1hs6fqnty0o"
+path="res://.godot/imported/wood.obj-7ab6969138b48dbf9f7af7957d0e053e.mesh"
+
+[deps]
+
+files=["res://.godot/imported/wood.obj-7ab6969138b48dbf9f7af7957d0e053e.mesh"]
+
+source_file="res://Assets/KayKit_BlockBits_1.0_FREE/Assets/obj/wood.obj"
+dest_files=["res://.godot/imported/wood.obj-7ab6969138b48dbf9f7af7957d0e053e.mesh", "res://.godot/imported/wood.obj-7ab6969138b48dbf9f7af7957d0e053e.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false
