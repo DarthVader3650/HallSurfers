@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://wtqgpqxt3wx4"]
 
 [ext_resource type="PackedScene" uid="uid://bqm5vof0jsjmf" path="res://train_2.glb" id="1_qeelb"]
+[ext_resource type="ArrayMesh" uid="uid://dqqwdv6wwo1ce" path="res://Assets/KayKit_BlockBits_1.0_FREE/Assets/obj/grass.obj" id="2_3evy4"]
 [ext_resource type="ArrayMesh" uid="uid://lwexvmd5d7i8" path="res://Assets/KayKit_BlockBits_1.0_FREE/Assets/obj/dirt_with_grass.obj" id="2_vilf6"]
 [ext_resource type="ArrayMesh" uid="uid://ckeyd4ci2h3ap" path="res://Assets/KayKit_BlockBits_1.0_FREE/Assets/obj/dirt.obj" id="3_hvsm8"]
 [ext_resource type="ArrayMesh" uid="uid://s86ehvaay23j" path="res://Assets/KayKit_Platformer_Pack_1.0_FREE/Assets/obj/green/platform_slope_2x6x4_green.obj" id="4_x35nf"]
@@ -34,7 +35,10 @@ points = PackedVector3Array(-0.49990207, 1.4850919, -0.5, 0.47206074, 0.5279391,
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Cube/StaticBody3D" index="0" unique_id=1229015507]
 shape = SubResource("ConvexPolygonShape3D_vilf6")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Cube_001" parent_id_path=PackedInt32Array(1685596589) index="0" unique_id=967066763]
+[node name="Cube_001" parent="." index="1" unique_id=1685596589]
+mesh = ExtResource("2_3evy4")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Cube_001" index="0" unique_id=967066763]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Cube_001/StaticBody3D" index="0" unique_id=1929690115]
 shape = SubResource("ConvexPolygonShape3D_hvsm8")

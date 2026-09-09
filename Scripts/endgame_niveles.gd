@@ -16,14 +16,9 @@ const DESAFIO_TODOS_NIVELES = preload("uid://y14mj1xj2s8j")
 const DESAFIO_100_PUNTOS = preload("uid://dlkd4j8kbydof")
 
 var perdio_jugador: bool
-var tiempo_juego: float = 0.0
 
 func _ready() -> void:
 	hide()
-
-#func _process(delta: float) -> void:
-	#if not perdio_jugador:
-		#tiempo_juego += delta
 
 func finalizar_partida(es_derrota: bool = false) -> void:
 	perdio_jugador = es_derrota
@@ -46,12 +41,10 @@ func toggle_pause() -> void:
 		user.add_progreso(DESAFIO_25_SALTOS.id, clamp(player.saltos, 0, DESAFIO_25_SALTOS.max_valor), DESAFIO_25_SALTOS.max_valor)
 		user.monedas += player.monedas_recolectadas
 		Game.save_game()
-	await get_tree().create_timer(0.1).timeout
-	var pausar = not get_tree().paused
-	get_tree().paused = pausar
-	visible = pausar
-	if pausar:
-		reiniciar_nivel.grab_focus()
+	get_tree().paused = true
+	visible = true
+	reiniciar_nivel.grab_focus()
+	print("Reintentos hasta pasar el nivel: " + str(Game.reintentos_jugador))
 
 func _on_reiniciar_nivel_pressed() -> void:
 	get_tree().paused = false

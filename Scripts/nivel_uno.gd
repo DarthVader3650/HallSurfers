@@ -8,6 +8,7 @@ extends Node3D
 @export var suelos: PackedScene
 @export var monedas: PackedScene
 @export var seccion_nivel_uno: PackedScene
+@export var seccion_2_nivel_uno: PackedScene
 
 var carriles: Array[int] = [-3, 0, 3]
 var cantidad_choques: int = 0
@@ -22,9 +23,12 @@ var posicion_obstaculo_final: int = -140
 var posicion_monedas_inicial: int = -4
 var posicion_monedas_final: int = -70
 
-var respawn_seccion: bool = false
+var cantidad_secciones: int = 0
+var fin_del_nivel: bool = false
 
 func _ready() -> void:
+	GlobalSignal.nivel_completado.connect(recibir_nivel_completado)
+	Game.reintentos_jugador = 0
 	await get_tree().create_timer(3.0).timeout
 	for i in Game.cantidad_obstaculos:
 		var cell := Vector3i(carriles.pick_random(), 0, randi_range(-5, -70))
@@ -33,15 +37,23 @@ func _ready() -> void:
 	spawn_monedas()
 
 func _physics_process(delta: float) -> void:
-	if player.position.z <= posicion_spawn:
-		spawn_suelo()
-		spawn_obstaculos()
-		spawn_monedas()
-	elif player.position.z < -210 and not respawn_seccion:
-		spawn_seccion()
-		
-func spawn_seccion() -> void:
-	var seccion_uno = seccion_nivel_uno.instantiate()
+	if not fin_del_nivel:
+		if player.position.z <= posicion_spawn:
+			spawn_suelo()
+			spawn_obstaculos()
+			spawn_monedas()
+		elif player.position.z < -210 and (cantidad_secciones < 1):
+			spawn_seccion(seccion_nivel_uno)
+		elif player.position.z < -640 and (cantidad_secciones < 2):
+			spawn_seccion(seccion_2_nivel_uno)
+			fin_del_nivel = true
+			
+func recibir_nivel_completado() -> void:
+	set_physics_process(false)
+	endgame_niveles.finalizar_partida(false)
+
+func spawn_seccion(seccion: PackedScene) -> void:
+	var seccion_uno = seccion.instantiate()
 	seccion_uno.position.z = posicion_spawn - 40
 	add_child(seccion_uno)
 	final_suelo -= 260
@@ -50,7 +62,7 @@ func spawn_seccion() -> void:
 	posicion_monedas_final -= 280
 	posicion_obstaculo_inicial -= 280
 	posicion_obstaculo_final -= 280
-	respawn_seccion = true
+	cantidad_secciones += 1
 
 func spawn_suelo() -> void:
 	var nuevo_suelo = suelos.instantiate()
@@ -58,11 +70,6 @@ func spawn_suelo() -> void:
 	add_child(nuevo_suelo)
 	final_suelo -= spawn_distance
 	posicion_spawn -= spawn_distance
-	#print("Posición final del suelo:" + str(final_suelo))
-	#print("Posición de respawn del suelo:" + str(posicion_spawn))
-	#print("Monedas inicio y final: " + str(posicion_monedas_inicial) + "," + str(posicion_monedas_final))
-	#print("Obstáculos inicio y final: " + str(posicion_obstaculo_inicial) + "," + str(posicion_obstaculo_final))
-	#print("------------------------------------------------------")
 	
 func spawn_obstaculos() -> void:
 	for i in Game.cantidad_obstaculos:
@@ -89,7 +96,8 @@ func spawn_monedas() -> void:
 	posicion_monedas_final += -70
 	
 func _on_area_choque_body_entered(body: Node3D) -> void:
-	if body is GridMap:
+	if body is GridMap or body is VehicleBody3D:
 		cantidad_choques += 1
 		if cantidad_choques == Game.numero_intentos:
 			endgame_niveles.finalizar_partida(true)
+		print(cantidad_choques)

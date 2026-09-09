@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://dx0tqswlfavi0" path="res://Scenes/coin.tscn" id="2_fice5"]
 [ext_resource type="MeshLibrary" uid="uid://ib8tsjg65p4i" path="res://partes_suelo.tres" id="2_n4pj7"]
 [ext_resource type="PackedScene" uid="uid://b2wgjcragtl11" path="res://Scenes/seccion_nivel_uno.tscn" id="4_014jt"]
+[ext_resource type="PackedScene" uid="uid://hxq5xmnpqt4e" path="res://Scenes/seccion_2_nivel_uno.tscn" id="5_axkt7"]
 [ext_resource type="PackedScene" uid="uid://be7ghgdsmpmtn" path="res://UI/menu_pausa.tscn" id="6_ufn43"]
 [ext_resource type="PackedScene" uid="uid://kh31kxi2pcg2" path="res://UI/endgame_niveles.tscn" id="8_4pvja"]
 [ext_resource type="PackedScene" uid="uid://02i7s3d60umn" path="res://UI/hud_niveles.tscn" id="9_v4pwu"]
@@ -33,6 +34,7 @@ script = ExtResource("1_3pdhu")
 suelos = ExtResource("1_6v1lc")
 monedas = ExtResource("2_fice5")
 seccion_nivel_uno = ExtResource("4_014jt")
+seccion_2_nivel_uno = ExtResource("5_axkt7")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=520128596]
 environment = SubResource("Environment_0eho5")
@@ -45,10 +47,10 @@ shadow_enabled = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -48)
 
 [node name="Player" parent="." unique_id=651563679 instance=ExtResource("2_014jt")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3569915, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.357, 0)
 
 [node name="Camera3D" type="Camera3D" parent="Player" unique_id=453322147]
-transform = Transform3D(1, 0, 0, 0, 0.9396927, 0.34202015, 0, -0.34202015, 0.9396927, 0, 1.5, 1.8837578)
+transform = Transform3D(1, 0, 0, 0, 0.9396927, 0.34202012, 0, -0.34202012, 0.9396927, 0, 1.7116235, 1.9075942)
 
 [node name="AreaChoque" type="Area3D" parent="Player" unique_id=102912989]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.088624)

@@ -9,6 +9,7 @@ var nivel_volumen: int
 var grado_de_flexion: int
 var tiempo_sesion: float
 var numero_intentos: int
+var reintentos_jugador: int
 const DESAFIO_DIAMANTE = preload("uid://cksmcctf3418l")
 
 enum Category {
@@ -24,7 +25,8 @@ func _ready() -> void:
 	cantidad_obstaculos = 10
 	grado_de_flexion = 45
 	tiempo_sesion = 10.0
-	numero_intentos = 3
+	numero_intentos = 10
+	reintentos_jugador = 0
 	#current_user_id = 1
 	#var user: UserData = UserData.new()
 	#user.id = 1
