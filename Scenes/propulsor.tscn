@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://d4cqskk8h68vw"]
+
+[ext_resource type="ArrayMesh" uid="uid://bqn2orhl4h8bx" path="res://Assets/KayKit_Platformer_Pack_1.0_FREE/Assets/obj/blue/button_base_blue_button_blue.obj" id="1_iuvv4"]
+[ext_resource type="Script" uid="uid://pgy8ytt8lmd1" path="res://Scripts/propulsor.gd" id="1_yty00"]
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_yty00"]
+points = PackedVector3Array(-0.6603571, 0.20785715, -0.6603572, 0.6603571, 0.20785715, 0.6603572, 0.66220206, 0.10440426, 0.6622021, -0.66220206, 0.10440426, 0.6622021, -0.55710924, 0.33642858, 0.5356304, 0.55710924, 0.33642858, -0.5356304, 0.6088823, 0.089999996, -0.62857145, -0.6285714, 0.089999996, -0.6088825, 0.53563035, 0.33642858, 0.5571093, -0.53563035, 0.33642858, -0.5571093, 0.6603571, 0.20785715, -0.6603572, 0.6088823, 0.089999996, 0.62857145, -0.63783544, 0.22840597, 0.65859383, -0.6285714, 0.089999996, 0.6088825, -0.66220206, 0.10440426, -0.6622021, 0.66220206, 0.10440426, -0.6622021, -0.65852946, 0.22840397, 0.63790214, 0.6379021, 0.22840397, -0.6585296, 0.65852946, 0.22840397, 0.63790214, -0.55710924, 0.33642858, -0.5356304, 0.55710924, 0.33642858, 0.5356304, 0.53563035, 0.33642858, -0.5571093, -0.53563035, 0.33642858, 0.5571093, -0.63783544, 0.22840597, -0.65859383, -0.65852946, 0.22840397, -0.63790214, 0.65852946, 0.22840397, -0.63790214, 0.6379021, 0.22840397, 0.6585296, 0.6285714, 0.089999996, -0.6088825, -0.6603571, 0.20785715, 0.6603572, 0.6285714, 0.089999996, 0.6088825, -0.60875934, 0.089999996, -0.62857145, -0.60875934, 0.089999996, 0.62857145)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_g4v7s"]
+size = Vector3(1, 1.6413269, 1)
+
+[node name="Impulso" type="StaticBody3D" unique_id=487438841]
+script = ExtResource("1_yty00")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1192565166]
+mesh = ExtResource("1_iuvv4")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="." unique_id=371701600]
+shape = SubResource("ConvexPolygonShape3D_yty00")
+
+[node name="AreaImpulso" type="Area3D" parent="." unique_id=1468130192]
+unique_name_in_owner = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="AreaImpulso" unique_id=1829909261]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9495392, 0)
+shape = SubResource("BoxShape3D_g4v7s")
+debug_color = Color(0.8901961, 0.21176471, 0.627451, 1)
+
+[connection signal="body_entered" from="AreaImpulso" to="." method="_on_area_impulso_body_entered"]

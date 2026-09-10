@@ -61,3 +61,9 @@ func _on_fin_seccion_body_entered(body: Node3D) -> void:
 	if body is CharacterBody3D:
 		GlobalSignal.nivel_completado.emit()
 		print("Fin del nivel")
+
+func _on_fall_zone_body_entered(body: Node3D) -> void:
+	if body is CharacterBody3D:
+		GlobalSignal.nivel_fallido.emit()
+	elif body is VehicleBody3D:
+		body.queue_free()

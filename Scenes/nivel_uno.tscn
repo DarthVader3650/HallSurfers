@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://kh31kxi2pcg2" path="res://UI/endgame_niveles.tscn" id="8_4pvja"]
 [ext_resource type="PackedScene" uid="uid://02i7s3d60umn" path="res://UI/hud_niveles.tscn" id="9_v4pwu"]
 [ext_resource type="Script" uid="uid://0cmue3u8ntq1" path="res://Scripts/hud_niveles.gd" id="10_ufn43"]
+[ext_resource type="PackedScene" uid="uid://7625jb71d3xf" path="res://UI/timer_inicio_nivel.tscn" id="12_hwrv0"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_hwrv0"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -73,6 +74,7 @@ script = ExtResource("10_ufn43")
 [node name="PauseMenu" parent="." unique_id=667281969 instance=ExtResource("6_ufn43")]
 
 [node name="EndgameNiveles" parent="." unique_id=1558027004 instance=ExtResource("8_4pvja")]
-process_mode = 3
+
+[node name="Control" parent="." unique_id=1369788868 instance=ExtResource("12_hwrv0")]
 
 [connection signal="body_entered" from="Player/AreaChoque" to="." method="_on_area_choque_body_entered"]

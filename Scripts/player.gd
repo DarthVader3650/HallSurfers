@@ -76,7 +76,7 @@ func _process(delta):
 
 func calibrate_motion():
 	Input.start_joy_motion_sensors_calibration(0)
-	await get_tree().create_timer(3.0).timeout
+	await get_tree().create_timer(4.0).timeout
 	Input.stop_joy_motion_sensors_calibration(0)
 
 func limpiar_bloques_pasados() -> void:

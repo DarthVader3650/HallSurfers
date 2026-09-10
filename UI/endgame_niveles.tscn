@@ -65,9 +65,20 @@ border_blend = true
 corner_radius_top_left = 150
 
 [node name="EndgameNiveles" type="CanvasLayer" unique_id=1558027004]
+process_mode = 3
 script = ExtResource("1_xucee")
 
-[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1977106734]
+[node name="Control" type="Control" parent="." unique_id=620964875]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="Control" unique_id=1977106734]
+layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -75,7 +86,8 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_yf5fn")
 
-[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1311132581]
+[node name="MarginContainer" type="MarginContainer" parent="Control" unique_id=1311132581]
+layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -86,12 +98,12 @@ theme_override_constants/margin_top = 30
 theme_override_constants/margin_right = 30
 theme_override_constants/margin_bottom = 30
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=151035879]
+[node name="VBoxContainer" type="VBoxContainer" parent="Control/MarginContainer" unique_id=151035879]
 layout_mode = 2
 theme_override_constants/separation = 15
 alignment = 1
 
-[node name="TituloEndgame" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1977486680]
+[node name="TituloEndgame" type="Label" parent="Control/MarginContainer/VBoxContainer" unique_id=1977486680]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 4
@@ -99,13 +111,13 @@ theme_override_fonts/font = ExtResource("1_2gnrd")
 theme_override_font_sizes/font_size = 65
 text = "¡Nivel Completado!"
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1277151006]
+[node name="VBoxContainer" type="VBoxContainer" parent="Control/MarginContainer/VBoxContainer" unique_id=1277151006]
 custom_minimum_size = Vector2(400, 0)
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_constants/separation = 6
 
-[node name="ReiniciarNivel" type="Button" parent="MarginContainer/VBoxContainer/VBoxContainer" unique_id=953280842]
+[node name="ReiniciarNivel" type="Button" parent="Control/MarginContainer/VBoxContainer/VBoxContainer" unique_id=953280842]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_fonts/font = ExtResource("2_xucee")
@@ -116,7 +128,7 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_st13k")
 theme_override_styles/focus = SubResource("StyleBoxFlat_st13k")
 text = "Reiniciar"
 
-[node name="VolverNivel" type="Button" parent="MarginContainer/VBoxContainer/VBoxContainer" unique_id=1103088781]
+[node name="VolverNivel" type="Button" parent="Control/MarginContainer/VBoxContainer/VBoxContainer" unique_id=1103088781]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_fonts/font = ExtResource("2_xucee")
@@ -127,12 +139,14 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_st13k")
 theme_override_styles/focus = SubResource("StyleBoxFlat_st13k")
 text = "Volver al Menú"
 
-[node name="Panel" type="Panel" parent="." unique_id=59953722]
+[node name="Panel" type="Panel" parent="Control" unique_id=59953722]
+layout_mode = 0
 offset_right = 100.0
 offset_bottom = 100.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_57qmd")
 
-[node name="Panel2" type="Panel" parent="." unique_id=1456382886]
+[node name="Panel2" type="Panel" parent="Control" unique_id=1456382886]
+layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
@@ -141,7 +155,8 @@ offset_bottom = 100.0
 grow_horizontal = 0
 theme_override_styles/panel = SubResource("StyleBoxFlat_epxnd")
 
-[node name="Panel3" type="Panel" parent="." unique_id=2046988404]
+[node name="Panel3" type="Panel" parent="Control" unique_id=2046988404]
+layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
@@ -150,7 +165,8 @@ offset_right = 100.0
 grow_vertical = 0
 theme_override_styles/panel = SubResource("StyleBoxFlat_t3ox2")
 
-[node name="Panel4" type="Panel" parent="." unique_id=269095226]
+[node name="Panel4" type="Panel" parent="Control" unique_id=269095226]
+layout_mode = 1
 anchors_preset = 3
 anchor_left = 1.0
 anchor_top = 1.0
@@ -162,5 +178,5 @@ grow_horizontal = 0
 grow_vertical = 0
 theme_override_styles/panel = SubResource("StyleBoxFlat_r3kgr")
 
-[connection signal="pressed" from="MarginContainer/VBoxContainer/VBoxContainer/ReiniciarNivel" to="." method="_on_reiniciar_nivel_pressed"]
-[connection signal="pressed" from="MarginContainer/VBoxContainer/VBoxContainer/VolverNivel" to="." method="_on_volver_nivel_pressed"]
+[connection signal="pressed" from="Control/MarginContainer/VBoxContainer/VBoxContainer/ReiniciarNivel" to="." method="_on_reiniciar_nivel_pressed"]
+[connection signal="pressed" from="Control/MarginContainer/VBoxContainer/VBoxContainer/VolverNivel" to="." method="_on_volver_nivel_pressed"]

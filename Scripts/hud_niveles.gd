@@ -7,11 +7,10 @@ extends CanvasLayer
 @onready var player: CharacterBody3D = $"../Player"
 
 var game_time: float = 0.0
-
 var user: Game.UserData = Game.get_current_user()
 
 func _physics_process(delta: float) -> void:
-	await get_tree().create_timer(2.9).timeout
+	await get_tree().create_timer(3.9).timeout
 	monedas_partida.text = "Monedas: " + str(player.monedas_recolectadas)
 	distancia_partida.text = "Distancia: " + str(-int(player.position.z)) + " m"
 	puntuacion_partida.text = "Puntuación: " + str(player.monedas_recolectadas*10 + (-int(player.position.z))*10)

@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://7625jb71d3xf"]
+
+[ext_resource type="Script" uid="uid://c63r4t4778hjc" path="res://Scripts/timer_inicio_nivel.gd" id="1_nprpd"]
+[ext_resource type="FontFile" uid="uid://8o3atitilpiu" path="res://Fonts/Lexend_deca_font/static/LexendDeca-Bold.ttf" id="2_uaamw"]
+
+[node name="Control" type="Control" unique_id=1369788868]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_nprpd")
+
+[node name="Ya" type="Label" parent="." unique_id=1546277687]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -113.0
+offset_top = -75.0
+offset_right = 113.0
+offset_bottom = 75.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/outline_size = 15
+theme_override_fonts/font = ExtResource("2_uaamw")
+theme_override_font_sizes/font_size = 120
+text = "¡Ya!"
+horizontal_alignment = 1
+
+[node name="Tiempo" type="Label" parent="." unique_id=108009166]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -113.0
+offset_top = -75.0
+offset_right = 113.0
+offset_bottom = 75.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/outline_size = 15
+theme_override_fonts/font = ExtResource("2_uaamw")
+theme_override_font_sizes/font_size = 120
+horizontal_alignment = 1
+
+[node name="Timer" type="Timer" parent="." unique_id=1100040659]
+wait_time = 3.8
+one_shot = true

@@ -28,8 +28,9 @@ var fin_del_nivel: bool = false
 
 func _ready() -> void:
 	GlobalSignal.nivel_completado.connect(recibir_nivel_completado)
+	GlobalSignal.nivel_fallido.connect(recibir_nivel_fallido)
 	Game.reintentos_jugador = 0
-	await get_tree().create_timer(3.0).timeout
+	await get_tree().create_timer(4.0).timeout
 	for i in Game.cantidad_obstaculos:
 		var cell := Vector3i(carriles.pick_random(), 0, randi_range(-5, -70))
 		grid_map.set_cell_item(cell, 4)
@@ -51,6 +52,10 @@ func _physics_process(delta: float) -> void:
 func recibir_nivel_completado() -> void:
 	set_physics_process(false)
 	endgame_niveles.finalizar_partida(false)
+	
+func recibir_nivel_fallido() -> void:
+	set_physics_process(false)
+	endgame_niveles.finalizar_partida(true)
 
 func spawn_seccion(seccion: PackedScene) -> void:
 	var seccion_uno = seccion.instantiate()

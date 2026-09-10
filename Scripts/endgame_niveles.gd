@@ -1,9 +1,11 @@
 extends CanvasLayer
 
+@onready var control: Control = $Control
 @onready var reiniciar_nivel: Button = %ReiniciarNivel
 @onready var volver_nivel: Button = %VolverNivel
 @onready var titulo_endgame: Label = %TituloEndgame
 @onready var player: CharacterBody3D = $"../Player"
+@onready var pause_menu: CanvasLayer = $"../PauseMenu"
 
 const DESAFIO_PUNTAJE = preload("uid://1ryeuubk3sm3")
 const DESAFIO_25_SALTOS = preload("uid://b0qenc2ui211j")
@@ -26,6 +28,7 @@ func finalizar_partida(es_derrota: bool = false) -> void:
 		titulo_endgame.text = "Fin del juego"
 	else:
 		titulo_endgame.text = "¡Nivel completado!"
+	pause_menu.set_process_input(false)
 	toggle_pause()
 
 func toggle_pause() -> void:
@@ -43,13 +46,20 @@ func toggle_pause() -> void:
 		Game.save_game()
 	get_tree().paused = true
 	visible = true
+	var tween = create_tween()
+	tween.tween_property(control, "modulate:a", 1.0, 1.5)\
+			.set_ease(Tween.EASE_OUT)\
+			.set_trans(Tween.TRANS_QUINT)
+	await tween.finished
 	reiniciar_nivel.grab_focus()
 	print("Reintentos hasta pasar el nivel: " + str(Game.reintentos_jugador))
 
 func _on_reiniciar_nivel_pressed() -> void:
+	pause_menu.set_process_input(true)
 	get_tree().paused = false
 	get_tree().change_scene_to_file("res://Scenes/nivel_uno.tscn")
 	
 func _on_volver_nivel_pressed() -> void:
+	pause_menu.set_process_input(true)
 	get_tree().paused = false
 	get_tree().change_scene_to_file("res://UI/selector_jugabilidad.tscn")
