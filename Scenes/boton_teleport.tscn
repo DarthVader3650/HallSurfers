@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://n1a8j8mnn8om"]
+
+[ext_resource type="ArrayMesh" uid="uid://jxufbon87cbl" path="res://Assets/KayKit_Platformer_Pack_1.0_FREE/Assets/obj/green/button_base_green_button_green.obj" id="1_6i7ns"]
+[ext_resource type="Script" uid="uid://cea781fo6owey" path="res://Scripts/boton_teleport.gd" id="1_bawy8"]
+[ext_resource type="ArrayMesh" uid="uid://c226v8ic8utc3" path="res://Assets/KayKit_Platformer_Pack_1.0_FREE/Assets/obj/green/button_base_green.obj" id="2_bawy8"]
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_tokt6"]
+points = PackedVector3Array(-0.6603571, 0.20785715, -0.6603572, 0.6603571, 0.20785715, 0.6603572, 0.66220206, 0.10440426, 0.6622021, -0.66220206, 0.10440426, 0.6622021, -0.55710924, 0.33642858, 0.5356304, 0.55710924, 0.33642858, -0.5356304, 0.6088823, 0.089999996, -0.62857145, -0.6285714, 0.089999996, -0.6088825, 0.53563035, 0.33642858, 0.5571093, -0.53563035, 0.33642858, -0.5571093, 0.6603571, 0.20785715, -0.6603572, 0.6088823, 0.089999996, 0.62857145, -0.63783544, 0.22840597, 0.65859383, -0.6285714, 0.089999996, 0.6088825, -0.66220206, 0.10440426, -0.6622021, 0.66220206, 0.10440426, -0.6622021, -0.65852946, 0.22840397, 0.63790214, 0.6379021, 0.22840397, -0.6585296, 0.65852946, 0.22840397, 0.63790214, -0.55710924, 0.33642858, -0.5356304, 0.55710924, 0.33642858, 0.5356304, 0.53563035, 0.33642858, -0.5571093, -0.53563035, 0.33642858, 0.5571093, -0.63783544, 0.22840597, -0.65859383, -0.65852946, 0.22840397, -0.63790214, 0.65852946, 0.22840397, -0.63790214, 0.6379021, 0.22840397, 0.6585296, 0.6285714, 0.089999996, -0.6088825, -0.6603571, 0.20785715, 0.6603572, 0.6285714, 0.089999996, 0.6088825, -0.60875934, 0.089999996, -0.62857145, -0.60875934, 0.089999996, 0.62857145)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_ogx8q"]
+points = PackedVector3Array(0.82222205, 0.19999999, 0.8222221, -0.88871497, -0.01386714, -0.8887149, -0.88871497, -0.01386714, 0.8887149, 0.88871485, -0.01386714, -0.8887149, -0.8222222, 0.19999999, -0.8222221, 0.88871485, -0.01386714, 0.8887149, -0.8222222, 0.19999999, 0.8222221, 0.82222205, 0.19999999, -0.8222221)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_g4v7s"]
+size = Vector3(1, 1.720581, 1)
+
+[node name="BotonTeleport" type="StaticBody3D" unique_id=905924439]
+script = ExtResource("1_bawy8")
+
+[node name="BotonMesh" type="MeshInstance3D" parent="." unique_id=857269269]
+unique_name_in_owner = true
+mesh = ExtResource("1_6i7ns")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1337024166]
+shape = SubResource("ConvexPolygonShape3D_tokt6")
+
+[node name="BaseBotonMesh" type="MeshInstance3D" parent="." unique_id=1010482029]
+mesh = ExtResource("2_bawy8")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="." unique_id=1044453164]
+shape = SubResource("ConvexPolygonShape3D_ogx8q")
+
+[node name="AreaTeleport" type="Area3D" parent="." unique_id=906181572]
+unique_name_in_owner = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="AreaTeleport" unique_id=247385575]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.91029054, 0)
+shape = SubResource("BoxShape3D_g4v7s")
+debug_color = Color(0.95686275, 0, 0.5411765, 1)
+
+[connection signal="body_entered" from="AreaTeleport" to="." method="_on_area_teleport_body_entered"]
