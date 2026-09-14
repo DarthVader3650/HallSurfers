@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://cxxstt8ljmkwl"]
+
+[ext_resource type="ArrayMesh" uid="uid://djqkpn6pjx6fy" path="res://Assets/KayKit_Platformer_Pack_1.0_FREE/Assets/obj/yellow/platform_6x6x1_yellow.obj" id="1_gw3nc"]
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_s5vhj"]
+points = PackedVector3Array(2.9521575, 1.0952381, 2.9515793, -2.794223, 0, -2.793676, -2.794223, 0, 2.793676, -2.9515605, 1.0952381, -2.9515793, 2.794223, 0, -2.793676, -2.9515605, 1.0952381, 2.9515793, 2.9521575, 1.0952381, -2.9515793, 2.794223, 0, 2.793676, -2.9574213, 0.9857363, 2.9568422, 2.9574213, 0.9857363, -2.9568422, -2.9574213, 0.9857363, -2.9568422, 2.9574213, 0.9857363, 2.9568422)
+
+[node name="Pared" type="StaticBody3D" unique_id=966993909]
+
+[node name="Platform6x6x1Yellow" type="MeshInstance3D" parent="." unique_id=1317367050]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 3, 0)
+mesh = ExtResource("1_gw3nc")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1307989979]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 3, 0)
+shape = SubResource("ConvexPolygonShape3D_s5vhj")

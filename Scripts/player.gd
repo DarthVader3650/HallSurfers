@@ -4,13 +4,11 @@ const jump_velocity = 4.5
 const dash_distance = 3
 const dash_speed = 15.0
 var gravity = ProjectSettings.get_setting("physics/3d/default_gravity")
-var posicion = 0.5
 var saltos = 0
 
 @onready var grid_map: GridMap = $"../GridMap"
 
 var ultimo_z_limpiado: int = 0
-var carriles: Array[int] = [-3, 0, 3]
 
 var monedas_recolectadas: int
 
@@ -18,9 +16,10 @@ var cold_down_time: float = 0.5
 var cold_down_delta:float = 0
 var salto: bool = false
 
+var carril_jugador: int = 1 # 0 izquierda, 1 centro y 2 derecha.
+
 func _ready() -> void:
 	monedas_recolectadas = 0
-	posicion = position.x
 	if grid_map:
 		ultimo_z_limpiado = grid_map.local_to_map(global_position).z
 	# In this example we only use the first connected joypad (id 0).
@@ -68,10 +67,9 @@ func _process(delta):
 		if cold_down_delta > cold_down_time:
 			if abs(velocidad_y) > 3:
 				cold_down_delta = 0
-				posicion += sign(velocidad_y) * dash_distance
-		posicion = clamp(posicion, -dash_distance, dash_distance)
-		position.x = move_toward(position.x, posicion, dash_speed * delta)
-		
+				carril_jugador += sign(velocidad_y)
+		carril_jugador = clamp(carril_jugador, 0, Game.carriles_juego.size() - 1)
+		position.x = move_toward(position.x, Game.carriles_juego[carril_jugador], dash_speed * delta)
 		limpiar_bloques_pasados()
 
 func calibrate_motion():
@@ -87,7 +85,7 @@ func limpiar_bloques_pasados() -> void:
 	
 	if celda_actual_z < ultimo_z_limpiado:
 		var fila_a_borrar: int = celda_actual_z + 2
-		for carril_x in carriles:
+		for carril_x in Game.carriles_juego:
 			var celda := Vector3i(carril_x, 0, fila_a_borrar)
 			grid_map.set_cell_item(celda, -1)
 			

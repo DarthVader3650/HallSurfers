@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://dughdkyxij3c1"]
+
+[ext_resource type="Script" uid="uid://b8p87lm55i14q" path="res://Scripts/seccion_compuertas.gd" id="1_weas0"]
+[ext_resource type="PackedScene" uid="uid://db38k3k8owoxg" path="res://Scenes/boton_compuertas.tscn" id="2_xbqu3"]
+[ext_resource type="PackedScene" uid="uid://cxxstt8ljmkwl" path="res://Scenes/pared.tscn" id="3_swsji"]
+
+[node name="SeccionCompuertas" type="Node3D" unique_id=466417328]
+script = ExtResource("1_weas0")
+
+[node name="boton_compuertas" parent="." unique_id=1155137062 instance=ExtResource("2_xbqu3")]
+
+[node name="PrimeraPared" parent="." unique_id=966993909 instance=ExtResource("3_swsji")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, -12.348)
+
+[node name="SegundaPared" parent="." unique_id=533003284 instance=ExtResource("3_swsji")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, -12.348)

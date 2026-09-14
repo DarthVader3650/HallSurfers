@@ -14,5 +14,7 @@ func _on_area_teleport_body_entered(body: Node3D) -> void:
 			teletransportar(body, Vector3(0, body.position.y, body.position.z - 180))
 		if body.position.x == 3:
 			teletransportar(body, Vector3(150, body.position.y, body.position.z - 180))
+			Game.carriles_juego.assign([147, 150, 153])
 		if body.position.x == -3:
 			teletransportar(body, Vector3(-150, body.position.y, body.position.z - 180))
+			Game.carriles_juego.assign([-147, -150, -153])

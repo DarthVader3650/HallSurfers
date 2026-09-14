@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://db38k3k8owoxg"]
+
+[ext_resource type="Script" uid="uid://xl8ygmfkmkqw" path="res://Scripts/boton_compuertas.gd" id="1_it01r"]
+[ext_resource type="ArrayMesh" uid="uid://bcr37ltms1bgb" path="res://Assets/KayKit_Platformer_Pack_1.0_FREE/Assets/obj/yellow/button_base_yellow.obj" id="1_skt0c"]
+[ext_resource type="ArrayMesh" uid="uid://bgri0q4l4i6sd" path="res://Assets/KayKit_Platformer_Pack_1.0_FREE/Assets/obj/yellow/button_base_yellow_button_yellow.obj" id="2_it01r"]
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_di36j"]
+points = PackedVector3Array(0.82222205, 0.19999999, 0.8222221, -0.88871497, -0.01386714, -0.8887149, -0.88871497, -0.01386714, 0.8887149, 0.88871485, -0.01386714, -0.8887149, -0.8222222, 0.19999999, -0.8222221, 0.88871485, -0.01386714, 0.8887149, -0.8222222, 0.19999999, 0.8222221, 0.82222205, 0.19999999, -0.8222221)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_g4v7s"]
+size = Vector3(1, 1.5635986, 1)
+
+[node name="boton_compuertas" type="StaticBody3D" unique_id=1155137062]
+script = ExtResource("1_it01r")
+
+[node name="ButtonBaseYellow" type="MeshInstance3D" parent="." unique_id=1126293099]
+mesh = ExtResource("1_skt0c")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1688607096]
+shape = SubResource("ConvexPolygonShape3D_di36j")
+
+[node name="ButtonBaseYellowButtonYellow" type="MeshInstance3D" parent="." unique_id=2078256111]
+mesh = ExtResource("2_it01r")
+
+[node name="Area3D" type="Area3D" parent="." unique_id=191758307]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5548254, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1020320446]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.28179932, 0)
+shape = SubResource("BoxShape3D_g4v7s")
+debug_color = Color(0.9607843, 0, 0.52156866, 1)
+
+[connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]

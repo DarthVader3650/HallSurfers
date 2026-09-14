@@ -10,6 +10,7 @@ var grado_de_flexion: int
 var tiempo_sesion: float
 var numero_intentos: int
 var reintentos_jugador: int
+var carriles_juego: Array[int] = [-3, 0, 3]
 const DESAFIO_DIAMANTE = preload("uid://cksmcctf3418l")
 
 enum Category {
