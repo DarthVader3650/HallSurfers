@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://da65ah51tb0ur"]
+
+[ext_resource type="PackedScene" uid="uid://da02i2xbylrko" path="res://Scenes/suelo.tscn" id="1_jmq7p"]
+[ext_resource type="PackedScene" uid="uid://ds05a37p57ur5" path="res://Scenes/player.tscn" id="2_u2x6e"]
+[ext_resource type="PackedScene" uid="uid://02i7s3d60umn" path="res://UI/hud_niveles.tscn" id="3_np42k"]
+[ext_resource type="PackedScene" uid="uid://7625jb71d3xf" path="res://UI/timer_inicio_nivel.tscn" id="3_u2x6e"]
+[ext_resource type="PackedScene" uid="uid://be7ghgdsmpmtn" path="res://UI/menu_pausa.tscn" id="4_0fvl0"]
+[ext_resource type="PackedScene" uid="uid://kh31kxi2pcg2" path="res://UI/endgame_niveles.tscn" id="5_p73qi"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_iun0i"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_go701"]
+sky_material = SubResource("ProceduralSkyMaterial_iun0i")
+
+[sub_resource type="Environment" id="Environment_s3hdu"]
+background_mode = 2
+sky = SubResource("Sky_go701")
+glow_enabled = true
+volumetric_fog_length = 10.0
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_np42k"]
+radius = 0.35
+height = 1.2
+
+[node name="NivelDos" type="Node3D" unique_id=1038240718]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2074871772]
+environment = SubResource("Environment_s3hdu")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=973797823]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="Floor" parent="." unique_id=366763795 instance=ExtResource("1_jmq7p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -47.655586)
+
+[node name="Player" parent="." unique_id=651563679 instance=ExtResource("2_u2x6e")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.357, 0)
+
+[node name="Camera3D" type="Camera3D" parent="Player" unique_id=890704836]
+transform = Transform3D(1, 0, 0, 0, 0.9396927, 0.34202012, 0, -0.34202012, 0.9396927, 0, 1.7116235, 1.9075942)
+
+[node name="AreaChoque" type="Area3D" parent="Player" unique_id=1627559442]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.088624)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Player/AreaChoque" unique_id=628565807]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.04)
+shape = SubResource("CapsuleShape3D_np42k")
+debug_color = Color(0.96456236, 1.1551381e-06, 0.4891029, 1)
+
+[node name="HUDNiveles" parent="." unique_id=1829444099 instance=ExtResource("3_np42k")]
+
+[node name="CanvasLayer" parent="." unique_id=667281969 instance=ExtResource("4_0fvl0")]
+
+[node name="EndgameNiveles" parent="." unique_id=1558027004 instance=ExtResource("5_p73qi")]
+
+[node name="Control" parent="." unique_id=1369788868 instance=ExtResource("3_u2x6e")]

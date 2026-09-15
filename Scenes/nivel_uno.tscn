@@ -6,7 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://dx0tqswlfavi0" path="res://Scenes/coin.tscn" id="2_fice5"]
 [ext_resource type="MeshLibrary" uid="uid://ib8tsjg65p4i" path="res://partes_suelo.tres" id="2_n4pj7"]
 [ext_resource type="PackedScene" uid="uid://b2wgjcragtl11" path="res://Scenes/seccion_nivel_uno.tscn" id="4_014jt"]
-[ext_resource type="PackedScene" uid="uid://hxq5xmnpqt4e" path="res://Scenes/seccion_2_nivel_uno.tscn" id="5_axkt7"]
+[ext_resource type="PackedScene" uid="uid://hxq5xmnpqt4e" path="res://Scenes/seccion_final_nivel_uno.tscn" id="5_axkt7"]
 [ext_resource type="PackedScene" uid="uid://be7ghgdsmpmtn" path="res://UI/menu_pausa.tscn" id="6_ufn43"]
 [ext_resource type="PackedScene" uid="uid://kh31kxi2pcg2" path="res://UI/endgame_niveles.tscn" id="8_4pvja"]
 [ext_resource type="PackedScene" uid="uid://02i7s3d60umn" path="res://UI/hud_niveles.tscn" id="9_v4pwu"]
