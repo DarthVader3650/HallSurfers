@@ -57,7 +57,7 @@ func toggle_pause() -> void:
 func _on_reiniciar_nivel_pressed() -> void:
 	pause_menu.set_process_input(true)
 	get_tree().paused = false
-	get_tree().change_scene_to_file("res://Scenes/nivel_uno.tscn")
+	get_tree().reload_current_scene()
 	
 func _on_volver_nivel_pressed() -> void:
 	pause_menu.set_process_input(true)

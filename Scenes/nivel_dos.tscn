@@ -1,11 +1,17 @@
 [gd_scene format=3 uid="uid://da65ah51tb0ur"]
 
 [ext_resource type="PackedScene" uid="uid://da02i2xbylrko" path="res://Scenes/suelo.tscn" id="1_jmq7p"]
+[ext_resource type="Script" uid="uid://dh2p0hbmc4v8b" path="res://Scripts/nivel_dos.gd" id="1_p73qi"]
 [ext_resource type="PackedScene" uid="uid://ds05a37p57ur5" path="res://Scenes/player.tscn" id="2_u2x6e"]
+[ext_resource type="MeshLibrary" uid="uid://ib8tsjg65p4i" path="res://partes_suelo.tres" id="3_0fvl0"]
+[ext_resource type="PackedScene" uid="uid://dx0tqswlfavi0" path="res://Scenes/coin.tscn" id="3_gjnrd"]
 [ext_resource type="PackedScene" uid="uid://02i7s3d60umn" path="res://UI/hud_niveles.tscn" id="3_np42k"]
 [ext_resource type="PackedScene" uid="uid://7625jb71d3xf" path="res://UI/timer_inicio_nivel.tscn" id="3_u2x6e"]
 [ext_resource type="PackedScene" uid="uid://be7ghgdsmpmtn" path="res://UI/menu_pausa.tscn" id="4_0fvl0"]
+[ext_resource type="PackedScene" uid="uid://yl1hjchde6b" path="res://Scenes/seccion_nivel_dos.tscn" id="4_ek5yf"]
+[ext_resource type="PackedScene" uid="uid://c687cae287q5r" path="res://Scenes/seccion_final_nivel_dos.tscn" id="5_mpm2r"]
 [ext_resource type="PackedScene" uid="uid://kh31kxi2pcg2" path="res://UI/endgame_niveles.tscn" id="5_p73qi"]
+[ext_resource type="Script" uid="uid://0cmue3u8ntq1" path="res://Scripts/hud_niveles.gd" id="9_ek5yf"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_iun0i"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -25,6 +31,11 @@ radius = 0.35
 height = 1.2
 
 [node name="NivelDos" type="Node3D" unique_id=1038240718]
+script = ExtResource("1_p73qi")
+suelos = ExtResource("1_jmq7p")
+monedas = ExtResource("3_gjnrd")
+seccion_nivel_dos = ExtResource("4_ek5yf")
+seccion_final_nivel_dos = ExtResource("5_mpm2r")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2074871772]
 environment = SubResource("Environment_s3hdu")
@@ -33,7 +44,7 @@ environment = SubResource("Environment_s3hdu")
 transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
 shadow_enabled = true
 
-[node name="Floor" parent="." unique_id=366763795 instance=ExtResource("1_jmq7p")]
+[node name="Suelo" parent="." unique_id=366763795 instance=ExtResource("1_jmq7p")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -47.655586)
 
 [node name="Player" parent="." unique_id=651563679 instance=ExtResource("2_u2x6e")]
@@ -50,10 +61,20 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.04)
 shape = SubResource("CapsuleShape3D_np42k")
 debug_color = Color(0.96456236, 1.1551381e-06, 0.4891029, 1)
 
-[node name="HUDNiveles" parent="." unique_id=1829444099 instance=ExtResource("3_np42k")]
+[node name="GridMap" type="GridMap" parent="." unique_id=869701027]
+mesh_library = ExtResource("3_0fvl0")
+cell_size = Vector3(1, 1, 1)
+cell_center_x = false
+cell_center_y = false
+metadata/_editor_floor_ = Vector3(0, 1, 0)
 
-[node name="CanvasLayer" parent="." unique_id=667281969 instance=ExtResource("4_0fvl0")]
+[node name="HUDNiveles" parent="." unique_id=1829444099 instance=ExtResource("3_np42k")]
+script = ExtResource("9_ek5yf")
+
+[node name="PauseMenu" parent="." unique_id=667281969 instance=ExtResource("4_0fvl0")]
 
 [node name="EndgameNiveles" parent="." unique_id=1558027004 instance=ExtResource("5_p73qi")]
 
 [node name="Control" parent="." unique_id=1369788868 instance=ExtResource("3_u2x6e")]
+
+[connection signal="body_entered" from="Player/AreaChoque" to="." method="_on_area_choque_body_entered"]

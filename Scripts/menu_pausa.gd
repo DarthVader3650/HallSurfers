@@ -26,7 +26,7 @@ func _on_resume_pressed() -> void:
 func _on_restart_pressed() -> void:
 	Game.reintentos_jugador += 1
 	get_tree().paused = false
-	get_tree().change_scene_to_file("res://Scenes/nivel_uno.tscn")
+	get_tree().reload_current_scene()
 	
 func _on_menu_pressed() -> void:
 	get_tree().paused = false

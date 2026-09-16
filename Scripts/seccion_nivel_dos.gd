@@ -2,8 +2,11 @@ extends Node3D
 
 @export var obstaculos_suelo_3: PackedScene
 @export var segundos_obstaculos_suelo_3: PackedScene
+@export var monedas: PackedScene
+
 @onready var inicio_suelo_3: Marker3D = %InicioSuelo3
 @onready var fin_suelo_3: Marker3D = %FinSuelo3
+@onready var grid_map: GridMap = $GridMap
 
 var obstaculos_elegibles: Array[PackedScene]
 
@@ -19,9 +22,13 @@ func _ready() -> void:
 	obstaculos_elegibles = [obstaculos_suelo_3, segundos_obstaculos_suelo_3]
 	Game.carriles_juego.assign([-3, 0, 3])
 	respawn_obstaculos_medio_scene(obstaculos_elegibles, inicio_suelo_3, fin_suelo_3)
+	var espacios_libres_1 = posiciones_libres_suelo(-510, -680, 1)
+	spawn_monedas(espacios_libres_1, 40)
+	# Falta añadir monedas en las otras partes del nivel y en las zonas donde se elige donde hacer tp.
 
 func _on_area_caída_body_entered(body: Node3D) -> void:
 	if body is CharacterBody3D:
+		GlobalSignal.nivel_fallido.emit()
 		print("Fin del juego")
 
 func respawn_obstaculos_medio_scene(obstaculos: Array[PackedScene], posicion_incial_suelo: Marker3D, posicion_final_suelo: Marker3D) -> void:
@@ -39,5 +46,21 @@ func respawn_obstaculos_medio_scene(obstaculos: Array[PackedScene], posicion_inc
 			tween.tween_property(new_obstaculo, "position:x", -3, 1.5)
 			tween.tween_property(new_obstaculo, "position:x", 3, 1.5)
 
+func spawn_monedas(posiciones: Array[Vector3i], cantidad: int) -> void:
+	for i in range(0,cantidad):
+		var moneda = monedas.instantiate()
+		moneda.position = posiciones.pick_random()
+		add_child(moneda)
+
+func posiciones_libres_suelo(inicio: int, fin: int, nivel_suelo: int) -> Array[Vector3i]:
+	var posiciones_libres: Array[Vector3i] = []
+	for carril in Game.carriles_juego:
+		for z in range(fin, inicio):
+			var celda = Vector3i(carril, nivel_suelo, z)
+			if grid_map.get_cell_item(celda) == -1:
+				posiciones_libres.append(celda)
+	return posiciones_libres
+
 func _on_area_meta_body_entered(body: Node3D) -> void:
-	pass # Replace with function body.
+	if body is CharacterBody3D:
+		GlobalSignal.nivel_completado.emit()

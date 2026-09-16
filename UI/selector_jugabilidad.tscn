@@ -204,6 +204,7 @@ theme_override_styles/focus = SubResource("StyleBoxFlat_6nweq")
 text = "Nivel 1"
 
 [node name="Nivel2" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer/Niveles/NivelesContainer" unique_id=2116182930]
+unique_name_in_owner = true
 layout_mode = 2
 theme_override_fonts/font = ExtResource("4_dfdeg")
 theme_override_font_sizes/font_size = 26
@@ -226,3 +227,4 @@ text = "Nivel 3"
 [connection signal="pressed" from="MarginContainer/VBoxContainer/HBoxContainer/CorrerSinParar" to="." method="_on_correr_sin_parar_pressed"]
 [connection signal="pressed" from="MarginContainer/VBoxContainer/HBoxContainer/Niveles" to="." method="_on_niveles_pressed"]
 [connection signal="pressed" from="MarginContainer/VBoxContainer/HBoxContainer/Niveles/NivelesContainer/Nivel1" to="." method="_on_nivel_1_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/HBoxContainer/Niveles/NivelesContainer/Nivel2" to="." method="_on_nivel_2_pressed"]

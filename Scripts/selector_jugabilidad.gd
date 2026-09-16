@@ -4,6 +4,7 @@ extends Control
 @onready var niveles: Button = %Niveles
 @onready var niveles_container: VBoxContainer = %NivelesContainer
 @onready var nivel_1: Button = %Nivel1
+@onready var nivel_2: Button = %Nivel2
 
 var niveles_presionado: bool = false
 
@@ -25,6 +26,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			niveles_presionado = false
 			niveles_container.visible = false
 			nivel_1.release_focus()
+			nivel_2.release_focus()
 	elif event.is_action_pressed("volver") and not niveles_presionado:
 		get_tree().change_scene_to_file("res://UI/new_menu.tscn")
 
@@ -49,6 +51,7 @@ func _on_niveles_pressed() -> void:
 		tween.set_parallel(false)
 		await tween.finished
 		nivel_1.grab_focus()
+		nivel_2.grab_focus()
 		niveles_container.visible = true
 		niveles_presionado = true
 	else:
@@ -56,3 +59,6 @@ func _on_niveles_pressed() -> void:
 
 func _on_nivel_1_pressed() -> void:
 	get_tree().change_scene_to_file("res://Scenes/nivel_uno.tscn")
+
+func _on_nivel_2_pressed() -> void:
+	get_tree().change_scene_to_file("res://Scenes/nivel_dos.tscn")

@@ -4,36 +4,19 @@
 [ext_resource type="PackedScene" uid="uid://dee5jm0lw353r" path="res://Scenes/obstaculo.tscn" id="2_4pfo8"]
 [ext_resource type="PackedScene" uid="uid://biyl3ww7ixgpq" path="res://Scenes/obstaculo_2.tscn" id="3_qnjtu"]
 [ext_resource type="PackedScene" uid="uid://da02i2xbylrko" path="res://Scenes/suelo.tscn" id="4_j4d3m"]
+[ext_resource type="PackedScene" uid="uid://dx0tqswlfavi0" path="res://Scenes/coin.tscn" id="4_kuqv0"]
 [ext_resource type="ArrayMesh" uid="uid://d3v5xwwokdvkf" path="res://Assets/KayKit_Platformer_Pack_1.0_FREE/Assets/obj/neutral/signage_finish_wide.obj" id="5_gb6xr"]
 [ext_resource type="ArrayMesh" uid="uid://1cniec4c0wml" path="res://Assets/KayKit_Platformer_Pack_1.0_FREE/Assets/obj/neutral/signage_finish_wide_board.obj" id="6_6jhrq"]
 [ext_resource type="PackedScene" uid="uid://d4cqskk8h68vw" path="res://Scenes/propulsor.tscn" id="7_rrxo0"]
 [ext_resource type="PackedScene" uid="uid://dughdkyxij3c1" path="res://Scenes/seccion_compuertas.tscn" id="8_pqo0n"]
 [ext_resource type="MeshLibrary" uid="uid://x7b44nt44mt1" path="res://partes_suelo_2.tres" id="9_wmnct"]
-[ext_resource type="PackedScene" uid="uid://ds05a37p57ur5" path="res://Scenes/player.tscn" id="10_2fsvp"]
 [ext_resource type="PackedScene" uid="uid://n1a8j8mnn8om" path="res://Scenes/boton_teleport.tscn" id="11_ntr1g"]
 [ext_resource type="ArrayMesh" uid="uid://8030255b80o2" path="res://Assets/KayKit_Platformer_Pack_1.0_FREE/Assets/obj/neutral/sign.obj" id="12_4hjo6"]
 [ext_resource type="ArrayMesh" uid="uid://drea74cptot66" path="res://Assets/KayKit_Platformer_Pack_1.0_FREE/Assets/obj/blue/flag_C_blue.obj" id="13_cei7x"]
 [ext_resource type="FontFile" uid="uid://8o3atitilpiu" path="res://Fonts/Lexend_deca_font/static/LexendDeca-Bold.ttf" id="14_gsq4x"]
 
-[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_mxy8f"]
-sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
-ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
-
-[sub_resource type="Sky" id="Sky_vodfm"]
-sky_material = SubResource("ProceduralSkyMaterial_mxy8f")
-
-[sub_resource type="Environment" id="Environment_cbu2m"]
-background_mode = 2
-sky = SubResource("Sky_vodfm")
-glow_enabled = true
-volumetric_fog_length = 10.0
-
 [sub_resource type="BoxShape3D" id="BoxShape3D_yf5fn"]
 size = Vector3(9.276596, 5.20874, 1.2119904)
-
-[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_cbu2m"]
-radius = 0.35
-height = 1.2
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_g4v7s"]
 size = Vector3(41.200275, 1, 323.49515)
@@ -45,13 +28,7 @@ size = Vector3(7.5569153, 1, 1)
 script = ExtResource("1_kuqv0")
 obstaculos_suelo_3 = ExtResource("2_4pfo8")
 segundos_obstaculos_suelo_3 = ExtResource("3_qnjtu")
-
-[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=310780868]
-environment = SubResource("Environment_cbu2m")
-
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1326395959]
-transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
-shadow_enabled = true
+monedas = ExtResource("4_kuqv0")
 
 [node name="Suelo1" parent="." unique_id=366763795 instance=ExtResource("4_j4d3m")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.4, 0, 0, -14.340213)
@@ -194,20 +171,6 @@ data = {
 }
 metadata/_editor_floor_ = Vector3(0, 1, 0)
 
-[node name="Player" parent="." unique_id=651563679 instance=ExtResource("10_2fsvp")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.357, -310.40488)
-
-[node name="Camera3D" type="Camera3D" parent="Player" unique_id=444200760]
-transform = Transform3D(1, 0, 0, 0, 0.9396927, 0.34202012, 0, -0.34202012, 0.9396927, 0, 1.7116235, 1.9075942)
-
-[node name="AreaChoque" type="Area3D" parent="Player" unique_id=1740798857]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.088624)
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Player/AreaChoque" unique_id=1021701120]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.04)
-shape = SubResource("CapsuleShape3D_cbu2m")
-debug_color = Color(0.96456236, 1.1551381e-06, 0.4891029, 1)
-
 [node name="Propulsor" parent="." unique_id=1865783228 instance=ExtResource("7_rrxo0")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 4.399, -122.575)
 
@@ -266,4 +229,6 @@ font = ExtResource("14_gsq4x")
 font_size = 60
 
 [connection signal="body_entered" from="Suelo3/SignageFinishWide2/AreaMeta" to="." method="_on_area_meta_body_entered"]
+[connection signal="body_entered" from="Suelo4/SignageFinishWide2/AreaMeta" to="." method="_on_area_meta_body_entered"]
+[connection signal="body_entered" from="Suelo5/SignageFinishWide2/AreaMeta" to="." method="_on_area_meta_body_entered"]
 [connection signal="body_entered" from="AreaCaída" to="." method="_on_area_caída_body_entered"]
