@@ -5,6 +5,8 @@ const dash_distance = 3
 const dash_speed = 15.0
 var gravity = ProjectSettings.get_setting("physics/3d/default_gravity")
 var saltos = 0
+var advertencias_brazo: int
+var se_advirtio: bool
 
 @onready var grid_map: GridMap = $"../GridMap"
 
@@ -19,7 +21,9 @@ var salto: bool = false
 var carril_jugador: int = 1 # 0 izquierda, 1 centro y 2 derecha.
 
 func _ready() -> void:
+	advertencias_brazo = 0
 	monedas_recolectadas = 0
+	se_advirtio = false
 	if grid_map:
 		ultimo_z_limpiado = grid_map.local_to_map(global_position).z
 	# In this example we only use the first connected joypad (id 0).
@@ -54,12 +58,21 @@ func _process(delta):
 		#print(rad_to_deg(atan2(-gravity_joy.y, -gravity_joy.x)))
 		if not is_on_floor():
 			velocity.y -= gravity * delta
-		if rad_to_deg(atan2(-gravity_joy.y, -gravity_joy.x)) > Game.grado_de_flexion and is_on_floor() and not salto:
+		if rad_to_deg(atan2(-gravity_joy.y, -gravity_joy.x)) >= Game.grado_de_flexion and is_on_floor() and not salto:
 			velocity.y = jump_velocity
 			salto = true
 			saltos += 1
+		elif Game.grado_de_flexion + 10.0 < rad_to_deg(atan2(-gravity_joy.y, -gravity_joy.x)) and not se_advirtio:
+				advertencias_brazo += 1
+				se_advirtio = true
+				print("Cantidad de advertencias: ", advertencias_brazo)
+				if advertencias_brazo == Game.cantidad_de_advertencias and not Game.umbral_brazo_alcanzado:
+					GlobalSignal.warning_brazo.emit()
+					Game.umbral_brazo_alcanzado = true
+					# Falta ver cómo reiniciar Game.umbral_brazo_alcanzado.
 		elif rad_to_deg(atan2(-gravity_joy.y, -gravity_joy.x)) < 20 and salto:
 			salto = false
+			se_advirtio = false
 		
 		velocity.z = -Game.player_speed
 		velocity.x = 0

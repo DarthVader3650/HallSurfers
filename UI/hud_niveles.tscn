@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://02i7s3d60umn"]
 
 [ext_resource type="FontFile" uid="uid://deab1evts1e1a" path="res://Fonts/Space_Grotesk_font/static/SpaceGrotesk-Bold.ttf" id="1_ac6at"]
+[ext_resource type="Texture2D" uid="uid://0wo1ksk4dxpy" path="res://Iconos/advertencia_brazo.png" id="2_3fbyu"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3fbyu"]
 content_margin_left = 15.0
@@ -139,7 +140,7 @@ size_flags_horizontal = 3
 
 [node name="VBoxContainer2" type="VBoxContainer" parent="MarginContainer/HBoxContainer" unique_id=979995550]
 custom_minimum_size = Vector2(300, 0)
-custom_maximum_size = Vector2(-1, 150)
+custom_maximum_size = Vector2(400, 200)
 layout_mode = 2
 
 [node name="DistanciaContainer" type="MarginContainer" parent="MarginContainer/HBoxContainer/VBoxContainer2" unique_id=989785385]
@@ -189,3 +190,11 @@ offset_right = 143.0
 offset_bottom = 32.0
 grow_horizontal = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_qufeb")
+
+[node name="Warning" type="TextureRect" parent="MarginContainer/HBoxContainer/VBoxContainer2" unique_id=1959274777]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+texture = ExtResource("2_3fbyu")
+expand_mode = 5
+stretch_mode = 3
