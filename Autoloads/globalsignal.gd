@@ -3,3 +3,4 @@ extends Node
 signal nivel_completado()
 signal nivel_fallido()
 signal warning_brazo()
+signal warning_codo()
