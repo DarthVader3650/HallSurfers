@@ -212,7 +212,7 @@ layout_mode = 2
 [node name="Label" type="Label" parent="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer/VelocidadContainer" unique_id=1673487646]
 layout_mode = 2
 size_flags_horizontal = 3
-text = "Velocidad del jugador: "
+text = "Velocidad del jugador (m/s): "
 
 [node name="Velocidad" type="SpinBox" parent="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer/VelocidadContainer" unique_id=95639526]
 unique_name_in_owner = true
@@ -227,7 +227,7 @@ layout_mode = 2
 [node name="Label" type="Label" parent="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer/ObstaculosContainer" unique_id=1838978314]
 layout_mode = 2
 size_flags_horizontal = 3
-text = "Cantidad de obstáculos: "
+text = "Cantidad de obstáculos aleatorizados: "
 
 [node name="Cantidad" type="SpinBox" parent="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer/ObstaculosContainer" unique_id=205677150]
 unique_name_in_owner = true
@@ -251,6 +251,21 @@ rounded = true
 alignment = 1
 script = ExtResource("3_eoruc")
 
+[node name="RotacionContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer" unique_id=38039996]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer/RotacionContainer" unique_id=420987168]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Velocidad de rotación: "
+
+[node name="rotacionSpeed" type="SpinBox" parent="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer/RotacionContainer" unique_id=1919749698]
+unique_name_in_owner = true
+layout_mode = 2
+rounded = true
+alignment = 1
+script = ExtResource("3_eoruc")
+
 [node name="TiempoContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer" unique_id=666578620]
 layout_mode = 2
 
@@ -267,13 +282,6 @@ rounded = true
 alignment = 1
 script = ExtResource("3_eoruc")
 
-[node name="PerfilesContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer" unique_id=1628224914]
-layout_mode = 2
-
-[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer/PerfilesContainer" unique_id=1553392087]
-layout_mode = 2
-text = "Editar los perfiles de usuario:"
-
 [node name="IntentosContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer" unique_id=1627224021]
 layout_mode = 2
 
@@ -289,9 +297,17 @@ rounded = true
 alignment = 1
 script = ExtResource("3_eoruc")
 
+[node name="PerfilesContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer" unique_id=1628224914]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer/PerfilesContainer" unique_id=1553392087]
+layout_mode = 2
+text = "Editar los perfiles de usuario:"
+
 [connection signal="value_changed" from="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer/VolumenContainer/VolumenSlider" to="." method="_on_volumen_slider_value_changed"]
 [connection signal="value_changed" from="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer/VelocidadContainer/Velocidad" to="." method="_on_velocidad_value_changed"]
 [connection signal="value_changed" from="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer/ObstaculosContainer/Cantidad" to="." method="_on_cantidad_value_changed"]
 [connection signal="value_changed" from="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer/GradoContainer/Grado" to="." method="_on_grado_value_changed"]
+[connection signal="value_changed" from="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer/RotacionContainer/rotacionSpeed" to="." method="_on_rotacion_speed_value_changed"]
 [connection signal="value_changed" from="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer/TiempoContainer/TiempoTotal" to="." method="_on_tiempo_sesion_value_changed"]
 [connection signal="value_changed" from="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer/IntentosContainer/Choques" to="." method="_on_choques_value_changed"]

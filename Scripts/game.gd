@@ -7,6 +7,7 @@ var player_speed: int
 var cantidad_obstaculos: int
 var nivel_volumen: int
 var grado_de_flexion: int
+var velocidad_rotacion: int
 var tiempo_sesion: float
 var numero_intentos: int
 var reintentos_jugador: int
@@ -29,6 +30,7 @@ func _ready() -> void:
 	tiempo_sesion = 10.0
 	numero_intentos = 10
 	reintentos_jugador = 0
+	velocidad_rotacion = 4
 	#current_user_id = 1
 	#var user: UserData = UserData.new()
 	#user.id = 1

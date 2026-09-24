@@ -1,0 +1,70 @@
+[gd_scene format=3 uid="uid://cdppp7mkc6225"]
+
+[ext_resource type="Script" uid="uid://c7yvhmlho3khs" path="res://Scripts/tarjeta_icono_creador_perfil.gd" id="1_g35xb"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0mymv"]
+bg_color = Color(0.21618044, 0.20571011, 0.21792519, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g35xb"]
+bg_color = Color(0, 0, 0, 0.39215687)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.8, 0.8, 0.8, 0.39215687)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mhqfr"]
+bg_color = Color(0.21618044, 0.20571011, 0.21792519, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(1.155138e-05, 0.5993166, 0.96801263, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[node name="TarjetaIconoCreadorPerfil" type="Button" unique_id=1746377938]
+custom_minimum_size = Vector2(100, 100)
+offset_right = 8.0
+offset_bottom = 8.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_0mymv")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_g35xb")
+theme_override_styles/hover = SubResource("StyleBoxFlat_mhqfr")
+theme_override_styles/focus = SubResource("StyleBoxFlat_mhqfr")
+script = ExtResource("1_g35xb")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=877890072]
+custom_minimum_size = Vector2(70, 70)
+custom_maximum_size = Vector2(70, 70)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -90.0
+offset_top = -90.0
+offset_right = 90.0
+offset_bottom = 90.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="IconoTarjeta" type="TextureRect" parent="MarginContainer" unique_id=2033410055]
+unique_name_in_owner = true
+layout_mode = 2
+
+[connection signal="pressed" from="." to="." method="_on_pressed"]

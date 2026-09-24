@@ -2,7 +2,16 @@
 
 [ext_resource type="Shader" uid="uid://c07dcmaurjfu5" path="res://Material/main_menu.gdshader" id="1_gel2w"]
 [ext_resource type="Script" uid="uid://jky3440quarf" path="res://Scripts/creador_perfil.gd" id="1_tn510"]
+[ext_resource type="PackedScene" uid="uid://cdppp7mkc6225" path="res://UI/tarjeta_icono_creador_perfil.tscn" id="2_hvgpg"]
 [ext_resource type="FontFile" uid="uid://7pbfwphor6x7" path="res://Fonts/Lexend_deca_font/static/LexendDeca-Medium.ttf" id="2_tn510"]
+[ext_resource type="Texture2D" uid="uid://bye38intd78en" path="res://Iconos/Aura 1st 64px.png" id="3_wtbrj"]
+[ext_resource type="Texture2D" uid="uid://bakbxqwiogt73" path="res://Iconos/Cat 1st 64px.png" id="4_htm7x"]
+[ext_resource type="Texture2D" uid="uid://dqjdbw16fssrl" path="res://Iconos/Cookie 1st 64px.png" id="5_85bom"]
+[ext_resource type="Texture2D" uid="uid://b5ckvvgimc7vp" path="res://Iconos/Dog 1st 64px.png" id="6_kduay"]
+[ext_resource type="Texture2D" uid="uid://ce63ubiljai4r" path="res://Iconos/Golden Cat 1st 64px.png" id="7_0v6ul"]
+[ext_resource type="Texture2D" uid="uid://bn1qolkosfcgl" path="res://Iconos/Golden Dog 1st 64px.png" id="8_t2ca8"]
+[ext_resource type="Texture2D" uid="uid://17vbi3pkmukr" path="res://Iconos/Pancake 1st 64px.png" id="9_7xarp"]
+[ext_resource type="Texture2D" uid="uid://bfhnkabe7ov61" path="res://Iconos/VIP 1st 64px.png" id="10_jy6n3"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_hvgpg"]
 shader = ExtResource("1_gel2w")
@@ -89,6 +98,8 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_tn510")
+tarjetas_icono = ExtResource("2_hvgpg")
+iconos = Array[Texture2D]([ExtResource("3_wtbrj"), ExtResource("4_htm7x"), ExtResource("5_85bom"), ExtResource("6_kduay"), ExtResource("7_0v6ul"), ExtResource("8_t2ca8"), ExtResource("9_7xarp"), ExtResource("10_jy6n3")])
 
 [node name="Fondo" type="ColorRect" parent="." unique_id=1251032962]
 material = SubResource("ShaderMaterial_hvgpg")
@@ -269,6 +280,18 @@ layout_mode = 2
 theme_override_fonts/font = ExtResource("2_tn510")
 theme_override_font_sizes/font_size = 36
 text = "Ícono del perfil:"
+
+[node name="MarginContainer" type="MarginContainer" parent="MainContent/ContenidoCreacion/VBoxContainer/MarginContainer/VBoxContainer/IconoContainer" unique_id=930181183]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="IconosContainer" type="GridContainer" parent="MainContent/ContenidoCreacion/VBoxContainer/MarginContainer/VBoxContainer/IconoContainer/MarginContainer" unique_id=1995997344]
+unique_name_in_owner = true
+layout_mode = 2
+columns = 4
 
 [node name="Control2" type="Control" parent="MainContent/ContenidoCreacion/VBoxContainer/MarginContainer/VBoxContainer" unique_id=924042684]
 custom_minimum_size = Vector2(0, 10)
