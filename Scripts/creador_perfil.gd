@@ -9,6 +9,8 @@ extends Control
 @onready var iconos_container: GridContainer = %IconosContainer
 
 var usuarios_actuales: int = Game.users_data.size()
+var grupo_botones = ButtonGroup.new()
+var nombre_archivo_icono: String
 
 func _ready() -> void:
 	nombre_usuario.placeholder_text = "Nombre"
@@ -27,6 +29,7 @@ func _on_aceptar_pressed() -> void:
 		new_user.skins_id = []
 		new_user.banners_id = []
 		new_user.favorite_color = color_favorito.color
+		new_user.icono = nombre_archivo_icono
 		Game.users_data.push_back(new_user)
 		Game.save_game()
 		Game.current_user_id = new_user.id
@@ -45,8 +48,10 @@ func generar_lista_iconos() -> void:
 		var nueva_tarjeta = tarjetas_icono.instantiate()
 		iconos_container.add_child(nueva_tarjeta)
 		nueva_tarjeta.setear_imagen(iconos[i])
+		nueva_tarjeta.button_group = grupo_botones
 		nueva_tarjeta.icono_seleccionado.connect(_on_icono_seleccionado)
 
 func _on_icono_seleccionado(nombre_archivo: String) -> void:
 	print("Ícono elegido: ", nombre_archivo)
+	nombre_archivo_icono = nombre_archivo
 	# Aquí guardas el nombre en el perfil del jugador

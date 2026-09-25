@@ -33,7 +33,7 @@ func _ready() -> void:
 	Game.carriles_juego.assign(carriles)
 	GlobalSignal.nivel_completado.connect(recibir_nivel_completado)
 	GlobalSignal.nivel_fallido.connect(recibir_nivel_fallido)
-	Game.reintentos_jugador = 0
+	Game.reintentos_jugador = 1
 	await get_tree().create_timer(4.0).timeout
 	for i in Game.cantidad_obstaculos:
 		var cell := Vector3i(Game.carriles_juego.pick_random(), 0, randi_range(-5, -70))

@@ -5,10 +5,17 @@ const dash_distance = 3
 const dash_speed = 15.0
 var gravity = ProjectSettings.get_setting("physics/3d/default_gravity")
 var saltos = 0
+var esquives = 0
 var advertencias_brazo: int
 var se_advirtio: bool
 var advertencias_codo: int
 var se_advirtio_codo: bool
+
+@export var ventana_sincronizacion: float = 0.15  # tolerancia en segundos entre ambos giroscopios
+@export var umbral_giro_individual: float = 1.0   # el "1" que ya usabas como umbral de movimiento
+
+var tiempo_desde_giro_izq: float = 999.0
+var tiempo_desde_giro_der: float = 999.0
 
 @onready var grid_map: GridMap = $"../GridMap"
 
@@ -25,19 +32,22 @@ var carril_jugador: int = 1 # 0 izquierda, 1 centro y 2 derecha.
 var left_joy_con = 0
 var right_joy_con = 1
 
+var posicion_antigua: Vector3
+
 func _ready() -> void:
 	advertencias_brazo = 0
 	advertencias_codo = 0
 	monedas_recolectadas = 0
 	se_advirtio = false
 	se_advirtio_codo = false
+	posicion_antigua = global_position
 	if grid_map:
 		ultimo_z_limpiado = grid_map.local_to_map(global_position).z
 		
 	# In this example we only use the first connected joypad (id 0).
 	if 0 not in Input.get_connected_joypads() and 1 not in Input.get_connected_joypads():
 		return
-	print(Input.get_connected_joypads())
+		
 	if not Input.has_joy_motion_sensors(left_joy_con) and not Input.has_joy_motion_sensors(right_joy_con):
 		return
 
@@ -57,18 +67,26 @@ func _process(delta):
 	if Input.is_joy_motion_sensors_calibrated(left_joy_con) and Input.is_joy_motion_sensors_calibrated(right_joy_con):
 		cold_down_delta += delta
 		var gyro: Vector3 = Input.get_joy_gyroscope(left_joy_con)
-		var accel: Vector3 = Input.get_joy_accelerometer(left_joy_con)
+		#var accel: Vector3 = Input.get_joy_accelerometer(left_joy_con)
 		var gravity_joy: Vector3 = Input.get_joy_gravity(left_joy_con)
+		var grados_left_joy_con = rad_to_deg(atan2(-gravity_joy.y, gravity_joy.x))
 		
 		var gyro_1: Vector3 = Input.get_joy_gyroscope(right_joy_con)
-		var accel_1: Vector3 = Input.get_joy_accelerometer(right_joy_con)
+		#var accel_1: Vector3 = Input.get_joy_accelerometer(right_joy_con)
 		var gravity_joy_1: Vector3 = Input.get_joy_gravity(right_joy_con)
+		var grados_right_joy_con = rad_to_deg(atan2(-gravity_joy_1.y, -gravity_joy_1.x))
 		
-		var velocidad_y = -gyro.y
+		tiempo_desde_giro_izq += delta
+		tiempo_desde_giro_der += delta
+		if abs(gyro.y) > umbral_giro_individual:
+			tiempo_desde_giro_izq = 0.0
+		if abs(gyro_1.y) > umbral_giro_individual:
+			tiempo_desde_giro_der = 0.0
+		
+		#var velocidad_y = -gyro.y
 		var prom_velocidad_y = -(gyro_1.y + gyro.y)/2
 		
-		var prom_grado_joy_cons = (rad_to_deg(atan2(-gravity_joy.y, gravity_joy.x)) + rad_to_deg(atan2(-gravity_joy_1.y, -gravity_joy_1.x)))/2
-		print(prom_grado_joy_cons)
+		var prom_grado_joy_cons = (grados_left_joy_con + grados_right_joy_con)/2
 		#var movimiento_puro: Vector3 = accel - gravity_joy
 		#print(int(movimiento_puro.z))
 		#var angulo_cambiante = abs(rad_to_deg(atan2(gravity_joy.y, gravity_joy.x)))
@@ -76,18 +94,21 @@ func _process(delta):
 		#print(rad_to_deg(atan2(-gravity_joy.y, gravity_joy.x)))
 		if not is_on_floor():
 			velocity.y -= gravity * delta
-		if rad_to_deg(atan2(-gravity_joy.y, -gravity_joy.x)) >= Game.grado_de_flexion and is_on_floor() and not salto:
+		if prom_grado_joy_cons >= Game.grado_de_flexion and is_on_floor() and not salto:
+			if grados_left_joy_con < (Game.grado_de_flexion - 10) or grados_right_joy_con < (Game.grado_de_flexion - 10):
+				pass
+				#print("No se está flexionando un brazo!!!")
 			velocity.y = jump_velocity
 			salto = true
 			saltos += 1
-		elif Game.grado_de_flexion + 10.0 < rad_to_deg(atan2(-gravity_joy.y, -gravity_joy.x)) and not se_advirtio:
+		elif Game.grado_de_flexion + 10.0 < prom_grado_joy_cons and not se_advirtio:
 				advertencias_brazo += 1
 				se_advirtio = true
 				print("Cantidad de advertencias: ", advertencias_brazo)
 				if advertencias_brazo == Game.cantidad_de_advertencias:
 					GlobalSignal.warning_brazo.emit() 
 					advertencias_brazo = 0
-		elif rad_to_deg(atan2(-gravity_joy.y, -gravity_joy.x)) < 20 and salto:
+		elif prom_grado_joy_cons < 20 and salto:
 			salto = false
 			se_advirtio = false
 		
@@ -95,12 +116,19 @@ func _process(delta):
 		velocity.x = 0
 		move_and_slide()
 		if cold_down_delta > cold_down_time:
-			se_advirtio_codo = false
+			var ambos_codos_se_movieron = tiempo_desde_giro_izq < ventana_sincronizacion \
+				and tiempo_desde_giro_der < ventana_sincronizacion
 			if abs(prom_velocidad_y) > Game.velocidad_rotacion:
-				if abs(-gyro.y) < 1 or abs(gyro_1.y) < 1:
-					print("No se está moviendo un codo!!!")
-				cold_down_delta = 0
-				carril_jugador += sign(prom_velocidad_y)
+				if not ambos_codos_se_movieron:
+					pass
+					#print("Solo se movió un codo, no cuenta el giro")
+				else:
+					cold_down_delta = 0
+					carril_jugador += sign(prom_velocidad_y)
+					esquives += 1
+					# evita que el mismo gesto se cuente dos veces seguidas
+					tiempo_desde_giro_izq = 999.0
+					tiempo_desde_giro_der = 999.0
 			if Game.velocidad_rotacion + 2 < abs(prom_velocidad_y) and not se_advirtio_codo:
 				advertencias_codo += 1
 				se_advirtio_codo = true
@@ -108,8 +136,16 @@ func _process(delta):
 				if advertencias_codo == Game.cantidad_de_advertencias:
 					GlobalSignal.warning_codo.emit()
 					advertencias_codo = 0
+				elif abs(prom_velocidad_y) < Game.velocidad_rotacion:
+					se_advirtio_codo = false
 		carril_jugador = clamp(carril_jugador, 0, Game.carriles_juego.size() - 1)
 		position.x = move_toward(position.x, Game.carriles_juego[carril_jugador], dash_speed * delta)
+		#var cambio_posicion = position - posicion_antigua
+		#print(posicion_antigua)
+		#print(cambio_posicion)
+		#if cambio_posicion == position:
+			#print("No se mueve")
+		#posicion_antigua = position
 		limpiar_bloques_pasados()
 
 func calibrate_motion():

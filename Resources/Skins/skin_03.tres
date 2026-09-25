@@ -1,10 +1,12 @@
 [gd_resource type="Resource" script_class="SkinData" format=3 uid="uid://ea1crkm06ioo"]
 
+[ext_resource type="Texture2D" uid="uid://23lqawpgfm5b" path="res://Iconos/Blue Magical Teleport 1st 256px.png" id="1_i6e08"]
 [ext_resource type="Script" uid="uid://doub04qcshmek" path="res://Scripts/skin_data.gd" id="1_so7hk"]
 
 [resource]
 script = ExtResource("1_so7hk")
 id = 3
-precio = 1500
-descripcion = "Hola"
+precio = 2000
+descripcion = "El portal creado con el poder de la gema del espacio."
+icono = ExtResource("1_i6e08")
 metadata/_custom_type_script = "uid://doub04qcshmek"

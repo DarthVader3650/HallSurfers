@@ -10,5 +10,8 @@ func setear_imagen(imagen: Texture2D) -> void:
 	icono_tarjeta.texture = imagen
 	nombre_archivo = imagen.resource_path
 
-func _on_pressed() -> void:
-	icono_seleccionado.emit(nombre_archivo)
+func _on_toggled(toggled_on: bool) -> void:
+	if toggled_on == true:
+		icono_seleccionado.emit(nombre_archivo)
+	else:
+		print("No se seleccionó")

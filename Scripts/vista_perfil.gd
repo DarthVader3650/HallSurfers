@@ -16,8 +16,14 @@ var user: Game.UserData = Game.get_current_user()
 @onready var puntuacion_mas_alta: Label = %PuntuacionMasAlta
 @onready var intentos_totales: Label = %IntentosTotales
 const DESAFIO_DIAMANTE = preload("uid://cksmcctf3418l")
+const ICON = preload("uid://bh1byf0odu58h")
 
 func _ready() -> void:
+	if user.icono == "":
+		icono_usuario.texture = ICON
+	else:
+		var textura_icono: Texture2D = load(user.icono) as Texture2D
+		icono_usuario.texture = textura_icono
 	titulo_nombre_usuario.text = user.name
 	cantidad_monedas.text += str(user.monedas)
 	cantidad_desafios.text = "%d/9" % user.desafios.filter(func (desafio: Game.Desafio) -> bool: return desafio.completado).size()

@@ -7,8 +7,10 @@ extends Control
 @onready var skins_container: GridContainer = %SkinsContainer
 @onready var cantidad_monedas: Label = %CantidadMonedas
 @onready var banners_container: GridContainer = %BannersContainer
+@onready var mensaje_pop_up: Label = %MensajePopUp
 
 var banners_mostrados: bool = false
+var pop_up_en_pantalla: bool = false
 
 func _ready() -> void:
 	var user: Game.UserData = Game.get_current_user()
@@ -25,6 +27,7 @@ func generar_lista_skins() -> void:
 		var nueva_tarjeta = tarjetas_tienda.instantiate()
 		skins_container.add_child(nueva_tarjeta)
 		nueva_tarjeta.setup_elemento_2(datos)
+		nueva_tarjeta.sin_plata.connect(_on_tarjeta_seleccionada)
 
 func generar_lista_banners() -> void:
 	for datos in banners_data:
@@ -45,3 +48,31 @@ func _on_banners_pressed() -> void:
 
 func _on_monedas_change(value: int) -> void:
 	cantidad_monedas.text = str(value) + " monedas"
+	
+func _on_tarjeta_seleccionada(mensaje: String) -> void:
+	mensaje_pop_up.text = mensaje
+	var posicion_inicial = mensaje_pop_up.position
+	var posicion_visible = Vector2(posicion_inicial.x, posicion_inicial.y - 200)  # sube 200px
+	if not pop_up_en_pantalla:
+		pop_up_en_pantalla = true
+		var tween = create_tween()
+		tween.set_parallel(true)
+		tween.tween_property(mensaje_pop_up, "modulate:a", 1.0, 1.5)\
+				.set_ease(Tween.EASE_OUT)\
+				.set_trans(Tween.TRANS_QUINT)
+		tween.tween_property(mensaje_pop_up, "position", posicion_visible, 2.0)\
+				.set_ease(Tween.EASE_OUT)\
+				.set_trans(Tween.TRANS_QUINT)
+		await tween.finished
+		
+		var tween_2 = create_tween()
+		tween_2.set_parallel(true)
+		tween_2.tween_property(mensaje_pop_up, "modulate:a", 0.0, 1.5)\
+				.set_ease(Tween.EASE_OUT)\
+				.set_trans(Tween.TRANS_QUINT)
+		tween_2.tween_property(mensaje_pop_up, "position", posicion_inicial, 2.0)\
+				.set_ease(Tween.EASE_OUT)\
+				.set_trans(Tween.TRANS_QUINT)
+		await tween_2.finished
+		pop_up_en_pantalla = false
+	

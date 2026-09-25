@@ -1,12 +1,12 @@
 [gd_resource type="Resource" script_class="SkinData" format=3 uid="uid://cnikjm77slmfe"]
 
-[ext_resource type="Texture2D" uid="uid://bh1byf0odu58h" path="res://icon.svg" id="1_w3sen"]
+[ext_resource type="Texture2D" uid="uid://4bdc0jfi8pf1" path="res://Iconos/Aura Red 256px.png" id="1_bvfaf"]
 [ext_resource type="Script" uid="uid://doub04qcshmek" path="res://Scripts/skin_data.gd" id="1_wbwum"]
 
 [resource]
 script = ExtResource("1_wbwum")
 id = 2
-precio = 2
-descripcion = "Hola"
-icono = ExtResource("1_w3sen")
+precio = 1500
+descripcion = "Adquiere el aura roja, como nuestra selección."
+icono = ExtResource("1_bvfaf")
 metadata/_custom_type_script = "uid://doub04qcshmek"

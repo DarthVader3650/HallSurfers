@@ -14,6 +14,7 @@ var reintentos_jugador: int
 var carriles_juego: Array[int] = [-3, 0, 3]
 var cantidad_de_advertencias: int = 5
 const DESAFIO_DIAMANTE = preload("uid://cksmcctf3418l")
+const ICON = preload("uid://bh1byf0odu58h")
 
 enum Category {
 	DIAMANTE,
@@ -30,7 +31,7 @@ func _ready() -> void:
 	tiempo_sesion = 10.0
 	numero_intentos = 10
 	reintentos_jugador = 0
-	velocidad_rotacion = 4
+	velocidad_rotacion = 2
 	#current_user_id = 1
 	#var user: UserData = UserData.new()
 	#user.id = 1
@@ -55,6 +56,7 @@ class UserData:
 	var desafios: Array[Desafio]
 	var puntuacion_total: int
 	var mejor_puntuacion: int
+	var icono: String
 	static func from_dicc(dicc: Dictionary) -> UserData:
 		var user_data = UserData.new()
 		user_data.id = dicc.id
@@ -66,6 +68,7 @@ class UserData:
 		user_data.desafios.assign(dicc.desafios.map(Desafio.from_dicc) if "desafios" in dicc else [])
 		user_data.puntuacion_total = dicc.puntuacion_total if "puntuacion_total" in dicc else 0
 		user_data.mejor_puntuacion = dicc.mejor_puntuacion if "mejor_puntuacion" in dicc else 0
+		user_data.icono = dicc.icono if "icono" in dicc else ""
 		return user_data
 	func to_dicc() -> Dictionary:
 		return {
@@ -78,6 +81,7 @@ class UserData:
 			"desafios": desafios.map(func (desafio: Desafio) -> Dictionary: return desafio.to_dicc()),
 			"puntuacion_total": puntuacion_total,
 			"mejor_puntuacion": mejor_puntuacion,
+			"icono": icono,
 		}
 	func add_progreso(id_desafio: int, progress: int = 0, max_value: int = 0) -> void:
 		var completados: int = 0

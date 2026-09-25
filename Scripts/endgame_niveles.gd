@@ -6,6 +6,8 @@ extends CanvasLayer
 @onready var titulo_endgame: Label = %TituloEndgame
 @onready var player: CharacterBody3D = $"../Player"
 @onready var pause_menu: CanvasLayer = $"../PauseMenu"
+@onready var monedas_obtenidas: Label = %MonedasObtenidas
+@onready var intentos_realizados: Label = %IntentosRealizados
 
 const DESAFIO_PUNTAJE = preload("uid://1ryeuubk3sm3")
 const DESAFIO_25_SALTOS = preload("uid://b0qenc2ui211j")
@@ -34,7 +36,9 @@ func finalizar_partida(es_derrota: bool = false) -> void:
 func toggle_pause() -> void:
 	var user: Game.UserData = Game.get_current_user()
 	var puntuacion_obtenida: int = player.monedas_recolectadas*10 + (-int(player.position.z))*10
+	
 	if not perdio_jugador:
+		monedas_obtenidas.text = "Monedas obtenidas: " + str(player.monedas_recolectadas)
 		user.add_progreso(DESAFIO_PUNTAJE.id, puntuacion_obtenida, DESAFIO_PUNTAJE.max_valor)
 		user.add_progreso(DESAFIO_100_PUNTOS.id, puntuacion_obtenida, DESAFIO_100_PUNTOS.max_valor)
 		user.puntuacion_total += puntuacion_obtenida
@@ -44,6 +48,9 @@ func toggle_pause() -> void:
 		user.add_progreso(DESAFIO_25_SALTOS.id, clamp(player.saltos, 0, DESAFIO_25_SALTOS.max_valor), DESAFIO_25_SALTOS.max_valor)
 		user.monedas += player.monedas_recolectadas
 		Game.save_game()
+	else:
+		monedas_obtenidas.text = "Monedas obtenidas: 0"
+	intentos_realizados.text = "Intentos realizados: " + str(Game.reintentos_jugador)
 	get_tree().paused = true
 	visible = true
 	var tween = create_tween()

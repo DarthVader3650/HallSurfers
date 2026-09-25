@@ -8,8 +8,12 @@ var actual_user_id: int
 const ICON = preload("uid://bh1byf0odu58h")
 
 func setup_elementos(user: Game.UserData) -> void:
+	if user.icono == "":
+		texture_rect.texture = ICON
+	else:
+		var textura_icono: Texture2D = load(user.icono) as Texture2D
+		texture_rect.texture = textura_icono
 	actual_user_id = user.id
-	texture_rect.texture = ICON
 	nombre_usuario.text = user.name
 	cantidad_monedas.text = "$" + str(user.monedas)
 

@@ -8,6 +8,8 @@ const ICON = preload("uid://bh1byf0odu58h")
 var user: Game.UserData = Game.get_current_user()
 var id_elemento: int
 
+signal sin_plata(mensaje: String)
+
 func _ready() -> void:
 	if get_index() == 0:
 		grab_focus()
@@ -47,5 +49,6 @@ func _on_pressed() -> void:
 			setup_precio()
 			print("Se compró")
 		else:
+			sin_plata.emit("No tienes el dinero suficiente")
 			print("No hay plata :(")
 	

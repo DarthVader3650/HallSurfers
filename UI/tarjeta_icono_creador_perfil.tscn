@@ -45,6 +45,7 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_0mymv")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_g35xb")
 theme_override_styles/hover = SubResource("StyleBoxFlat_mhqfr")
 theme_override_styles/focus = SubResource("StyleBoxFlat_mhqfr")
+toggle_mode = true
 script = ExtResource("1_g35xb")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=877890072]
@@ -67,4 +68,4 @@ grow_vertical = 2
 unique_name_in_owner = true
 layout_mode = 2
 
-[connection signal="pressed" from="." to="." method="_on_pressed"]
+[connection signal="toggled" from="." to="." method="_on_toggled"]

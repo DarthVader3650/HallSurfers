@@ -11,7 +11,11 @@ var user: Game.UserData = Game.get_current_user()
 const ICON = preload("uid://bh1byf0odu58h")
 
 func _ready() -> void:
-	foto_perfil.texture = ICON
+	if user.icono == "":
+		foto_perfil.texture = ICON
+	else:
+		var textura_icono: Texture2D = load(user.icono) as Texture2D
+		foto_perfil.texture = textura_icono
 	nombre_usuario.text = user.name
 	monedas_usuario.text = "$" + str(user.monedas)
 	var style_perfil_actual = perfil.get_theme_stylebox("normal")
