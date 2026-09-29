@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://p62y1fm0pqev"]
+
+[ext_resource type="Script" uid="uid://dwtu5ln1elblf" path="res://Scripts/tarjeta_color.gd" id="1_g2qhm"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0mymv"]
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_thqli"]
+bg_color = Color(0, 0, 0, 0.39215687)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.8, 0.8, 0.8, 0.78431374)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g2qhm"]
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[node name="TarjetaColor" type="Button" unique_id=280588074]
+custom_minimum_size = Vector2(75, 75)
+offset_right = 8.0
+offset_bottom = 8.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_0mymv")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_thqli")
+theme_override_styles/hover = SubResource("StyleBoxFlat_g2qhm")
+theme_override_styles/focus = SubResource("StyleBoxFlat_g2qhm")
+toggle_mode = true
+script = ExtResource("1_g2qhm")
+
+[connection signal="toggled" from="." to="." method="_on_toggled"]

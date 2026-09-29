@@ -5,12 +5,24 @@
 [ext_resource type="Shader" uid="uid://c07dcmaurjfu5" path="res://Material/main_menu.gdshader" id="2_tk8dj"]
 [ext_resource type="FontFile" uid="uid://ccxl8pj7fqm6" path="res://Fonts/Anton_font/Anton-Regular.ttf" id="4_4cwpn"]
 [ext_resource type="Script" uid="uid://cfjk20q0olly2" path="res://Scripts/start_button.gd" id="4_f40uw"]
+[ext_resource type="FontFile" uid="uid://deab1evts1e1a" path="res://Fonts/Space_Grotesk_font/static/SpaceGrotesk-Bold.ttf" id="5_8ctay"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_e2k53"]
 shader = ExtResource("2_tk8dj")
 shader_parameter/color_izquierda = Color(0, 0.2901961, 0.6784314, 1)
 shader_parameter/color_derecha = Color(0.79607844, 0.42352942, 0.9019608, 1)
 shader_parameter/punto_inicio = 0.3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0mymv"]
+bg_color = Color(0, 0, 0, 0.47058824)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+expand_margin_left = 3.0
+expand_margin_top = 3.0
+expand_margin_right = 3.0
+expand_margin_bottom = 3.0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g4v7s"]
 bg_color = Color(0.9290366, 0, 0.16498947, 1)
@@ -68,6 +80,24 @@ layout_mode = 2
 size_flags_horizontal = 4
 text = "Iniciar"
 script = ExtResource("4_f40uw")
+
+[node name="WarningLabel" type="Label" parent="Panel/VBoxContainer/Start" unique_id=1702548762]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0)
+custom_maximum_size = Vector2(170, 100)
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -85.0
+offset_right = 85.0
+offset_bottom = 45.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("5_8ctay")
+theme_override_styles/normal = SubResource("StyleBoxFlat_0mymv")
+text = "Seleccione un perfil antes de comenzar"
+horizontal_alignment = 1
+autowrap_mode = 3
 
 [node name="Options" type="Button" parent="Panel/VBoxContainer" unique_id=1112708375]
 custom_minimum_size = Vector2(250, 60)

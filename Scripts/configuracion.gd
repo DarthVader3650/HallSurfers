@@ -7,6 +7,7 @@ extends Control
 @onready var choques: SpinBox = %Choques
 @onready var volumen_slider: HSlider = $MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer/VolumenContainer/VolumenSlider
 @onready var rotacion_speed: SpinBox = %rotacionSpeed
+@onready var usuarios_button: Button = %UsuariosButton
 
 func _ready() -> void:
 	velocidad.value = Game.player_speed
@@ -41,3 +42,6 @@ func _on_choques_value_changed(value: int) -> void:
 
 func _on_rotacion_speed_value_changed(value: int) -> void:
 	Game.velocidad_rotacion = value
+
+func _on_usuarios_button_pressed() -> void:
+	get_tree().change_scene_to_file("res://UI/selector_usuarios.tscn")

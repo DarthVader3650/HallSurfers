@@ -15,7 +15,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			var tween = get_tree().create_tween()
 			tween.set_parallel(true)
 			tween.tween_property(correr_sin_parar, "modulate:a", 1.0, 0.5)
-			tween.tween_property(niveles, "position", Vector2(740.0, 0.0), 2.0)\
+			tween.tween_property(niveles, "position", Vector2(niveles.position.x + 370, 0.0), 1.5)\
 			.set_ease(Tween.EASE_OUT)\
 			.set_trans(Tween.TRANS_QUINT)
 			correr_sin_parar.mouse_filter = Control.MOUSE_FILTER_STOP
@@ -42,7 +42,7 @@ func _on_niveles_pressed() -> void:
 		#correr_sin_parar.release_focus()
 		var tween = get_tree().create_tween()
 		tween.set_parallel(true)
-		tween.tween_property(niveles, "position", correr_sin_parar.position, 3.0)\
+		tween.tween_property(niveles, "position", correr_sin_parar.position, 2.5)\
 		.set_ease(Tween.EASE_OUT)\
 		.set_trans(Tween.TRANS_QUINT)
 		tween.tween_property(correr_sin_parar, "modulate:a", 0.0, 2.0)\

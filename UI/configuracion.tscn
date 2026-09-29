@@ -25,6 +25,31 @@ corner_radius_bottom_left = 1000
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g4v7s"]
 bg_color = Color(0, 0, 0, 0.7254902)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0mymv"]
+bg_color = Color(0.83407956, 0.5133464, 0.2076979, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_eoruc"]
+bg_color = Color(0.32266563, 0.18052581, 0.031723965, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jtylf"]
+bg_color = Color(0.83407956, 0.5133464, 0.2076979, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
 [node name="Configuracion" type="Control" unique_id=954385931]
 layout_mode = 3
 anchors_preset = 15
@@ -302,7 +327,21 @@ layout_mode = 2
 
 [node name="Label" type="Label" parent="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer/PerfilesContainer" unique_id=1553392087]
 layout_mode = 2
-text = "Editar los perfiles de usuario:"
+size_flags_horizontal = 3
+text = "Seleccionar perfil:"
+
+[node name="UsuariosButton" type="Button" parent="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer/PerfilesContainer" unique_id=1464028949]
+unique_name_in_owner = true
+custom_maximum_size = Vector2(100, -1)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("1_uk8ga")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_0mymv")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_eoruc")
+theme_override_styles/hover = SubResource("StyleBoxFlat_jtylf")
+theme_override_styles/focus = SubResource("StyleBoxFlat_jtylf")
+text = "Usuarios"
 
 [connection signal="value_changed" from="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer/VolumenContainer/VolumenSlider" to="." method="_on_volumen_slider_value_changed"]
 [connection signal="value_changed" from="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer/VelocidadContainer/Velocidad" to="." method="_on_velocidad_value_changed"]
@@ -311,3 +350,4 @@ text = "Editar los perfiles de usuario:"
 [connection signal="value_changed" from="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer/RotacionContainer/rotacionSpeed" to="." method="_on_rotacion_speed_value_changed"]
 [connection signal="value_changed" from="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer/TiempoContainer/TiempoTotal" to="." method="_on_tiempo_sesion_value_changed"]
 [connection signal="value_changed" from="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer/IntentosContainer/Choques" to="." method="_on_choques_value_changed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer/PerfilesContainer/UsuariosButton" to="." method="_on_usuarios_button_pressed"]

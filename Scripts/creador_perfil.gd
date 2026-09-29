@@ -2,15 +2,31 @@ extends Control
 
 @export var tarjetas_icono: PackedScene
 @export var iconos: Array[Texture2D]
+@export var tarjetas_colores: PackedScene
 
 @onready var nombre_usuario: LineEdit = %NombreUsuario
 @onready var aceptar_button: Button = %AceptarButton
-@onready var color_favorito: ColorPickerButton = %ColorFavorito
 @onready var iconos_container: GridContainer = %IconosContainer
+@onready var colores_container: GridContainer = %ColoresContainer
 
 var usuarios_actuales: int = Game.users_data.size()
 var grupo_botones = ButtonGroup.new()
+var grupo_colores = ButtonGroup.new()
 var nombre_archivo_icono: String
+var color_escogido: Color
+
+var colores_arcoiris = [
+	Color("#FF0000"), # Rojo
+	Color("#FF7F00"), # Naranja
+	Color("#FFFF00"), # Amarillo
+	Color("#7FFF00"), # Amarillo-verdoso
+	Color("#00FF00"), # Verde
+	Color("#00FF7F"), # Verde azulado
+	Color("#00FFFF"), # Cian
+	Color("#0000FF"), # Azul
+	Color("#4B0082"), # Índigo
+	Color("#8B00FF")  # Violeta
+]
 
 func _ready() -> void:
 	nombre_usuario.placeholder_text = "Nombre"
@@ -18,6 +34,7 @@ func _ready() -> void:
 	aceptar_button.text = "Aceptar"
 	nombre_usuario.grab_focus()
 	generar_lista_iconos()
+	generar_lista_colores()
 
 func _on_aceptar_pressed() -> void:
 	if not nombre_usuario.text.is_empty():
@@ -28,7 +45,7 @@ func _on_aceptar_pressed() -> void:
 		new_user.monedas = 0
 		new_user.skins_id = []
 		new_user.banners_id = []
-		new_user.favorite_color = color_favorito.color
+		new_user.favorite_color = color_escogido
 		new_user.icono = nombre_archivo_icono
 		Game.users_data.push_back(new_user)
 		Game.save_game()
@@ -51,7 +68,18 @@ func generar_lista_iconos() -> void:
 		nueva_tarjeta.button_group = grupo_botones
 		nueva_tarjeta.icono_seleccionado.connect(_on_icono_seleccionado)
 
+func generar_lista_colores() -> void:
+	for i in range(0, colores_arcoiris.size()):
+		var nueva_tarjeta = tarjetas_colores.instantiate()
+		colores_container.add_child(nueva_tarjeta)
+		nueva_tarjeta.setear_color(colores_arcoiris[i])
+		nueva_tarjeta.button_group = grupo_colores
+		nueva_tarjeta.color_seleccionado.connect(_on_color_seleccionado)
+
 func _on_icono_seleccionado(nombre_archivo: String) -> void:
 	print("Ícono elegido: ", nombre_archivo)
 	nombre_archivo_icono = nombre_archivo
-	# Aquí guardas el nombre en el perfil del jugador
+
+func _on_color_seleccionado(new_color: Color) -> void:
+	print("Color elegido: ", new_color)
+	color_escogido = new_color

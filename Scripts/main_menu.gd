@@ -3,12 +3,55 @@ extends Control
 @onready var start: Button = $Panel/VBoxContainer/Start
 @onready var options: Button = $Panel/VBoxContainer/Options
 @onready var quit: Button = $Panel/VBoxContainer/Quit
+@onready var warning_label: Label = %WarningLabel
+var pop_up_en_pantalla: bool
+
+func _ready() -> void:
+	pop_up_en_pantalla = false
+	var user = Game.get_current_user()
+	if user.id == 0:
+		print("No se ha seleccionado un usuario")
+	else:
+		warning_label.text = "¡Perfil seleccionado! Hola " + user.name
+		popUp_message()
+		# Arreglar el bug del popUp al volver al menú
+		print("Se seleccionó un usuario: ", user.name)
 
 func _on_quit_pressed() -> void:
 	get_tree().quit()
 
 func _on_start_pressed() -> void:
-	get_tree().change_scene_to_file("res://UI/selector_usuarios.tscn")
+	var user = Game.get_current_user()
+	if user.id == 0:
+		popUp_message()
+	else:
+		get_tree().change_scene_to_file("res://UI/new_menu.tscn")
 
 func _on_options_pressed() -> void:
 	get_tree().change_scene_to_file("res://UI/configuracion.tscn")
+
+func popUp_message() -> void:
+	var posicion_inicial = warning_label.position
+	var posicion_visible = Vector2(posicion_inicial.x, posicion_inicial.y - 60)  # sube 200px
+	if not pop_up_en_pantalla:
+		pop_up_en_pantalla = true
+		var tween = create_tween()
+		tween.set_parallel(true)
+		tween.tween_property(warning_label, "modulate:a", 1.0, 1.5)\
+				.set_ease(Tween.EASE_OUT)\
+				.set_trans(Tween.TRANS_QUINT)
+		tween.tween_property(warning_label, "position", posicion_visible, 2.0)\
+				.set_ease(Tween.EASE_OUT)\
+				.set_trans(Tween.TRANS_QUINT)
+		await tween.finished
+		
+		var tween_2 = create_tween()
+		tween_2.set_parallel(true)
+		tween_2.tween_property(warning_label, "modulate:a", 0.0, 1.5)\
+				.set_ease(Tween.EASE_OUT)\
+				.set_trans(Tween.TRANS_QUINT)
+		tween_2.tween_property(warning_label, "position", posicion_inicial, 2.0)\
+				.set_ease(Tween.EASE_OUT)\
+				.set_trans(Tween.TRANS_QUINT)
+		await tween_2.finished
+		pop_up_en_pantalla = false
