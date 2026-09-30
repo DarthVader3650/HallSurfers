@@ -6,6 +6,7 @@
 [ext_resource type="FontFile" uid="uid://ccxl8pj7fqm6" path="res://Fonts/Anton_font/Anton-Regular.ttf" id="4_4cwpn"]
 [ext_resource type="Script" uid="uid://cfjk20q0olly2" path="res://Scripts/start_button.gd" id="4_f40uw"]
 [ext_resource type="FontFile" uid="uid://deab1evts1e1a" path="res://Fonts/Space_Grotesk_font/static/SpaceGrotesk-Bold.ttf" id="5_8ctay"]
+[ext_resource type="FontFile" uid="uid://bxv068bdcm8kg" path="res://Fonts/Space_Grotesk_font/static/SpaceGrotesk-Medium.ttf" id="7_ev3b6"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_e2k53"]
 shader = ExtResource("2_tk8dj")
@@ -208,6 +209,18 @@ offset_bottom = 9.5
 grow_horizontal = 0
 grow_vertical = 2
 text = "A"
+
+[node name="Bienvenida" type="Label" parent="Barra_controles" unique_id=1551908345]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -11.5
+offset_right = 40.0
+offset_bottom = 11.5
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("7_ev3b6")
 
 [connection signal="pressed" from="Panel/VBoxContainer/Start" to="." method="_on_start_pressed"]
 [connection signal="pressed" from="Panel/VBoxContainer/Options" to="." method="_on_options_pressed"]

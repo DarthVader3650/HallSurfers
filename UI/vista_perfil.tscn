@@ -4,6 +4,7 @@
 [ext_resource type="Shader" uid="uid://c07dcmaurjfu5" path="res://Material/main_menu.gdshader" id="1_6dpht"]
 [ext_resource type="FontFile" uid="uid://7pbfwphor6x7" path="res://Fonts/Lexend_deca_font/static/LexendDeca-Medium.ttf" id="3_5pwcb"]
 [ext_resource type="Texture2D" uid="uid://b4kqbf60n717m" path="res://Iconos/iconosHD/Crown 2nd 256px.png" id="4_m1f37"]
+[ext_resource type="FontFile" uid="uid://deab1evts1e1a" path="res://Fonts/Space_Grotesk_font/static/SpaceGrotesk-Bold.ttf" id="4_mi14j"]
 [ext_resource type="PackedScene" uid="uid://ckw06x6js1fm0" path="res://UI/barra_controles.tscn" id="5_5pwcb"]
 [ext_resource type="Texture2D" uid="uid://c7ytfk20kw6ye" path="res://Iconos/iconosHD/Stats 1st 256px.png" id="5_mi14j"]
 
@@ -24,6 +25,51 @@ corner_radius_top_left = 16
 corner_radius_top_right = 16
 corner_radius_bottom_right = 16
 corner_radius_bottom_left = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0mymv"]
+draw_center = false
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8cxyx"]
+bg_color = Color(0.8117647, 0.5137255, 0.4117647, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mi14j"]
+bg_color = Color(0.30942968, 0.18411963, 0.14125037, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kdrmh"]
+bg_color = Color(0.8117647, 0.5137255, 0.4117647, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.33762217, 0.16207123, 0.12604156, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_57qmd"]
 bg_color = Color(0, 0, 0, 0.09803922)
@@ -164,6 +210,39 @@ text = "🪙"
 layout_mode = 2
 theme_override_font_sizes/font_size = 12
 text = "monedas disponibles"
+
+[node name="FechaSesion" type="Label" parent="MainContainer/VBoxContainer/HeaderContainer/HBoxContainer" unique_id=1463143158]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 10
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("4_mi14j")
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_0mymv")
+text = " Día en sesión: "
+horizontal_alignment = 1
+
+[node name="Sesiones" type="Button" parent="MainContainer/VBoxContainer/HeaderContainer/HBoxContainer/FechaSesion" unique_id=7797538]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -88.5
+offset_top = 6.0
+offset_right = 88.5
+offset_bottom = 42.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_fonts/font = ExtResource("4_mi14j")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_8cxyx")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_mi14j")
+theme_override_styles/hover = SubResource("StyleBoxFlat_kdrmh")
+theme_override_styles/focus = SubResource("StyleBoxFlat_kdrmh")
+text = "Sesiones Totales"
 
 [node name="BottomContainer" type="MarginContainer" parent="MainContainer/VBoxContainer" unique_id=1521140532]
 layout_mode = 2
@@ -343,3 +422,5 @@ text = "Partidas totales: "
 
 [node name="Barra_controles" parent="." unique_id=487849450 instance=ExtResource("5_5pwcb")]
 layout_mode = 1
+
+[connection signal="pressed" from="MainContainer/VBoxContainer/HeaderContainer/HBoxContainer/FechaSesion/Sesiones" to="." method="_on_sesiones_pressed"]

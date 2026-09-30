@@ -4,6 +4,7 @@ extends Control
 @onready var options: Button = $Panel/VBoxContainer/Options
 @onready var quit: Button = $Panel/VBoxContainer/Quit
 @onready var warning_label: Label = %WarningLabel
+@onready var bienvenida: Label = %Bienvenida
 var pop_up_en_pantalla: bool
 
 func _ready() -> void:
@@ -11,11 +12,14 @@ func _ready() -> void:
 	var user = Game.get_current_user()
 	if user.id == 0:
 		print("No se ha seleccionado un usuario")
-	else:
+	elif user.id != 0 and not Game.mensaje_bienvenida_mostrado:
+		Game.mensaje_bienvenida_mostrado = true
+		print(Game.mensaje_bienvenida_mostrado)
 		warning_label.text = "¡Perfil seleccionado! Hola " + user.name
 		popUp_message()
-		# Arreglar el bug del popUp al volver al menú
 		print("Se seleccionó un usuario: ", user.name)
+	elif Game.mensaje_bienvenida_mostrado:
+		bienvenida.text = " ¡Hola " + user.name + "!"
 
 func _on_quit_pressed() -> void:
 	get_tree().quit()

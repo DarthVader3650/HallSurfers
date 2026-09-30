@@ -47,11 +47,12 @@ func _on_aceptar_pressed() -> void:
 		new_user.banners_id = []
 		new_user.favorite_color = color_escogido
 		new_user.icono = nombre_archivo_icono
+		new_user.sesiones_mensuales = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
 		Game.users_data.push_back(new_user)
 		Game.save_game()
 		Game.current_user_id = new_user.id
 		await get_tree().create_timer(2.0).timeout
-		get_tree().change_scene_to_file("res://UI/new_menu.tscn")
+		get_tree().change_scene_to_file("res://UI/main_menu.tscn")
 	else:
 		nombre_usuario.placeholder_text = "Debes ingresar un nombre"
 		nombre_usuario.add_theme_color_override("font_placeholder_color", Color(0.769, 0.0, 0.0, 1.0))

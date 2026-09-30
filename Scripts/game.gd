@@ -13,6 +13,7 @@ var numero_intentos: int
 var reintentos_jugador: int
 var carriles_juego: Array[int] = [-3, 0, 3]
 var cantidad_de_advertencias: int = 5
+var mensaje_bienvenida_mostrado: bool = false
 const DESAFIO_DIAMANTE = preload("uid://cksmcctf3418l")
 const ICON = preload("uid://bh1byf0odu58h")
 
@@ -57,6 +58,7 @@ class UserData:
 	var puntuacion_total: int
 	var mejor_puntuacion: int
 	var icono: String
+	var sesiones_mensuales: Array[int]
 	static func from_dicc(dicc: Dictionary) -> UserData:
 		var user_data = UserData.new()
 		user_data.id = dicc.id
@@ -69,6 +71,7 @@ class UserData:
 		user_data.puntuacion_total = dicc.puntuacion_total if "puntuacion_total" in dicc else 0
 		user_data.mejor_puntuacion = dicc.mejor_puntuacion if "mejor_puntuacion" in dicc else 0
 		user_data.icono = dicc.icono if "icono" in dicc else ""
+		user_data.sesiones_mensuales.assign(dicc.sesiones_mensuales if "sesiones_mensuales" in dicc else [])
 		return user_data
 	func to_dicc() -> Dictionary:
 		return {
@@ -82,6 +85,7 @@ class UserData:
 			"puntuacion_total": puntuacion_total,
 			"mejor_puntuacion": mejor_puntuacion,
 			"icono": icono,
+			"sesiones_mensuales": sesiones_mensuales,
 		}
 	func add_progreso(id_desafio: int, progress: int = 0, max_value: int = 0) -> void:
 		var completados: int = 0

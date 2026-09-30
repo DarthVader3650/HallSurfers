@@ -11,8 +11,11 @@ var se_advirtio: bool
 var advertencias_codo: int
 var se_advirtio_codo: bool
 
-@export var ventana_sincronizacion: float = 0.15  # tolerancia en segundos entre ambos giroscopios
-@export var umbral_giro_individual: float = 1.0   # el "1" que ya usabas como umbral de movimiento
+@export var ventana_sincronizacion: float = 0.15  # tolerancia en segundos entre ambos giroscopios (important!!)
+@export var umbral_giro_individual: float = 1.0
+
+@export var umbral_atasco: float = 0.05
+@export var tiempo_maximo_atascado: float = 1.0  # segundos tolerados sin avanzar (importante!!!)
 
 var tiempo_desde_giro_izq: float = 999.0
 var tiempo_desde_giro_der: float = 999.0
@@ -33,6 +36,7 @@ var left_joy_con = 0
 var right_joy_con = 1
 
 var posicion_antigua: Vector3
+var tiempo_sin_avanzar: float = 0.0
 
 func _ready() -> void:
 	advertencias_brazo = 0
@@ -140,12 +144,16 @@ func _process(delta):
 					se_advirtio_codo = false
 		carril_jugador = clamp(carril_jugador, 0, Game.carriles_juego.size() - 1)
 		position.x = move_toward(position.x, Game.carriles_juego[carril_jugador], dash_speed * delta)
-		#var cambio_posicion = position - posicion_antigua
-		#print(posicion_antigua)
-		#print(cambio_posicion)
-		#if cambio_posicion == position:
-			#print("No se mueve")
-		#posicion_antigua = position
+		
+		var distancia_recorrida = global_position.distance_to(posicion_antigua)
+		if distancia_recorrida < umbral_atasco:
+			tiempo_sin_avanzar += delta
+		else:
+			tiempo_sin_avanzar = 0.0
+		if tiempo_sin_avanzar >= tiempo_maximo_atascado:
+			print("Ando pegaooo")
+		posicion_antigua = global_position
+		
 		limpiar_bloques_pasados()
 
 func calibrate_motion():

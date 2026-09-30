@@ -15,15 +15,19 @@ var user: Game.UserData = Game.get_current_user()
 @onready var banners_bar: ProgressBar = %BannersBar
 @onready var puntuacion_mas_alta: Label = %PuntuacionMasAlta
 @onready var intentos_totales: Label = %IntentosTotales
+@onready var fecha_sesion: Label = %FechaSesion
+@onready var sesiones: Button = %Sesiones
 const DESAFIO_DIAMANTE = preload("uid://cksmcctf3418l")
 const ICON = preload("uid://bh1byf0odu58h")
 
 func _ready() -> void:
+	var fecha_actual = Time.get_date_dict_from_system()
 	if user.icono == "":
 		icono_usuario.texture = ICON
 	else:
 		var textura_icono: Texture2D = load(user.icono) as Texture2D
 		icono_usuario.texture = textura_icono
+	fecha_sesion.text +=  str(fecha_actual["day"]) + "-" + str(fecha_actual["month"]) + "-" + str(fecha_actual["year"]) + " "
 	titulo_nombre_usuario.text = user.name
 	cantidad_monedas.text += str(user.monedas)
 	cantidad_desafios.text = "%d/9" % user.desafios.filter(func (desafio: Game.Desafio) -> bool: return desafio.completado).size()
@@ -40,3 +44,6 @@ func _ready() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("volver"):
 		get_tree().change_scene_to_file("res://UI/new_menu.tscn")
+
+func _on_sesiones_pressed() -> void:
+	get_tree().change_scene_to_file("res://UI/grafico_sesiones.tscn")

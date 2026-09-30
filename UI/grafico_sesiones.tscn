@@ -1,0 +1,799 @@
+[gd_scene format=3 uid="uid://c4cdw185tl74d"]
+
+[ext_resource type="Shader" uid="uid://c07dcmaurjfu5" path="res://Material/main_menu.gdshader" id="1_kurpq"]
+[ext_resource type="Script" uid="uid://duo4s5euqyjvs" path="res://Scripts/grafico_sesiones.gd" id="1_l4fk8"]
+[ext_resource type="FontFile" uid="uid://8o3atitilpiu" path="res://Fonts/Lexend_deca_font/static/LexendDeca-Bold.ttf" id="2_3a6wt"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_3a6wt"]
+shader = ExtResource("1_kurpq")
+shader_parameter/color_izquierda = Color(0, 0.2901961, 0.6784314, 1)
+shader_parameter/color_derecha = Color(0.79607844, 0.42352942, 0.9019608, 1)
+shader_parameter/punto_inicio = 0.3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_l4fk8"]
+bg_color = Color(0, 0, 0, 1)
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mwfky"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3a6wt"]
+bg_color = Color(0.83950657, 0.50815034, 0.19130906, 1)
+corner_radius_top_right = 7
+corner_radius_bottom_right = 7
+expand_margin_top = 3.0
+expand_margin_bottom = 3.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8cxyx"]
+bg_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yudqc"]
+bg_color = Color(0, 0, 0, 1)
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0mymv"]
+bg_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rtd5g"]
+bg_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 16
+corner_radius_bottom_left = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_go0hv"]
+bg_color = Color(0.9209748, 0.7934194, 0, 1)
+corner_radius_top_left = 100
+corner_radius_top_right = 100
+corner_radius_bottom_right = 100
+corner_radius_bottom_left = 100
+
+[node name="GraficoSesiones" type="Control" unique_id=597274229 node_paths=PackedStringArray("meses")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_l4fk8")
+meses = [NodePath("Panel/EneroBar"), NodePath("Panel/FebreroBar"), NodePath("Panel/MarzoBar"), NodePath("Panel/AbrilBar"), NodePath("Panel/MayoBar"), NodePath("Panel/JunioBar"), NodePath("Panel/JulioBar"), NodePath("Panel/AgostoBar"), NodePath("Panel/SeptiembreBar"), NodePath("Panel/OctubreBar"), NodePath("Panel/NoviembreBar"), NodePath("Panel/DiciembreBar")]
+
+[node name="Fondo" type="ColorRect" parent="." unique_id=1486561392]
+material = SubResource("ShaderMaterial_3a6wt")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.5568628, 0.8666667, 0.85490197, 1)
+
+[node name="Titulo" type="Label" parent="." unique_id=1729619976]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -75.0
+offset_top = 20.0
+offset_right = 75.0
+offset_bottom = 43.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("2_3a6wt")
+theme_override_font_sizes/font_size = 32
+text = "Sesiones realizadas"
+
+[node name="Panel" type="Panel" parent="Titulo" unique_id=1493211808]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -160.0
+offset_top = -4.0
+offset_right = 161.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1458753306]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 70
+theme_override_constants/margin_top = 70
+theme_override_constants/margin_right = 70
+
+[node name="Panel" type="Panel" parent="." unique_id=1976413203]
+custom_minimum_size = Vector2(0, 5)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 70.0
+offset_top = 573.0
+offset_right = -70.0
+offset_bottom = -70.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 8
+theme_override_styles/panel = SubResource("StyleBoxFlat_l4fk8")
+
+[node name="EneroBar" type="ProgressBar" parent="Panel" unique_id=600865758]
+unique_name_in_owner = true
+custom_maximum_size = Vector2(450, -1)
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -436.0
+offset_top = -5.0
+offset_right = 14.0
+offset_bottom = 22.0
+grow_horizontal = 2
+grow_vertical = 0
+rotation = -1.5707964
+theme_override_styles/background = SubResource("StyleBoxFlat_mwfky")
+theme_override_styles/fill = SubResource("StyleBoxFlat_3a6wt")
+max_value = 31.0
+step = 1.0
+show_percentage = false
+
+[node name="Label" type="Label" parent="Panel/EneroBar" unique_id=1871440470]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -5.0000005
+offset_top = -13.5
+offset_right = 40.0
+offset_bottom = 9.5
+grow_vertical = 2
+rotation = 2.0943952
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("2_3a6wt")
+theme_override_font_sizes/font_size = 14
+text = "Enero"
+
+[node name="FebreroBar" type="ProgressBar" parent="Panel" unique_id=1627019413]
+unique_name_in_owner = true
+custom_maximum_size = Vector2(450, -1)
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -366.0
+offset_top = -5.0
+offset_right = 84.0
+offset_bottom = 22.0
+grow_horizontal = 2
+grow_vertical = 0
+rotation = -1.5707964
+theme_override_styles/background = SubResource("StyleBoxFlat_mwfky")
+theme_override_styles/fill = SubResource("StyleBoxFlat_3a6wt")
+max_value = 31.0
+show_percentage = false
+
+[node name="Label" type="Label" parent="Panel/FebreroBar" unique_id=1225706924]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -5.0000005
+offset_top = -13.5
+offset_right = 40.0
+offset_bottom = 9.5
+grow_vertical = 2
+rotation = 2.0943952
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("2_3a6wt")
+theme_override_font_sizes/font_size = 14
+text = "Febrero"
+
+[node name="MarzoBar" type="ProgressBar" parent="Panel" unique_id=149420288]
+unique_name_in_owner = true
+custom_maximum_size = Vector2(450, -1)
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -296.0
+offset_top = -5.0
+offset_right = 154.0
+offset_bottom = 22.0
+grow_horizontal = 2
+grow_vertical = 0
+rotation = -1.5707964
+theme_override_styles/background = SubResource("StyleBoxFlat_mwfky")
+theme_override_styles/fill = SubResource("StyleBoxFlat_3a6wt")
+max_value = 31.0
+show_percentage = false
+
+[node name="Label2" type="Label" parent="Panel/MarzoBar" unique_id=1190404074]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -5.0000005
+offset_top = -13.5
+offset_right = 40.0
+offset_bottom = 9.5
+grow_vertical = 2
+rotation = 2.0943952
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("2_3a6wt")
+theme_override_font_sizes/font_size = 14
+text = "Marzo"
+
+[node name="AbrilBar" type="ProgressBar" parent="Panel" unique_id=1759274279]
+unique_name_in_owner = true
+custom_maximum_size = Vector2(450, -1)
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -226.0
+offset_top = -5.0
+offset_right = 224.0
+offset_bottom = 22.0
+grow_horizontal = 2
+grow_vertical = 0
+rotation = -1.5707964
+theme_override_styles/background = SubResource("StyleBoxFlat_mwfky")
+theme_override_styles/fill = SubResource("StyleBoxFlat_3a6wt")
+max_value = 31.0
+show_percentage = false
+
+[node name="Label2" type="Label" parent="Panel/AbrilBar" unique_id=209108288]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -5.0000005
+offset_top = -13.5
+offset_right = 40.0
+offset_bottom = 9.5
+grow_vertical = 2
+rotation = 2.0943952
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("2_3a6wt")
+theme_override_font_sizes/font_size = 14
+text = "Abril"
+
+[node name="MayoBar" type="ProgressBar" parent="Panel" unique_id=1467598414]
+unique_name_in_owner = true
+custom_maximum_size = Vector2(450, -1)
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -156.0
+offset_top = -5.0
+offset_right = 294.0
+offset_bottom = 22.0
+grow_horizontal = 2
+grow_vertical = 0
+rotation = -1.5707964
+theme_override_styles/background = SubResource("StyleBoxFlat_mwfky")
+theme_override_styles/fill = SubResource("StyleBoxFlat_3a6wt")
+max_value = 31.0
+show_percentage = false
+
+[node name="Label2" type="Label" parent="Panel/MayoBar" unique_id=759176114]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -5.0000005
+offset_top = -13.5
+offset_right = 40.0
+offset_bottom = 9.5
+grow_vertical = 2
+rotation = 2.0943952
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("2_3a6wt")
+theme_override_font_sizes/font_size = 14
+text = "Mayo"
+
+[node name="JunioBar" type="ProgressBar" parent="Panel" unique_id=1556745864]
+unique_name_in_owner = true
+custom_maximum_size = Vector2(450, -1)
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -86.0
+offset_top = -5.0
+offset_right = 364.0
+offset_bottom = 22.0
+grow_horizontal = 2
+grow_vertical = 0
+rotation = -1.5707964
+theme_override_styles/background = SubResource("StyleBoxFlat_mwfky")
+theme_override_styles/fill = SubResource("StyleBoxFlat_3a6wt")
+max_value = 31.0
+show_percentage = false
+
+[node name="Label2" type="Label" parent="Panel/JunioBar" unique_id=1175331877]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -5.0000005
+offset_top = -13.5
+offset_right = 40.0
+offset_bottom = 9.5
+grow_vertical = 2
+rotation = 2.0943952
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("2_3a6wt")
+theme_override_font_sizes/font_size = 14
+text = "Junio"
+
+[node name="JulioBar" type="ProgressBar" parent="Panel" unique_id=652537741]
+unique_name_in_owner = true
+custom_maximum_size = Vector2(450, -1)
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -16.0
+offset_top = -5.0
+offset_right = 434.0
+offset_bottom = 22.0
+grow_horizontal = 2
+grow_vertical = 0
+rotation = -1.5707964
+theme_override_styles/background = SubResource("StyleBoxFlat_mwfky")
+theme_override_styles/fill = SubResource("StyleBoxFlat_3a6wt")
+max_value = 31.0
+show_percentage = false
+
+[node name="Label2" type="Label" parent="Panel/JulioBar" unique_id=247711881]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -5.0000005
+offset_top = -13.5
+offset_right = 40.0
+offset_bottom = 9.5
+grow_vertical = 2
+rotation = 2.0943952
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("2_3a6wt")
+theme_override_font_sizes/font_size = 14
+text = "Julio"
+
+[node name="AgostoBar" type="ProgressBar" parent="Panel" unique_id=1335481467]
+unique_name_in_owner = true
+custom_maximum_size = Vector2(450, -1)
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = 54.0
+offset_top = -5.0
+offset_right = 504.0
+offset_bottom = 22.0
+grow_horizontal = 2
+grow_vertical = 0
+rotation = -1.5707964
+theme_override_styles/background = SubResource("StyleBoxFlat_mwfky")
+theme_override_styles/fill = SubResource("StyleBoxFlat_3a6wt")
+max_value = 31.0
+show_percentage = false
+
+[node name="Label2" type="Label" parent="Panel/AgostoBar" unique_id=1380991971]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -5.0000005
+offset_top = -13.5
+offset_right = 40.0
+offset_bottom = 9.5
+grow_vertical = 2
+rotation = 2.0943952
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("2_3a6wt")
+theme_override_font_sizes/font_size = 14
+text = "Agosto"
+
+[node name="SeptiembreBar" type="ProgressBar" parent="Panel" unique_id=384306376]
+unique_name_in_owner = true
+custom_maximum_size = Vector2(450, -1)
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = 124.0
+offset_top = -5.0
+offset_right = 574.0
+offset_bottom = 22.0
+grow_horizontal = 2
+grow_vertical = 0
+rotation = -1.5707964
+theme_override_styles/background = SubResource("StyleBoxFlat_mwfky")
+theme_override_styles/fill = SubResource("StyleBoxFlat_3a6wt")
+max_value = 31.0
+show_percentage = false
+
+[node name="Label2" type="Label" parent="Panel/SeptiembreBar" unique_id=750451168]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -5.0000005
+offset_top = -13.5
+offset_right = 40.0
+offset_bottom = 9.5
+grow_vertical = 2
+rotation = 2.0943952
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("2_3a6wt")
+theme_override_font_sizes/font_size = 14
+text = "Septiembre"
+
+[node name="OctubreBar" type="ProgressBar" parent="Panel" unique_id=1892314681]
+unique_name_in_owner = true
+custom_maximum_size = Vector2(450, -1)
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = 194.0
+offset_top = -5.0
+offset_right = 643.9999
+offset_bottom = 22.0
+grow_horizontal = 2
+grow_vertical = 0
+rotation = -1.5707964
+theme_override_styles/background = SubResource("StyleBoxFlat_mwfky")
+theme_override_styles/fill = SubResource("StyleBoxFlat_3a6wt")
+max_value = 31.0
+show_percentage = false
+
+[node name="Label2" type="Label" parent="Panel/OctubreBar" unique_id=1783663552]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -5.0000005
+offset_top = -13.5
+offset_right = 40.0
+offset_bottom = 9.5
+grow_vertical = 2
+rotation = 2.0943952
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("2_3a6wt")
+theme_override_font_sizes/font_size = 14
+text = "Octubre"
+
+[node name="NoviembreBar" type="ProgressBar" parent="Panel" unique_id=10306034]
+unique_name_in_owner = true
+custom_maximum_size = Vector2(450, -1)
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = 264.0
+offset_top = -5.0
+offset_right = 714.0
+offset_bottom = 22.0
+grow_horizontal = 2
+grow_vertical = 0
+rotation = -1.5707964
+theme_override_styles/background = SubResource("StyleBoxFlat_mwfky")
+theme_override_styles/fill = SubResource("StyleBoxFlat_3a6wt")
+max_value = 31.0
+show_percentage = false
+
+[node name="Label2" type="Label" parent="Panel/NoviembreBar" unique_id=1741027613]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -5.0000005
+offset_top = -13.5
+offset_right = 40.0
+offset_bottom = 9.5
+grow_vertical = 2
+rotation = 2.0943952
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("2_3a6wt")
+theme_override_font_sizes/font_size = 14
+text = "Noviembre"
+
+[node name="DiciembreBar" type="ProgressBar" parent="Panel" unique_id=174661964]
+unique_name_in_owner = true
+custom_maximum_size = Vector2(450, -1)
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = 334.0
+offset_top = -5.0
+offset_right = 784.0
+offset_bottom = 22.0
+grow_horizontal = 2
+grow_vertical = 0
+rotation = -1.5707964
+theme_override_styles/background = SubResource("StyleBoxFlat_mwfky")
+theme_override_styles/fill = SubResource("StyleBoxFlat_3a6wt")
+max_value = 31.0
+show_percentage = false
+
+[node name="Label2" type="Label" parent="Panel/DiciembreBar" unique_id=1340191509]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -5.0000005
+offset_top = -13.5
+offset_right = 40.0
+offset_bottom = 9.5
+grow_vertical = 2
+rotation = 2.0943952
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("2_3a6wt")
+theme_override_font_sizes/font_size = 14
+text = "Diciembre"
+
+[node name="Panel" type="Panel" parent="Panel" unique_id=1290084856]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_right = 3.0
+offset_bottom = 15.0
+grow_horizontal = 0
+rotation = 0.6981317
+theme_override_styles/panel = SubResource("StyleBoxFlat_8cxyx")
+
+[node name="Panel2" type="Panel" parent="Panel" unique_id=1177116954]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = 2.0
+offset_top = 2.0000002
+offset_right = 5.0
+offset_bottom = 17.0
+grow_horizontal = 0
+rotation = 2.443461
+theme_override_styles/panel = SubResource("StyleBoxFlat_8cxyx")
+
+[node name="Panel2" type="Panel" parent="." unique_id=2024567834]
+custom_minimum_size = Vector2(0, 5)
+layout_mode = 0
+offset_left = 66.0
+offset_top = 577.99066
+offset_right = 571.9137
+offset_bottom = 582.99066
+rotation = -1.5707964
+size_flags_vertical = 8
+theme_override_styles/panel = SubResource("StyleBoxFlat_yudqc")
+
+[node name="5dias" type="Panel" parent="Panel2" unique_id=2125425681]
+layout_mode = 0
+offset_left = 77.75128
+offset_top = -13.9655285
+offset_right = 80.75128
+offset_bottom = 2.500471
+theme_override_styles/panel = SubResource("StyleBoxFlat_0mymv")
+
+[node name="Label" type="Label" parent="Panel2/5dias" unique_id=1657133382]
+layout_mode = 0
+offset_left = 13.239381
+offset_top = -16.03447
+offset_right = 29.23938
+offset_bottom = 6.9655304
+rotation = 1.5707964
+theme_override_constants/outline_size = 5
+text = "5"
+horizontal_alignment = 1
+
+[node name="10dias" type="Panel" parent="Panel2" unique_id=140313039]
+layout_mode = 0
+offset_left = 148.75128
+offset_top = -13.96553
+offset_right = 151.75128
+offset_bottom = 5.000004
+theme_override_styles/panel = SubResource("StyleBoxFlat_0mymv")
+
+[node name="Label" type="Label" parent="Panel2/10dias" unique_id=634942008]
+layout_mode = 0
+offset_left = 13.23938
+offset_top = -21.034454
+offset_right = 32.23938
+offset_bottom = 1.9655457
+rotation = 1.5707964
+theme_override_constants/outline_size = 5
+text = "10"
+horizontal_alignment = 1
+
+[node name="15dias" type="Panel" parent="Panel2" unique_id=1608541539]
+layout_mode = 0
+offset_left = 221.75128
+offset_top = -13.96553
+offset_right = 224.75128
+offset_bottom = 5.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_0mymv")
+
+[node name="Label" type="Label" parent="Panel2/15dias" unique_id=2036445539]
+layout_mode = 0
+offset_left = 13.23938
+offset_top = -20.034454
+offset_right = 32.23938
+offset_bottom = 2.9655457
+rotation = 1.5707964
+theme_override_constants/outline_size = 5
+text = "15"
+horizontal_alignment = 1
+
+[node name="20dias" type="Panel" parent="Panel2" unique_id=855967399]
+layout_mode = 0
+offset_left = 293.75128
+offset_top = -13.965515
+offset_right = 296.75128
+offset_bottom = 5.000004
+theme_override_styles/panel = SubResource("StyleBoxFlat_0mymv")
+
+[node name="Label" type="Label" parent="Panel2/20dias" unique_id=230347020]
+layout_mode = 0
+offset_left = 13.23938
+offset_top = -20.034485
+offset_right = 32.23938
+offset_bottom = 2.9655151
+rotation = 1.5707964
+theme_override_constants/outline_size = 5
+text = "20"
+horizontal_alignment = 1
+
+[node name="25dias" type="Panel" parent="Panel2" unique_id=1708993945]
+layout_mode = 0
+offset_left = 366.75128
+offset_top = -13.965515
+offset_right = 369.75128
+offset_bottom = 5.0000076
+theme_override_styles/panel = SubResource("StyleBoxFlat_0mymv")
+
+[node name="Label" type="Label" parent="Panel2/25dias" unique_id=1497191110]
+layout_mode = 0
+offset_left = 13.23938
+offset_top = -20.03447
+offset_right = 32.23938
+offset_bottom = 2.9655304
+rotation = 1.5707964
+theme_override_constants/outline_size = 5
+text = "25"
+horizontal_alignment = 1
+
+[node name="30dias" type="Panel" parent="Panel2" unique_id=1240385140]
+layout_mode = 0
+offset_left = 438.75128
+offset_top = -13.965515
+offset_right = 441.75128
+offset_bottom = 5.000004
+theme_override_styles/panel = SubResource("StyleBoxFlat_0mymv")
+
+[node name="Label" type="Label" parent="Panel2/30dias" unique_id=2024227622]
+layout_mode = 0
+offset_left = 13.23938
+offset_top = -20.034454
+offset_right = 32.23938
+offset_bottom = 2.9655457
+rotation = 1.5707964
+theme_override_constants/outline_size = 5
+text = "30"
+horizontal_alignment = 1
+
+[node name="Panel" type="Panel" parent="Panel2" unique_id=1005306178]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_right = 3.0
+offset_bottom = 15.0
+grow_horizontal = 0
+rotation = 0.6981317
+theme_override_styles/panel = SubResource("StyleBoxFlat_8cxyx")
+
+[node name="Panel2" type="Panel" parent="Panel2" unique_id=284576355]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = 2.0
+offset_top = 2.0000002
+offset_right = 5.0
+offset_bottom = 17.0
+grow_horizontal = 0
+rotation = 2.443461
+theme_override_styles/panel = SubResource("StyleBoxFlat_8cxyx")
+
+[node name="Barra_controles" type="ColorRect" parent="." unique_id=619503510]
+custom_minimum_size = Vector2(0, 35)
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1012.0
+offset_top = -35.0
+grow_horizontal = 2
+grow_vertical = 0
+color = Color(0, 0, 0, 1)
+
+[node name="Panel" type="Panel" parent="Barra_controles" unique_id=1456398765]
+layout_mode = 0
+offset_left = -15.0
+offset_right = 25.0
+offset_bottom = 35.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_rtd5g")
+
+[node name="Volver" type="Label" parent="Barra_controles" unique_id=700890348]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -103.0
+offset_top = -11.5
+offset_right = -14.0
+offset_bottom = 11.5
+grow_horizontal = 0
+grow_vertical = 2
+text = "Volver"
+
+[node name="B-button" type="Panel" parent="Barra_controles/Volver" unique_id=1011208927]
+layout_mode = 0
+offset_left = -29.0
+offset_top = -2.0
+offset_right = -4.0
+offset_bottom = 23.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_go0hv")
+
+[node name="B" type="Label" parent="Barra_controles/Volver" unique_id=1341322642]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -111.0
+offset_top = -13.5
+offset_right = -99.0
+offset_bottom = 9.5
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "B"
