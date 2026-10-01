@@ -15,10 +15,15 @@ var se_advirtio_codo: bool
 @export var umbral_giro_individual: float = 1.0
 
 @export var umbral_atasco: float = 0.05
-@export var tiempo_maximo_atascado: float = 1.0  # segundos tolerados sin avanzar (importante!!!)
+@export var tiempo_maximo_atascado: float = 2.0  # segundos tolerados sin avanzar (importante!!!)
 
 var tiempo_desde_giro_izq: float = 999.0
 var tiempo_desde_giro_der: float = 999.0
+
+var intervalo_obtencion_grado: float = 0.5 # Importante!!
+var tiempo_transcurrido_para_obtencion: float = 0.0
+var grado_obtenido: float
+var grados_totales_obtenidos: Array[float] = []
 
 @onready var grid_map: GridMap = $"../GridMap"
 
@@ -96,6 +101,13 @@ func _process(delta):
 		#var angulo_cambiante = abs(rad_to_deg(atan2(gravity_joy.y, gravity_joy.x)))
 		#var angulo_inicial = abs(rad_to_deg(atan2(gravity_inicial.y, gravity_inicial.x)))
 		#print(rad_to_deg(atan2(-gravity_joy.y, gravity_joy.x)))
+		
+		tiempo_transcurrido_para_obtencion += delta
+		if tiempo_transcurrido_para_obtencion > intervalo_obtencion_grado:
+			grado_obtenido = prom_grado_joy_cons
+			grados_totales_obtenidos.append(snapped(grado_obtenido, 0.01))
+			tiempo_transcurrido_para_obtencion = 0
+		
 		if not is_on_floor():
 			velocity.y -= gravity * delta
 		if prom_grado_joy_cons >= Game.grado_de_flexion and is_on_floor() and not salto:
@@ -108,7 +120,7 @@ func _process(delta):
 		elif Game.grado_de_flexion + 10.0 < prom_grado_joy_cons and not se_advirtio:
 				advertencias_brazo += 1
 				se_advirtio = true
-				print("Cantidad de advertencias: ", advertencias_brazo)
+				print("Cantidad de advertencias brazo: ", advertencias_brazo)
 				if advertencias_brazo == Game.cantidad_de_advertencias:
 					GlobalSignal.warning_brazo.emit() 
 					advertencias_brazo = 0
@@ -122,6 +134,15 @@ func _process(delta):
 		if cold_down_delta > cold_down_time:
 			var ambos_codos_se_movieron = tiempo_desde_giro_izq < ventana_sincronizacion \
 				and tiempo_desde_giro_der < ventana_sincronizacion
+			if Game.velocidad_rotacion + 2 < abs(prom_velocidad_y) and not se_advirtio_codo:
+				advertencias_codo += 1
+				se_advirtio_codo = true
+				print("Cantidad de advertencias codo: ", advertencias_codo)
+				if advertencias_codo == Game.cantidad_de_advertencias:
+					GlobalSignal.warning_codo.emit()
+					advertencias_codo = 0
+			if abs(prom_velocidad_y) < Game.velocidad_rotacion:
+				se_advirtio_codo = false
 			if abs(prom_velocidad_y) > Game.velocidad_rotacion:
 				if not ambos_codos_se_movieron:
 					pass
@@ -133,15 +154,6 @@ func _process(delta):
 					# evita que el mismo gesto se cuente dos veces seguidas
 					tiempo_desde_giro_izq = 999.0
 					tiempo_desde_giro_der = 999.0
-			if Game.velocidad_rotacion + 2 < abs(prom_velocidad_y) and not se_advirtio_codo:
-				advertencias_codo += 1
-				se_advirtio_codo = true
-				print("Cantidad de advertencias codo: ", advertencias_codo)
-				if advertencias_codo == Game.cantidad_de_advertencias:
-					GlobalSignal.warning_codo.emit()
-					advertencias_codo = 0
-				elif abs(prom_velocidad_y) < Game.velocidad_rotacion:
-					se_advirtio_codo = false
 		carril_jugador = clamp(carril_jugador, 0, Game.carriles_juego.size() - 1)
 		position.x = move_toward(position.x, Game.carriles_juego[carril_jugador], dash_speed * delta)
 		
@@ -151,7 +163,7 @@ func _process(delta):
 		else:
 			tiempo_sin_avanzar = 0.0
 		if tiempo_sin_avanzar >= tiempo_maximo_atascado:
-			print("Ando pegaooo")
+			GlobalSignal.nivel_fallido.emit()
 		posicion_antigua = global_position
 		
 		limpiar_bloques_pasados()

@@ -1,0 +1,369 @@
+[gd_scene format=3 uid="uid://bv8yhvb7qodww"]
+
+[ext_resource type="Script" uid="uid://beosqnlawktmt" path="res://Scripts/tutorial_controles.gd" id="1_6v2ht"]
+[ext_resource type="Texture2D" uid="uid://6rwe645qh1gp" path="res://Iconos/iconos_tutorial/tutorial_brazo_1.png" id="1_p7ha5"]
+[ext_resource type="Texture2D" uid="uid://bvainjdhnauig" path="res://Iconos/iconos_tutorial/tutorial_brazo_2.png" id="2_yxu4n"]
+[ext_resource type="Texture2D" uid="uid://d2jauv5gh5far" path="res://Iconos/iconos_tutorial/tutorial_brazo_3.png" id="3_xmtbk"]
+[ext_resource type="Texture2D" uid="uid://k726qa2j2u45" path="res://Iconos/iconos_tutorial/tutorial_brazo_3_medio.png" id="4_p7ha5"]
+[ext_resource type="Texture2D" uid="uid://birpbbprx5ojn" path="res://Iconos/iconos_tutorial/tutorial_brazo_4.png" id="5_t8rmj"]
+[ext_resource type="FontFile" uid="uid://8o3atitilpiu" path="res://Fonts/Lexend_deca_font/static/LexendDeca-Bold.ttf" id="6_1ixmr"]
+[ext_resource type="Texture2D" uid="uid://1rnst4oct3r1" path="res://Iconos/iconos_tutorial/tutorial_codo_1.png" id="6_7h0gc"]
+[ext_resource type="Texture2D" uid="uid://o5rpat8ivuvs" path="res://Iconos/iconos_tutorial/tutorial_codo_derecha_1.png" id="7_1ixmr"]
+[ext_resource type="Texture2D" uid="uid://dapdycuc5nati" path="res://Iconos/iconos_tutorial/tutorial_codo_derecha_2.png" id="8_rnmpt"]
+[ext_resource type="Texture2D" uid="uid://cleqpmwkl7ixo" path="res://Iconos/iconos_tutorial/tutorial_codo_izquierda_1.png" id="9_oxu2e"]
+[ext_resource type="Texture2D" uid="uid://o4woicv6y03p" path="res://Iconos/iconos_tutorial/tutorial_codo_izquierda_2.png" id="10_6v2ht"]
+[ext_resource type="FontFile" uid="uid://7pbfwphor6x7" path="res://Fonts/Lexend_deca_font/static/LexendDeca-Medium.ttf" id="12_rnmpt"]
+[ext_resource type="Script" uid="uid://cfjk20q0olly2" path="res://Scripts/start_button.gd" id="14_w0bui"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0mymv"]
+bg_color = Color(0.6826774, 0.7114155, 0.8275769, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_8cxyx"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_p7ha5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_yxu4n")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_xmtbk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_p7ha5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_t8rmj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_p7ha5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_xmtbk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_yxu4n")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 3.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_0mymv"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_7h0gc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_1ixmr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_rnmpt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_1ixmr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_7h0gc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_oxu2e")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_6v2ht")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_oxu2e")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 3.0
+}]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8cxyx"]
+draw_center = false
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xuxf8"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rnmpt"]
+bg_color = Color(0.85002595, 0.4985187, 0.26358053, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+expand_margin_left = 5.0
+expand_margin_top = 5.0
+expand_margin_right = 5.0
+expand_margin_bottom = 5.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_oxu2e"]
+bg_color = Color(0.47913384, 0.25460768, 0.09685502, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+expand_margin_left = 5.0
+expand_margin_top = 5.0
+expand_margin_right = 5.0
+expand_margin_bottom = 5.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_w0bui"]
+bg_color = Color(0.9502242, 0.66247106, 0.48587525, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+expand_margin_left = 5.0
+expand_margin_top = 5.0
+expand_margin_right = 5.0
+expand_margin_bottom = 5.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6v2ht"]
+bg_color = Color(0.92941177, 0, 0.16470589, 1)
+corner_radius_top_left = 100
+corner_radius_top_right = 100
+corner_radius_bottom_right = 100
+corner_radius_bottom_left = 100
+
+[node name="TutorialControles" type="Control" unique_id=1112698052]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_6v2ht")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1728592579]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.14047363, 0.18454716, 0.34089315, 1)
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=2045692136]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_top = 15
+theme_override_constants/margin_right = 15
+theme_override_constants/margin_bottom = 15
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=517059560]
+layout_mode = 2
+
+[node name="Titulo" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1153971727]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("6_1ixmr")
+theme_override_font_sizes/font_size = 32
+text = "Tutorial Controles"
+
+[node name="Panel" type="Panel" parent="MarginContainer/VBoxContainer/Titulo" unique_id=1700002278]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -145.5
+offset_top = -4.0
+offset_right = 145.5
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_0mymv")
+
+[node name="Control" type="Control" parent="MarginContainer/VBoxContainer" unique_id=1768525793]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+
+[node name="SeccionTutorial" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1776757442]
+layout_mode = 2
+
+[node name="AnimaciónTutorialBrazo" type="AnimatedSprite2D" parent="MarginContainer/VBoxContainer/SeccionTutorial" unique_id=1732743385]
+position = Vector2(266, 292)
+scale = Vector2(0.35, 0.35)
+sprite_frames = SubResource("SpriteFrames_8cxyx")
+autoplay = "default"
+
+[node name="AnimacionTutorialCodo" type="AnimatedSprite2D" parent="MarginContainer/VBoxContainer/SeccionTutorial" unique_id=1288742687]
+position = Vector2(872, 291)
+scale = Vector2(0.5, 0.5)
+sprite_frames = SubResource("SpriteFrames_0mymv")
+autoplay = "default"
+frame = 5
+frame_progress = 0.5572344
+
+[node name="TutorialBrazo" type="VBoxContainer" parent="MarginContainer/VBoxContainer/SeccionTutorial" unique_id=1491273672]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/SeccionTutorial/TutorialBrazo" unique_id=1905326776]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("12_rnmpt")
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_8cxyx")
+text = "Salto"
+horizontal_alignment = 1
+
+[node name="Label2" type="Label" parent="MarginContainer/VBoxContainer/SeccionTutorial/TutorialBrazo" unique_id=459482752]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("12_rnmpt")
+theme_override_font_sizes/font_size = 20
+text = "Para poder saltar necesitas realizar una extensión - flexión del brazo, llegando hasta los grados definidos por el terapeuta. Es necesario la flexión para volver a saltar."
+horizontal_alignment = 3
+autowrap_mode = 3
+
+[node name="Control" type="Control" parent="MarginContainer/VBoxContainer/SeccionTutorial" unique_id=1063115422]
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+
+[node name="Panel" type="Panel" parent="MarginContainer/VBoxContainer/SeccionTutorial" unique_id=721268794]
+custom_minimum_size = Vector2(3, 450)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_xuxf8")
+
+[node name="Control2" type="Control" parent="MarginContainer/VBoxContainer/SeccionTutorial" unique_id=1126639907]
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+
+[node name="TutorialCodo" type="VBoxContainer" parent="MarginContainer/VBoxContainer/SeccionTutorial" unique_id=1909686712]
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/SeccionTutorial/TutorialCodo" unique_id=1305415160]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("12_rnmpt")
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_8cxyx")
+text = "Esquivar"
+horizontal_alignment = 1
+
+[node name="Label2" type="Label" parent="MarginContainer/VBoxContainer/SeccionTutorial/TutorialCodo" unique_id=197407688]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("12_rnmpt")
+theme_override_font_sizes/font_size = 20
+text = "Este movimiento se ejecuta realizando una rotación de los antebrazos en la dirección que deseas moverte. Importante volver a la posición inicial de forma controlada."
+horizontal_alignment = 3
+autowrap_mode = 3
+
+[node name="Control2" type="Control" parent="MarginContainer/VBoxContainer" unique_id=30823937]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=15294954]
+layout_mode = 2
+alignment = 1
+
+[node name="SiguienteButton" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=93580635]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("12_rnmpt")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_rnmpt")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_oxu2e")
+theme_override_styles/hover = SubResource("StyleBoxFlat_w0bui")
+theme_override_styles/focus = SubResource("StyleBoxFlat_w0bui")
+text = "Siguiente"
+script = ExtResource("14_w0bui")
+
+[node name="B-button" type="Panel" parent="MarginContainer/VBoxContainer/HBoxContainer/SiguienteButton" unique_id=1163070715]
+visible = false
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 3.0
+offset_top = -12.5
+offset_right = 28.0
+offset_bottom = 12.5
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_6v2ht")
+
+[node name="B" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer/SiguienteButton" unique_id=337981010]
+visible = false
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -119.0
+offset_top = -12.5
+offset_right = -107.0
+offset_bottom = 10.5
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "A"
+
+[node name="Control" type="Control" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=1569258599]
+custom_minimum_size = Vector2(10, 0)
+layout_mode = 2
+
+[node name="VolverButton" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=543120172]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("12_rnmpt")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_rnmpt")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_oxu2e")
+theme_override_styles/hover = SubResource("StyleBoxFlat_w0bui")
+theme_override_styles/focus = SubResource("StyleBoxFlat_w0bui")
+text = "Volver"
+
+[node name="B-button" type="Panel" parent="MarginContainer/VBoxContainer/HBoxContainer/VolverButton" unique_id=711126613]
+visible = false
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 3.0
+offset_top = -12.5
+offset_right = 28.0
+offset_bottom = 12.5
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_6v2ht")
+
+[node name="B" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer/VolverButton" unique_id=1699836383]
+visible = false
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -119.0
+offset_top = -12.5
+offset_right = -107.0
+offset_bottom = 10.5
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "A"
+
+[connection signal="pressed" from="MarginContainer/VBoxContainer/HBoxContainer/SiguienteButton" to="." method="_on_siguiente_button_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/HBoxContainer/VolverButton" to="." method="_on_volver_button_pressed"]

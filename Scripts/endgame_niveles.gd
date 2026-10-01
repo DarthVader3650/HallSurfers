@@ -24,6 +24,12 @@ var perdio_jugador: bool
 func _ready() -> void:
 	hide()
 
+func sumar_arreglo(arreglo: Array) -> float:
+	var total = 0.0
+	for elemento in arreglo:
+		total += elemento
+	return total
+
 func finalizar_partida(es_derrota: bool = false) -> void:
 	perdio_jugador = es_derrota
 	if es_derrota:
@@ -49,7 +55,10 @@ func toggle_pause() -> void:
 		user.monedas += player.monedas_recolectadas
 		Game.save_game()
 	else:
-		monedas_obtenidas.text = "Monedas obtenidas: 0"
+		var monedas_recolectadas_juego_fallido: int = int(player.monedas_recolectadas/2)
+		user.monedas += monedas_recolectadas_juego_fallido
+		Game.save_game()
+		monedas_obtenidas.text = "Monedas obtenidas: " + str(monedas_recolectadas_juego_fallido)
 	intentos_realizados.text = "Intentos realizados: " + str(Game.reintentos_jugador)
 	get_tree().paused = true
 	visible = true
@@ -59,7 +68,12 @@ func toggle_pause() -> void:
 			.set_trans(Tween.TRANS_QUINT)
 	await tween.finished
 	reiniciar_nivel.grab_focus()
-	print("Reintentos hasta pasar el nivel: " + str(Game.reintentos_jugador))
+	#print("Reintentos hasta pasar el nivel: " + str(Game.reintentos_jugador))
+	print("Saltos totales: ", player.saltos)
+	print("Dashes totales: ", player.esquives)
+	print("Grados obtenidos: ", player.grados_totales_obtenidos)
+	var suma_grados = sumar_arreglo(player.grados_totales_obtenidos)
+	print("Grado promedio: ", snapped(suma_grados/player.grados_totales_obtenidos.size(), 0.01))
 
 func _on_reiniciar_nivel_pressed() -> void:
 	pause_menu.set_process_input(true)
