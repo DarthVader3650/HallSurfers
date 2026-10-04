@@ -1,0 +1,124 @@
+[gd_scene format=3 uid="uid://i6uxdcvfnoib"]
+
+[ext_resource type="Script" uid="uid://b2pxfe46mxggf" path="res://Scripts/container_grafico.gd" id="1_4bxdm"]
+[ext_resource type="Shader" uid="uid://c07dcmaurjfu5" path="res://Material/main_menu.gdshader" id="1_x3f8r"]
+[ext_resource type="Script" uid="uid://dnhvsf2wip771" path="res://addons/tau-plot/plot/plot.gd" id="2_x3f8r"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ngjtf"]
+shader = ExtResource("1_x3f8r")
+shader_parameter/color_izquierda = Color(0, 0.2901961, 0.6784314, 1)
+shader_parameter/color_derecha = Color(0.79607844, 0.42352942, 0.9019608, 1)
+shader_parameter/punto_inicio = 0.3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_myxs2"]
+bg_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 16
+corner_radius_bottom_left = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3rqnl"]
+bg_color = Color(0.9209748, 0.7934194, 0, 1)
+corner_radius_top_left = 100
+corner_radius_top_right = 100
+corner_radius_bottom_right = 100
+corner_radius_bottom_left = 100
+
+[node name="GraficosEstadisticas" type="Control" unique_id=752877315]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Fondo" type="ColorRect" parent="." unique_id=1369033274]
+material = SubResource("ShaderMaterial_ngjtf")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.5568628, 0.8666667, 0.85490197, 1)
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=393827650]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 40
+
+[node name="ContainerGrafico" type="CenterContainer" parent="MarginContainer" unique_id=1069721294]
+layout_mode = 2
+script = ExtResource("1_4bxdm")
+
+[node name="EstadisticasPlot" type="PanelContainer" parent="MarginContainer/ContainerGrafico" unique_id=808199690]
+custom_minimum_size = Vector2(1000, 578)
+layout_mode = 2
+theme_type_variation = &"TauPlot"
+script = ExtResource("2_x3f8r")
+title = "Estadísticas Partida - Grados"
+metadata/_custom_type_script = "uid://dnhvsf2wip771"
+
+[node name="Barra_controles" type="ColorRect" parent="." unique_id=1843138866]
+custom_minimum_size = Vector2(0, 35)
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1012.0
+offset_top = -35.0
+grow_horizontal = 2
+grow_vertical = 0
+color = Color(0, 0, 0, 1)
+
+[node name="Panel" type="Panel" parent="Barra_controles" unique_id=723990776]
+layout_mode = 0
+offset_left = -15.0
+offset_right = 25.0
+offset_bottom = 35.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_myxs2")
+
+[node name="Volver" type="Label" parent="Barra_controles" unique_id=1901487696]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -103.0
+offset_top = -11.5
+offset_right = -14.0
+offset_bottom = 11.5
+grow_horizontal = 0
+grow_vertical = 2
+text = "Volver"
+
+[node name="B-button" type="Panel" parent="Barra_controles/Volver" unique_id=154304837]
+layout_mode = 0
+offset_left = -29.0
+offset_top = -2.0
+offset_right = -4.0
+offset_bottom = 23.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_3rqnl")
+
+[node name="B" type="Label" parent="Barra_controles/Volver" unique_id=1867442584]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -111.0
+offset_top = -13.5
+offset_right = -99.0
+offset_bottom = 9.5
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "B"

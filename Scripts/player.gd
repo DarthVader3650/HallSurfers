@@ -20,10 +20,17 @@ var se_advirtio_codo: bool
 var tiempo_desde_giro_izq: float = 999.0
 var tiempo_desde_giro_der: float = 999.0
 
+# Brazo
 var intervalo_obtencion_grado: float = 0.5 # Importante!!
 var tiempo_transcurrido_para_obtencion: float = 0.0
 var grado_obtenido: float
 var grados_totales_obtenidos: Array[float] = []
+
+# Codo o antebrazo
+var intervalo_obtencion_rotacion: float = 0.5 # Importante!!
+var tiempo_transcurrido_para_obtencion_rotacion: float = 0.0
+var rotacion_obtenida: float
+var rotaciones_totales_obtenidas: Array[float] = []
 
 @onready var grid_map: GridMap = $"../GridMap"
 
@@ -154,6 +161,13 @@ func _process(delta):
 					# evita que el mismo gesto se cuente dos veces seguidas
 					tiempo_desde_giro_izq = 999.0
 					tiempo_desde_giro_der = 999.0
+		
+		tiempo_transcurrido_para_obtencion_rotacion += delta
+		if tiempo_transcurrido_para_obtencion_rotacion > intervalo_obtencion_rotacion:
+			rotacion_obtenida = abs(prom_velocidad_y)
+			rotaciones_totales_obtenidas.append(snapped(rotacion_obtenida, 0.01))
+			tiempo_transcurrido_para_obtencion_rotacion = 0
+		
 		carril_jugador = clamp(carril_jugador, 0, Game.carriles_juego.size() - 1)
 		position.x = move_toward(position.x, Game.carriles_juego[carril_jugador], dash_speed * delta)
 		

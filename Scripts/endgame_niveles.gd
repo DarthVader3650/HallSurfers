@@ -72,6 +72,7 @@ func toggle_pause() -> void:
 	print("Saltos totales: ", player.saltos)
 	print("Dashes totales: ", player.esquives)
 	print("Grados obtenidos: ", player.grados_totales_obtenidos)
+	print("Rotaciones obtenidas: ", player.rotaciones_totales_obtenidas)
 	var suma_grados = sumar_arreglo(player.grados_totales_obtenidos)
 	print("Grado promedio: ", snapped(suma_grados/player.grados_totales_obtenidos.size(), 0.01))
 

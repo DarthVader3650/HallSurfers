@@ -25,6 +25,10 @@ GlobalSignal="*uid://betc6h4ubhopy"
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/tau-plot/plugin.cfg")
+
 [global_group]
 
 Player=""
