@@ -27,6 +27,8 @@ func _physics_process(delta: float) -> void:
 		tiempo_partida.text = "Tiempo: " + str(int(game_time)) + " s"
 
 func mostrar_advertencia(imagen: TextureRect) -> void:
+	Input.start_joy_vibration(0, 0.4, 0.4, 1.0)
+	Input.start_joy_vibration(1, 0.4, 0.4, 1.0)
 	var tween = create_tween()
 	tween.tween_property(imagen, "modulate:a", 1.0, 0.5)\
 			.set_ease(Tween.EASE_OUT)\

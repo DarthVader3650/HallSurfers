@@ -50,6 +50,9 @@ var right_joy_con = 1
 var posicion_antigua: Vector3
 var tiempo_sin_avanzar: float = 0.0
 
+var gravity_left_joy_con: Vector3
+var gravity_right_joy_con: Vector3
+
 func _ready() -> void:
 	advertencias_brazo = 0
 	advertencias_codo = 0
@@ -181,6 +184,12 @@ func _process(delta):
 		posicion_antigua = global_position
 		
 		limpiar_bloques_pasados()
+
+func setear_neutral(device: int) -> void:
+	if device == 0:
+		gravity_left_joy_con = Input.get_joy_gravity(device).normalized()
+	elif device == 1:
+		gravity_right_joy_con = Input.get_joy_gravity(device).normalized()
 
 func calibrate_motion():
 	Input.start_joy_motion_sensors_calibration(left_joy_con)

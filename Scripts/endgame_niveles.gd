@@ -60,6 +60,7 @@ func toggle_pause() -> void:
 		Game.save_game()
 		monedas_obtenidas.text = "Monedas obtenidas: " + str(monedas_recolectadas_juego_fallido)
 	intentos_realizados.text = "Intentos realizados: " + str(Game.reintentos_jugador)
+	user.partidas_totales += 1
 	get_tree().paused = true
 	visible = true
 	var tween = create_tween()
@@ -71,10 +72,13 @@ func toggle_pause() -> void:
 	#print("Reintentos hasta pasar el nivel: " + str(Game.reintentos_jugador))
 	print("Saltos totales: ", player.saltos)
 	print("Dashes totales: ", player.esquives)
-	print("Grados obtenidos: ", player.grados_totales_obtenidos)
-	print("Rotaciones obtenidas: ", player.rotaciones_totales_obtenidas)
 	var suma_grados = sumar_arreglo(player.grados_totales_obtenidos)
 	print("Grado promedio: ", snapped(suma_grados/player.grados_totales_obtenidos.size(), 0.01))
+	Game.arreglo_de_grados.assign(player.grados_totales_obtenidos)
+	Game.arreglo_de_rotaciones.assign(player.rotaciones_totales_obtenidas)
+	print("Grados obtenidos: ", Game.arreglo_de_grados)
+	print("Rotaciones obtenidas: ", Game.arreglo_de_rotaciones)
+	print("Partidas hasta ahora: ", user.partidas_totales)
 
 func _on_reiniciar_nivel_pressed() -> void:
 	pause_menu.set_process_input(true)
@@ -85,3 +89,8 @@ func _on_volver_nivel_pressed() -> void:
 	pause_menu.set_process_input(true)
 	get_tree().paused = false
 	get_tree().change_scene_to_file("res://UI/selector_jugabilidad.tscn")
+
+func _on_estadísticas_pressed() -> void:
+	pause_menu.set_process_input(true)
+	get_tree().paused = false
+	get_tree().change_scene_to_file("res://UI/graficos_estadisticas.tscn")

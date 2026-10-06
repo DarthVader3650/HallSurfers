@@ -40,6 +40,7 @@ func _ready() -> void:
 	banners_bar.max_value = 1
 	banners_bar.value = user.banners_id.size()
 	puntuacion_mas_alta.text += "%d" % user.mejor_puntuacion
+	intentos_totales.text += str(user.partidas_totales)
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("volver"):

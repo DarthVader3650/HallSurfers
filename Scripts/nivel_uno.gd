@@ -27,6 +27,8 @@ var cantidad_secciones: int = 0
 var fin_del_nivel: bool = false
 
 func _ready() -> void:
+	Game.arreglo_de_grados.assign([])
+	Game.arreglo_de_rotaciones.assign([])
 	Game.carriles_juego.assign(carriles)
 	GlobalSignal.nivel_completado.connect(recibir_nivel_completado)
 	GlobalSignal.nivel_fallido.connect(recibir_nivel_fallido)
