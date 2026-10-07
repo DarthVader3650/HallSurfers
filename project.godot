@@ -19,6 +19,7 @@ config/icon="res://icon.svg"
 
 Game="*uid://cnid4svg64up5"
 GlobalSignal="*uid://betc6h4ubhopy"
+GestorControles="*uid://gmrothxvgeor"
 
 [display]
 

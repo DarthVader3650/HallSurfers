@@ -50,8 +50,7 @@ var right_joy_con = 1
 var posicion_antigua: Vector3
 var tiempo_sin_avanzar: float = 0.0
 
-var gravity_left_joy_con: Vector3
-var gravity_right_joy_con: Vector3
+var puede_moverse: bool = false
 
 func _ready() -> void:
 	advertencias_brazo = 0
@@ -62,24 +61,12 @@ func _ready() -> void:
 	posicion_antigua = global_position
 	if grid_map:
 		ultimo_z_limpiado = grid_map.local_to_map(global_position).z
-		
-	# In this example we only use the first connected joypad (id 0).
-	if 0 not in Input.get_connected_joypads() and 1 not in Input.get_connected_joypads():
-		return
-		
-	if not Input.has_joy_motion_sensors(left_joy_con) and not Input.has_joy_motion_sensors(right_joy_con):
-		return
-
-	# We must enable the motion sensors before using them.
-	Input.set_joy_motion_sensors_enabled(left_joy_con, true)
-	Input.set_joy_motion_sensors_enabled(right_joy_con, true)
-
-	# (Tell the users here that they need to put their joypads on a flat surface and wait for confirmation.)
-
-	# Start the calibration process.
-	calibrate_motion()
+	GlobalSignal.cuenta_regresiva_terminada.connect(func(): puede_moverse = true)
 
 func _process(delta):
+	if not puede_moverse:
+		return
+	
 	if not Input.has_joy_motion_sensors(left_joy_con) and not Input.has_joy_motion_sensors(right_joy_con):
 		return
 	
@@ -88,12 +75,17 @@ func _process(delta):
 		var gyro: Vector3 = Input.get_joy_gyroscope(left_joy_con)
 		#var accel: Vector3 = Input.get_joy_accelerometer(left_joy_con)
 		var gravity_joy: Vector3 = Input.get_joy_gravity(left_joy_con)
-		var grados_left_joy_con = rad_to_deg(atan2(-gravity_joy.y, gravity_joy.x))
+		var grados_left_joy_con = atan2(-gravity_joy.y, gravity_joy.x)
 		
 		var gyro_1: Vector3 = Input.get_joy_gyroscope(right_joy_con)
 		#var accel_1: Vector3 = Input.get_joy_accelerometer(right_joy_con)
 		var gravity_joy_1: Vector3 = Input.get_joy_gravity(right_joy_con)
-		var grados_right_joy_con = rad_to_deg(atan2(-gravity_joy_1.y, -gravity_joy_1.x))
+		var grados_right_joy_con = atan2(-gravity_joy_1.y, -gravity_joy_1.x)
+		
+		var inclinacion_difference_left = rad_to_deg(angle_difference(GestorControles.angulo_neutro_izquierdo, grados_left_joy_con))
+		var inclinacion_difference_right = rad_to_deg(angle_difference(GestorControles.angulo_neutro_derecho, grados_right_joy_con))
+		
+		#print("Inclinación difference: ", [inclinacion_difference_left, inclinacion_difference_right])
 		
 		tiempo_desde_giro_izq += delta
 		tiempo_desde_giro_der += delta
@@ -105,7 +97,7 @@ func _process(delta):
 		#var velocidad_y = -gyro.y
 		var prom_velocidad_y = -(gyro_1.y + gyro.y)/2
 		
-		var prom_grado_joy_cons = (grados_left_joy_con + grados_right_joy_con)/2
+		var prom_grado_joy_cons = (inclinacion_difference_left + inclinacion_difference_right)/2
 		#var movimiento_puro: Vector3 = accel - gravity_joy
 		#print(int(movimiento_puro.z))
 		#var angulo_cambiante = abs(rad_to_deg(atan2(gravity_joy.y, gravity_joy.x)))
@@ -184,19 +176,6 @@ func _process(delta):
 		posicion_antigua = global_position
 		
 		limpiar_bloques_pasados()
-
-func setear_neutral(device: int) -> void:
-	if device == 0:
-		gravity_left_joy_con = Input.get_joy_gravity(device).normalized()
-	elif device == 1:
-		gravity_right_joy_con = Input.get_joy_gravity(device).normalized()
-
-func calibrate_motion():
-	Input.start_joy_motion_sensors_calibration(left_joy_con)
-	Input.start_joy_motion_sensors_calibration(right_joy_con)
-	await get_tree().create_timer(4.0).timeout
-	Input.stop_joy_motion_sensors_calibration(left_joy_con)
-	Input.stop_joy_motion_sensors_calibration(right_joy_con)
 
 func limpiar_bloques_pasados() -> void:
 	if not grid_map:

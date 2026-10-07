@@ -9,6 +9,7 @@ extends Node3D
 @onready var player: CharacterBody3D = $Player
 @onready var grid_map: GridMap = $GridMap
 @onready var endgame_niveles: CanvasLayer = $EndgameNiveles
+@onready var control_tiempo: Control = $ControlTiempo
 
 # Distancia de la primera seccion: 560 m
 # Distancia de la segunda seccion: 710 m
@@ -36,7 +37,7 @@ func _ready() -> void:
 	GlobalSignal.nivel_completado.connect(recibir_nivel_completado)
 	GlobalSignal.nivel_fallido.connect(recibir_nivel_fallido)
 	Game.reintentos_jugador = 1
-	await get_tree().create_timer(4.0).timeout
+	await GlobalSignal.cuenta_regresiva_terminada
 	for i in Game.cantidad_obstaculos:
 		var cell := Vector3i(Game.carriles_juego.pick_random(), 0, randi_range(-5, -70))
 		grid_map.set_cell_item(cell, 4)

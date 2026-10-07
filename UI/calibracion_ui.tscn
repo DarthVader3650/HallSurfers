@@ -1,0 +1,357 @@
+[gd_scene format=3 uid="uid://iyubyq8rugem"]
+
+[ext_resource type="Script" uid="uid://bqpirmqy286yt" path="res://Scripts/calibracion_ui.gd" id="1_1tha1"]
+[ext_resource type="FontFile" uid="uid://8o3atitilpiu" path="res://Fonts/Lexend_deca_font/static/LexendDeca-Bold.ttf" id="1_5p224"]
+[ext_resource type="FontFile" uid="uid://7pbfwphor6x7" path="res://Fonts/Lexend_deca_font/static/LexendDeca-Medium.ttf" id="2_1tha1"]
+[ext_resource type="Texture2D" uid="uid://cx0w4472ysket" path="res://Iconos/iconos_tutorial/calibracion_image_sin_fondo.png" id="3_p2c7b"]
+[ext_resource type="Script" uid="uid://cfjk20q0olly2" path="res://Scripts/start_button.gd" id="5_p2c7b"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lh0qu"]
+bg_color = Color(0.6826774, 0.7114155, 0.8275769, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0mymv"]
+bg_color = Color(0.89073354, 0.47019708, 0.18722638, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5p224"]
+bg_color = Color(0.43441257, 0.20471102, 0.03632062, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.59717476, 0.5971766, 0.59717596, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1tha1"]
+bg_color = Color(0.9567886, 0.5583387, 0.3122894, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_p2c7b"]
+bg_color = Color(0.9567886, 0.5583387, 0.3122894, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8cxyx"]
+bg_color = Color(0, 0, 0, 0.8627451)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_658jc"]
+bg_color = Color(0.08830481, 0.41541186, 0.7121798, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5fm5n"]
+bg_color = Color(0.021864211, 0.20506486, 0.3725158, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.43904927, 0.4390491, 0.43904895, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0ysgv"]
+bg_color = Color(0.21393499, 0.5688208, 0.9200096, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gs4li"]
+bg_color = Color(0.21393499, 0.5688208, 0.9200096, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[node name="CalibracionUI" type="Control" unique_id=1573849700]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_1tha1")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=781915220]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.14047363, 0.18454716, 0.34089315, 1)
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1312670980]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_top = 15
+theme_override_constants/margin_right = 15
+theme_override_constants/margin_bottom = 15
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=160304483]
+layout_mode = 2
+
+[node name="Titulo" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1064830066]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("1_5p224")
+theme_override_font_sizes/font_size = 32
+text = "Calibración de los controles"
+
+[node name="Panel" type="Panel" parent="MarginContainer/VBoxContainer/Titulo" unique_id=289493435]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -227.0
+offset_top = -4.0
+offset_right = 227.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_lh0qu")
+
+[node name="Control" type="Control" parent="MarginContainer/VBoxContainer" unique_id=1365780938]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer" unique_id=266392767]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_1tha1")
+theme_override_font_sizes/font_size = 24
+text = "Para iniciar el nivel es necesario realizar una calibración de los sensores para definir la postura inicial de la sesión. Por favor, colócate en la posición que el terapeuta definió para el día de hoy."
+horizontal_alignment = 3
+autowrap_mode = 3
+
+[node name="Control3" type="Control" parent="MarginContainer/VBoxContainer" unique_id=17524820]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+
+[node name="ImagenCalibracion" type="TextureRect" parent="MarginContainer/VBoxContainer" unique_id=762594749]
+custom_maximum_size = Vector2(220, 300)
+layout_mode = 2
+size_flags_horizontal = 4
+texture = ExtResource("3_p2c7b")
+
+[node name="Consejo" type="Label" parent="MarginContainer/VBoxContainer/ImagenCalibracion" unique_id=512010911]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -80.0
+offset_top = -10.0
+offset_right = 266.0
+offset_bottom = 13.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("1_5p224")
+text = "¡Mantén la postura durante la calibración!"
+
+[node name="Contador" type="Label" parent="MarginContainer/VBoxContainer/ImagenCalibracion/Consejo" unique_id=1522987648]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -20.0
+offset_top = -56.0
+offset_right = 20.0
+offset_bottom = 57.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.86420333, 0.5521219, 0.2486071, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 6
+theme_override_fonts/font = ExtResource("2_1tha1")
+theme_override_font_sizes/font_size = 90
+
+[node name="Control2" type="Control" parent="MarginContainer/VBoxContainer" unique_id=1964929613]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=843691881]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+alignment = 1
+
+[node name="Ritorno" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=1402967934]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_5p224")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_0mymv")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_5p224")
+theme_override_styles/hover = SubResource("StyleBoxFlat_1tha1")
+theme_override_styles/focus = SubResource("StyleBoxFlat_p2c7b")
+text = "Volver"
+
+[node name="Comenzar" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=425049915]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_5p224")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_0mymv")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_5p224")
+theme_override_styles/hover = SubResource("StyleBoxFlat_1tha1")
+theme_override_styles/focus = SubResource("StyleBoxFlat_p2c7b")
+text = "Comenzar"
+script = ExtResource("5_p2c7b")
+
+[node name="Timer" type="Timer" parent="." unique_id=1306665413]
+wait_time = 4.0
+one_shot = true
+
+[node name="WarningControles" type="Panel" parent="." unique_id=484689518]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_8cxyx")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="WarningControles" unique_id=520622421]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="WarningControles/VBoxContainer" unique_id=552563316]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_1tha1")
+theme_override_font_sizes/font_size = 36
+text = "Recuerda tener encendidos ambos Joy-Con"
+
+[node name="Control" type="Control" parent="WarningControles/VBoxContainer" unique_id=413075454]
+layout_mode = 2
+
+[node name="CerrarControles" type="Button" parent="WarningControles/VBoxContainer" unique_id=320749159]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(100, 40)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_fonts/font = ExtResource("2_1tha1")
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_658jc")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_5fm5n")
+theme_override_styles/hover = SubResource("StyleBoxFlat_0ysgv")
+theme_override_styles/focus = SubResource("StyleBoxFlat_gs4li")
+text = "Cerrar"
+
+[node name="WarningSensores" type="Panel" parent="." unique_id=656740762]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_8cxyx")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="WarningSensores" unique_id=72797245]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="WarningSensores/VBoxContainer" unique_id=1409627351]
+custom_minimum_size = Vector2(700, 0)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_1tha1")
+theme_override_font_sizes/font_size = 36
+text = "Uno de los dos controles no presenta sensores de movimiento"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Control" type="Control" parent="WarningSensores/VBoxContainer" unique_id=844606287]
+layout_mode = 2
+
+[node name="CerrarSensores" type="Button" parent="WarningSensores/VBoxContainer" unique_id=923076562]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(100, 40)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_fonts/font = ExtResource("2_1tha1")
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_658jc")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_5fm5n")
+theme_override_styles/hover = SubResource("StyleBoxFlat_0ysgv")
+theme_override_styles/focus = SubResource("StyleBoxFlat_gs4li")
+text = "Cerrar"
+
+[connection signal="pressed" from="MarginContainer/VBoxContainer/HBoxContainer/Ritorno" to="." method="_on_ritorno_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/HBoxContainer/Comenzar" to="." method="_on_comenzar_pressed"]
+[connection signal="pressed" from="WarningControles/VBoxContainer/CerrarControles" to="." method="_on_cerrar_controles_pressed"]
+[connection signal="pressed" from="WarningSensores/VBoxContainer/CerrarSensores" to="." method="_on_cerrar_sensores_pressed"]

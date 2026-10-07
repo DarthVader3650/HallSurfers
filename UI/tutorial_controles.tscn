@@ -273,11 +273,60 @@ custom_minimum_size = Vector2(0, 30)
 layout_mode = 2
 
 [node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=15294954]
+custom_minimum_size = Vector2(0, 30)
 layout_mode = 2
 alignment = 1
 
+[node name="VolverButton" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=543120172]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(80, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("12_rnmpt")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_rnmpt")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_oxu2e")
+theme_override_styles/hover = SubResource("StyleBoxFlat_w0bui")
+theme_override_styles/focus = SubResource("StyleBoxFlat_w0bui")
+text = "Volver"
+
+[node name="B-button" type="Panel" parent="MarginContainer/VBoxContainer/HBoxContainer/VolverButton" unique_id=711126613]
+visible = false
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 3.0
+offset_top = -12.5
+offset_right = 28.0
+offset_bottom = 12.5
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_6v2ht")
+
+[node name="B" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer/VolverButton" unique_id=1699836383]
+visible = false
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -119.0
+offset_top = -12.5
+offset_right = -107.0
+offset_bottom = 10.5
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "A"
+
+[node name="Control" type="Control" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=1569258599]
+custom_minimum_size = Vector2(10, 0)
+layout_mode = 2
+
 [node name="SiguienteButton" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=93580635]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_fonts/font = ExtResource("12_rnmpt")
@@ -319,51 +368,5 @@ grow_vertical = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 text = "A"
 
-[node name="Control" type="Control" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=1569258599]
-custom_minimum_size = Vector2(10, 0)
-layout_mode = 2
-
-[node name="VolverButton" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=543120172]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 4
-theme_override_fonts/font = ExtResource("12_rnmpt")
-theme_override_font_sizes/font_size = 20
-theme_override_styles/normal = SubResource("StyleBoxFlat_rnmpt")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_oxu2e")
-theme_override_styles/hover = SubResource("StyleBoxFlat_w0bui")
-theme_override_styles/focus = SubResource("StyleBoxFlat_w0bui")
-text = "Volver"
-
-[node name="B-button" type="Panel" parent="MarginContainer/VBoxContainer/HBoxContainer/VolverButton" unique_id=711126613]
-visible = false
-layout_mode = 1
-anchors_preset = 4
-anchor_top = 0.5
-anchor_bottom = 0.5
-offset_left = 3.0
-offset_top = -12.5
-offset_right = 28.0
-offset_bottom = 12.5
-grow_vertical = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_6v2ht")
-
-[node name="B" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer/VolverButton" unique_id=1699836383]
-visible = false
-layout_mode = 1
-anchors_preset = 6
-anchor_left = 1.0
-anchor_top = 0.5
-anchor_right = 1.0
-anchor_bottom = 0.5
-offset_left = -119.0
-offset_top = -12.5
-offset_right = -107.0
-offset_bottom = 10.5
-grow_horizontal = 0
-grow_vertical = 2
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-text = "A"
-
-[connection signal="pressed" from="MarginContainer/VBoxContainer/HBoxContainer/SiguienteButton" to="." method="_on_siguiente_button_pressed"]
 [connection signal="pressed" from="MarginContainer/VBoxContainer/HBoxContainer/VolverButton" to="." method="_on_volver_button_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/HBoxContainer/SiguienteButton" to="." method="_on_siguiente_button_pressed"]

@@ -16,6 +16,7 @@ var cantidad_de_advertencias: int = 5
 var mensaje_bienvenida_mostrado: bool = false
 var arreglo_de_grados: Array = []
 var arreglo_de_rotaciones: Array = []
+var nivel_escogido: int
 const DESAFIO_DIAMANTE = preload("uid://cksmcctf3418l")
 const ICON = preload("uid://bh1byf0odu58h")
 

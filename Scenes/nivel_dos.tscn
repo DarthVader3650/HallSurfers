@@ -47,20 +47,6 @@ shadow_enabled = true
 [node name="Suelo" parent="." unique_id=366763795 instance=ExtResource("1_jmq7p")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -47.655586)
 
-[node name="Player" parent="." unique_id=651563679 instance=ExtResource("2_u2x6e")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.357, 0)
-
-[node name="Camera3D" type="Camera3D" parent="Player" unique_id=890704836]
-transform = Transform3D(1, 0, 0, 0, 0.9396927, 0.34202012, 0, -0.34202012, 0.9396927, 0, 1.7116235, 1.9075942)
-
-[node name="AreaChoque" type="Area3D" parent="Player" unique_id=1627559442]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.088624)
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Player/AreaChoque" unique_id=628565807]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.04)
-shape = SubResource("CapsuleShape3D_np42k")
-debug_color = Color(0.96456236, 1.1551381e-06, 0.4891029, 1)
-
 [node name="GridMap" type="GridMap" parent="." unique_id=869701027]
 mesh_library = ExtResource("3_0fvl0")
 cell_size = Vector3(1, 1, 1)
@@ -75,6 +61,20 @@ script = ExtResource("9_ek5yf")
 
 [node name="EndgameNiveles" parent="." unique_id=1558027004 instance=ExtResource("5_p73qi")]
 
-[node name="Control" parent="." unique_id=1369788868 instance=ExtResource("3_u2x6e")]
+[node name="ControlTiempo" parent="." unique_id=1369788868 instance=ExtResource("3_u2x6e")]
+
+[node name="Player" parent="." unique_id=651563679 instance=ExtResource("2_u2x6e")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.357, 0)
+
+[node name="Camera3D" type="Camera3D" parent="Player" unique_id=890704836]
+transform = Transform3D(1, 0, 0, 0, 0.9396927, 0.34202012, 0, -0.34202012, 0.9396927, 0, 1.7116235, 1.9075942)
+
+[node name="AreaChoque" type="Area3D" parent="Player" unique_id=1627559442]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.088624)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Player/AreaChoque" unique_id=628565807]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.04)
+shape = SubResource("CapsuleShape3D_np42k")
+debug_color = Color(0.96456236, 1.1551381e-06, 0.4891029, 1)
 
 [connection signal="body_entered" from="Player/AreaChoque" to="." method="_on_area_choque_body_entered"]
