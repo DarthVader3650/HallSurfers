@@ -7,6 +7,8 @@ extends Node3D
 @onready var inicio_suelo_3: Marker3D = %InicioSuelo3
 @onready var fin_suelo_3: Marker3D = %FinSuelo3
 @onready var grid_map: GridMap = $GridMap
+@onready var check_point_1_nivel_dos: Area3D = %CheckPoint1NivelDos
+@onready var check_point_2_nivel_dos_2: Area3D = %CheckPoint2NivelDos2
 
 var obstaculos_elegibles: Array[PackedScene]
 
@@ -64,3 +66,11 @@ func posiciones_libres_suelo(inicio: int, fin: int, nivel_suelo: int) -> Array[V
 func _on_area_meta_body_entered(body: Node3D) -> void:
 	if body is CharacterBody3D:
 		GlobalSignal.nivel_completado.emit()
+
+func _on_check_point_1_nivel_dos_body_entered(body: Node3D) -> void:
+	if body is CharacterBody3D:
+		GlobalSignal.llego_a_checkpoint.emit()
+
+func _on_check_point_2_nivel_dos_2_body_entered(body: Node3D) -> void:
+	if body is CharacterBody3D:
+		GlobalSignal.llego_a_checkpoint.emit()

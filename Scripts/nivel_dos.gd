@@ -31,11 +31,14 @@ var cantidad_secciones: int = 0
 var fin_del_nivel: bool = false
 
 func _ready() -> void:
+	Game.posicion_checkpoint = Vector3(0.0, 1.35, 0.0)
 	Game.arreglo_de_grados.assign([])
 	Game.arreglo_de_rotaciones.assign([])
 	Game.carriles_juego.assign(carriles)
+	GlobalSignal.llego_a_checkpoint.connect(actualizar_posicion_reinicio)
 	GlobalSignal.nivel_completado.connect(recibir_nivel_completado)
 	GlobalSignal.nivel_fallido.connect(recibir_nivel_fallido)
+	GlobalSignal.reiniciar_en_checkpoint.connect(activar_fisicas)
 	Game.reintentos_jugador = 1
 	await GlobalSignal.cuenta_regresiva_terminada
 	for i in Game.cantidad_obstaculos:
@@ -50,11 +53,17 @@ func _physics_process(delta: float) -> void:
 			spawn_suelo()
 			spawn_obstaculos()
 			spawn_monedas()
+			print(posicion_spawn)
+			print(final_suelo)
 		elif player.position.z < -210 and (cantidad_secciones < 1):
 			spawn_seccion(seccion_nivel_dos)
+			print(posicion_spawn)
+			print(final_suelo)
 		elif player.position.z < -640 and (cantidad_secciones < 2):
 			spawn_seccion(seccion_final_nivel_dos)
 			fin_del_nivel = true
+			print(posicion_spawn)
+			print(final_suelo)
 
 func recibir_nivel_completado() -> void:
 	set_physics_process(false)
@@ -113,3 +122,9 @@ func _on_area_choque_body_entered(body: Node3D) -> void:
 		if cantidad_choques == Game.numero_intentos:
 			endgame_niveles.finalizar_partida(true)
 		print(cantidad_choques)
+
+func actualizar_posicion_reinicio() -> void:
+	Game.posicion_checkpoint = player.position
+
+func activar_fisicas() -> void:
+	set_physics_process(true)

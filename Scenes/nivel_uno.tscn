@@ -47,20 +47,6 @@ shadow_enabled = true
 [node name="Suelo" parent="." unique_id=366763795 instance=ExtResource("1_6v1lc")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -48)
 
-[node name="Player" parent="." unique_id=651563679 instance=ExtResource("2_014jt")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.357, 0)
-
-[node name="Camera3D" type="Camera3D" parent="Player" unique_id=453322147]
-transform = Transform3D(1, 0, 0, 0, 0.9396927, 0.34202012, 0, -0.34202012, 0.9396927, 0, 1.7116235, 1.9075942)
-
-[node name="AreaChoque" type="Area3D" parent="Player" unique_id=102912989]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.088624)
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Player/AreaChoque" unique_id=693408913]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.04)
-shape = SubResource("CapsuleShape3D_twyqu")
-debug_color = Color(0.96456236, 1.1551381e-06, 0.4891029, 1)
-
 [node name="GridMap" type="GridMap" parent="." unique_id=154159555]
 mesh_library = ExtResource("2_n4pj7")
 cell_size = Vector3(1, 1, 1)
@@ -76,5 +62,19 @@ script = ExtResource("10_ufn43")
 [node name="EndgameNiveles" parent="." unique_id=1558027004 instance=ExtResource("8_4pvja")]
 
 [node name="Control" parent="." unique_id=1369788868 instance=ExtResource("12_hwrv0")]
+
+[node name="Player" parent="." unique_id=651563679 instance=ExtResource("2_014jt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.357, 0)
+
+[node name="Camera3D" type="Camera3D" parent="Player" unique_id=453322147]
+transform = Transform3D(1, 0, 0, 0, 0.9396927, 0.34202012, 0, -0.34202012, 0.9396927, 0, 1.7116235, 1.9075942)
+
+[node name="AreaChoque" type="Area3D" parent="Player" unique_id=102912989]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.088624)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Player/AreaChoque" unique_id=693408913]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.04)
+shape = SubResource("CapsuleShape3D_twyqu")
+debug_color = Color(0.96456236, 1.1551381e-06, 0.4891029, 1)
 
 [connection signal="body_entered" from="Player/AreaChoque" to="." method="_on_area_choque_body_entered"]

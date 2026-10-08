@@ -9,6 +9,9 @@
 [sub_resource type="BoxShape3D" id="BoxShape3D_g4v7s"]
 size = Vector3(24.834229, 1.1157837, 99.198425)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_adwh3"]
+size = Vector3(12.210453, 9.70652, 1)
+
 [node name="SeccionNivelDos" type="Node3D" unique_id=1946029589]
 script = ExtResource("1_adwh3")
 obstaculo_pared = ExtResource("2_io78s")
@@ -55,4 +58,24 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -272.20935)
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -546.3216)
 
+[node name="CheckPoint1NivelDosSeccion1" type="Area3D" parent="." unique_id=2008757363]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.1642814, 2.5244868)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CheckPoint1NivelDosSeccion1" unique_id=1190870663]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.118019104, 1.3413668, 0)
+shape = SubResource("BoxShape3D_adwh3")
+debug_color = Color(0.8117647, 0.3019608, 0, 1)
+
+[node name="CheckPoint2NivelDosSeccion" type="Area3D" parent="." unique_id=2146542380]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.1642814, -265.7416)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CheckPoint2NivelDosSeccion" unique_id=12898354]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.008890152, 3.1889343, 0)
+shape = SubResource("BoxShape3D_adwh3")
+debug_color = Color(0.8117647, 0.3019608, 0, 1)
+
 [connection signal="body_entered" from="AreaCaidaNivel" to="." method="_on_area_caida_nivel_body_entered"]
+[connection signal="body_entered" from="CheckPoint1NivelDosSeccion1" to="." method="_on_check_point_1_nivel_dos_seccion_1_body_entered"]
+[connection signal="body_entered" from="CheckPoint2NivelDosSeccion" to="." method="_on_check_point_2_nivel_dos_seccion_body_entered"]

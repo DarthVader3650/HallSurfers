@@ -133,6 +133,17 @@ layout_mode = 2
 size_flags_horizontal = 4
 theme_override_constants/separation = 6
 
+[node name="VolverCheckpoint" type="Button" parent="Control/MarginContainer/VBoxContainer/VBoxContainer" unique_id=1167283625]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_xucee")
+theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("StyleBoxFlat_yldbp")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_i32bv")
+theme_override_styles/hover = SubResource("StyleBoxFlat_st13k")
+theme_override_styles/focus = SubResource("StyleBoxFlat_st13k")
+text = "Volver a un checkpoint"
+
 [node name="ReiniciarNivel" type="Button" parent="Control/MarginContainer/VBoxContainer/VBoxContainer" unique_id=953280842]
 unique_name_in_owner = true
 layout_mode = 2
@@ -205,6 +216,7 @@ grow_horizontal = 0
 grow_vertical = 0
 theme_override_styles/panel = SubResource("StyleBoxFlat_r3kgr")
 
+[connection signal="pressed" from="Control/MarginContainer/VBoxContainer/VBoxContainer/VolverCheckpoint" to="." method="_on_volver_checkpoint_pressed"]
 [connection signal="pressed" from="Control/MarginContainer/VBoxContainer/VBoxContainer/ReiniciarNivel" to="." method="_on_reiniciar_nivel_pressed"]
 [connection signal="pressed" from="Control/MarginContainer/VBoxContainer/VBoxContainer/Estadísticas" to="." method="_on_estadísticas_pressed"]
 [connection signal="pressed" from="Control/MarginContainer/VBoxContainer/VBoxContainer/VolverNivel" to="." method="_on_volver_nivel_pressed"]

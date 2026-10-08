@@ -49,6 +49,8 @@ func posiciones_libres_suelo(inicio: int, fin: int, nivel_suelo: int) -> Array[V
 func _on_primer_area_body_entered(body: Node3D) -> void:
 	if body is CharacterBody3D:
 		tren_3d.engine_force = 200
+	elif body is VehicleBody3D:
+		body.queue_free()
 
 func _on_segunda_area_body_entered(body: Node3D) -> void:
 	if body is CharacterBody3D:
@@ -67,3 +69,7 @@ func _on_fall_zone_body_entered(body: Node3D) -> void:
 		GlobalSignal.nivel_fallido.emit()
 	elif body is VehicleBody3D:
 		body.queue_free()
+
+func _on_check_point_1_nivel_uno_seccion_dos_body_entered(body: Node3D) -> void:
+	if body is CharacterBody3D:
+		GlobalSignal.llego_a_checkpoint.emit()

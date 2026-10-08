@@ -60,3 +60,11 @@ func _on_area_caida_nivel_body_entered(body: Node3D) -> void:
 	if body is CharacterBody3D:
 		GlobalSignal.nivel_fallido.emit()
 		print("Fin del juego")
+
+func _on_check_point_1_nivel_dos_seccion_1_body_entered(body: Node3D) -> void:
+	if body is CharacterBody3D:
+		GlobalSignal.llego_a_checkpoint.emit()
+
+func _on_check_point_2_nivel_dos_seccion_body_entered(body: Node3D) -> void:
+	if body is CharacterBody3D:
+		GlobalSignal.llego_a_checkpoint.emit()

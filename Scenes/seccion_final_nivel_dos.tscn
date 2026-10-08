@@ -24,6 +24,9 @@ size = Vector3(41.200275, 1, 323.49515)
 [sub_resource type="BoxMesh" id="BoxMesh_g4v7s"]
 size = Vector3(7.5569153, 1, 1)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_0mymv"]
+size = Vector3(10.591858, 8.391731, 1)
+
 [node name="Seccion_nivel_dos" type="Node3D" unique_id=156949328]
 script = ExtResource("1_kuqv0")
 obstaculos_suelo_3 = ExtResource("2_4pfo8")
@@ -202,7 +205,7 @@ transform = Transform3D(0.9323238, 0, 0.36162457, 0, 1, 0, -0.36162457, 0, 0.932
 mesh = ExtResource("12_4hjo6")
 
 [node name="Sign2" type="MeshInstance3D" parent="." unique_id=1425852408]
-transform = Transform3D(0.8161376, 0, -0.5778576, 0, 1, 0, 0.5778576, 0, 0.8161376, 5.420463, 0.50675, 2.7666726)
+transform = Transform3D(0.8161376, 0, -0.5778576, 0, 1, 0, 0.5778576, 0, 0.8161376, 5.420463, 0.50675, 2.1620474)
 mesh = ExtResource("12_4hjo6")
 
 [node name="FlagCBlue" type="MeshInstance3D" parent="." unique_id=1108570942]
@@ -228,7 +231,27 @@ text = "¡Escoge tu camino!"
 font = ExtResource("14_gsq4x")
 font_size = 60
 
+[node name="CheckPoint1NivelDos" type="Area3D" parent="." unique_id=1256976439]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0321157, 2.5244868)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CheckPoint1NivelDos" unique_id=2113331098]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.013580322, 2.53154, 0)
+shape = SubResource("BoxShape3D_0mymv")
+debug_color = Color(0.8117647, 0.3019608, 0, 1)
+
+[node name="CheckPoint2NivelDos2" type="Area3D" parent="." unique_id=858593286]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.0337715, -232.00679)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CheckPoint2NivelDos2" unique_id=795852490]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.013580322, 3.6846657, 0)
+shape = SubResource("BoxShape3D_0mymv")
+debug_color = Color(0.8117647, 0.3019608, 0, 1)
+
 [connection signal="body_entered" from="Suelo3/SignageFinishWide2/AreaMeta" to="." method="_on_area_meta_body_entered"]
 [connection signal="body_entered" from="Suelo4/SignageFinishWide2/AreaMeta" to="." method="_on_area_meta_body_entered"]
 [connection signal="body_entered" from="Suelo5/SignageFinishWide2/AreaMeta" to="." method="_on_area_meta_body_entered"]
 [connection signal="body_entered" from="AreaCaída" to="." method="_on_area_caída_body_entered"]
+[connection signal="body_entered" from="CheckPoint1NivelDos" to="." method="_on_check_point_1_nivel_dos_body_entered"]
+[connection signal="body_entered" from="CheckPoint2NivelDos2" to="." method="_on_check_point_2_nivel_dos_2_body_entered"]

@@ -11,18 +11,29 @@ extends CanvasLayer
 var game_time: float = 0.0
 var game_start: bool = false
 var user: Game.UserData = Game.get_current_user()
+var puntuacion_actual: int
+var actualizar_valores: bool
+var valor_a_restar: int
 
 func _ready() -> void:
+	actualizar_valores = false
+	valor_a_restar = 0
 	GlobalSignal.warning_brazo.connect(mostrar_advertencia.bind(warning))
 	GlobalSignal.warning_codo.connect(mostrar_advertencia.bind(warning_2))
+	GlobalSignal.reiniciar_en_checkpoint.connect(actualizar_valores_hud)
+	# Revisar si mejor crear una nueva señal que emita el valor de la posicion.
 	await get_tree().create_timer(3.9).timeout
 	game_start = true
 
 func _physics_process(delta: float) -> void:
 	if game_start:
+		if actualizar_valores:
+			puntuacion_actual = player.monedas_recolectadas*10 + (-int(player.position.z))*10 - valor_a_restar
+		else:
+			puntuacion_actual = player.monedas_recolectadas*10 + (-int(player.position.z))*10
 		monedas_partida.text = "Monedas: " + str(player.monedas_recolectadas)
 		distancia_partida.text = "Distancia: " + str(-int(player.position.z)) + " m"
-		puntuacion_partida.text = "Puntuación: " + str(player.monedas_recolectadas*10 + (-int(player.position.z))*10)
+		puntuacion_partida.text = "Puntuación: " + str(puntuacion_actual)
 		game_time += delta
 		tiempo_partida.text = "Tiempo: " + str(int(game_time)) + " s"
 
@@ -42,4 +53,7 @@ func mostrar_advertencia(imagen: TextureRect) -> void:
 	tween_2.tween_property(imagen, "modulate:a", 0.0, 0.5)\
 			.set_ease(Tween.EASE_OUT)\
 			.set_trans(Tween.TRANS_QUINT)
-	
+
+func actualizar_valores_hud(posicion_player_z: float) -> void:
+	actualizar_valores = true
+	valor_a_restar = (-int(posicion_player_z))*10

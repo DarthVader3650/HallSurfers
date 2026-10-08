@@ -45,3 +45,7 @@ func _on_area_3d_body_entered(body: Node3D) -> void:
 		tren_3d_3.ENGINE_POWER = 200
 		tren_3d_4.ENGINE_POWER = 200
 		tren_3d_5.ENGINE_POWER = 200
+
+func _on_check_point_1_nivel_uno_body_entered(body: Node3D) -> void:
+	if body is CharacterBody3D:
+		GlobalSignal.llego_a_checkpoint.emit()

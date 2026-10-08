@@ -1,6 +1,7 @@
 extends CanvasLayer
 
 @onready var control: Control = $Control
+@onready var volver_checkpoint: Button = %VolverCheckpoint
 @onready var reiniciar_nivel: Button = %ReiniciarNivel
 @onready var volver_nivel: Button = %VolverNivel
 @onready var titulo_endgame: Label = %TituloEndgame
@@ -68,7 +69,7 @@ func toggle_pause() -> void:
 			.set_ease(Tween.EASE_OUT)\
 			.set_trans(Tween.TRANS_QUINT)
 	await tween.finished
-	reiniciar_nivel.grab_focus()
+	volver_checkpoint.grab_focus()
 	#print("Reintentos hasta pasar el nivel: " + str(Game.reintentos_jugador))
 	print("Saltos totales: ", player.saltos)
 	print("Dashes totales: ", player.esquives)
@@ -94,3 +95,16 @@ func _on_estadísticas_pressed() -> void:
 	pause_menu.set_process_input(true)
 	get_tree().paused = false
 	get_tree().change_scene_to_file("res://UI/graficos_estadisticas.tscn")
+
+func _on_volver_checkpoint_pressed() -> void:
+	player.position = Game.posicion_checkpoint
+	player.monedas_recolectadas = 0
+	GlobalSignal.reiniciar_en_checkpoint.emit(player.position.z)
+	var tween = create_tween()
+	tween.tween_property(control, "modulate:a", 0.0, 2.0)\
+			.set_ease(Tween.EASE_OUT)\
+			.set_trans(Tween.TRANS_QUINT)
+	await tween.finished
+	visible = false
+	pause_menu.set_process_input(true)
+	get_tree().paused = false
