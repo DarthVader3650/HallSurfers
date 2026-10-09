@@ -3,6 +3,7 @@
 [ext_resource type="FontFile" uid="uid://deab1evts1e1a" path="res://Fonts/Space_Grotesk_font/static/SpaceGrotesk-Bold.ttf" id="1_ac6at"]
 [ext_resource type="Texture2D" uid="uid://0wo1ksk4dxpy" path="res://Iconos/advertencia_brazo.png" id="2_3fbyu"]
 [ext_resource type="Texture2D" uid="uid://cf35jfufadgbi" path="res://Iconos/Advertencia rotación codo_2.png" id="2_g8g8r"]
+[ext_resource type="Texture2D" uid="uid://dyglpuyyva828" path="res://Iconos/checkpoint_flag_1.png" id="3_41ovj"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3fbyu"]
 content_margin_left = 15.0
@@ -144,6 +145,18 @@ expand_mode = 5
 stretch_mode = 3
 
 [node name="Control" type="Control" parent="MarginContainer/HBoxContainer" unique_id=1505754632]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="CheckpointFlag" type="TextureRect" parent="MarginContainer/HBoxContainer" unique_id=739764380]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0)
+custom_maximum_size = Vector2(80, 80)
+layout_mode = 2
+texture = ExtResource("3_41ovj")
+expand_mode = 3
+
+[node name="Control2" type="Control" parent="MarginContainer/HBoxContainer" unique_id=1855354333]
 layout_mode = 2
 size_flags_horizontal = 3
 

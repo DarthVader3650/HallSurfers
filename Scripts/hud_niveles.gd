@@ -7,6 +7,7 @@ extends CanvasLayer
 @onready var player: CharacterBody3D = $"../Player"
 @onready var warning: TextureRect = %Warning
 @onready var warning_2: TextureRect = %Warning_2
+@onready var checkpoint_flag: TextureRect = %CheckpointFlag
 
 var game_time: float = 0.0
 var game_start: bool = false
@@ -20,8 +21,8 @@ func _ready() -> void:
 	valor_a_restar = 0
 	GlobalSignal.warning_brazo.connect(mostrar_advertencia.bind(warning))
 	GlobalSignal.warning_codo.connect(mostrar_advertencia.bind(warning_2))
-	GlobalSignal.reiniciar_en_checkpoint.connect(actualizar_valores_hud)
-	# Revisar si mejor crear una nueva señal que emita el valor de la posicion.
+	GlobalSignal.reiniciar_valores_hud.connect(actualizar_valores_hud)
+	GlobalSignal.llego_a_checkpoint.connect(mostrar_flag)
 	await get_tree().create_timer(3.9).timeout
 	game_start = true
 
@@ -56,4 +57,19 @@ func mostrar_advertencia(imagen: TextureRect) -> void:
 
 func actualizar_valores_hud(posicion_player_z: float) -> void:
 	actualizar_valores = true
-	valor_a_restar = (-int(posicion_player_z))*10
+	valor_a_restar = clamp(valor_a_restar, (-int(Game.posicion_checkpoint.z))*10, (-int(player.position.z))*10 - (-int(Game.posicion_checkpoint.z))*10)
+
+func mostrar_flag() -> void:
+	var tween = create_tween()
+	tween.tween_property(checkpoint_flag, "modulate:a", 1.0, 0.5)\
+			.set_ease(Tween.EASE_OUT)\
+			.set_trans(Tween.TRANS_QUINT)
+	tween.set_loops()
+	tween.tween_property(checkpoint_flag, "scale", Vector2(1.5, 1.5), 1.0).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUINT)
+	tween.tween_property(checkpoint_flag, "scale", Vector2(1.0, 1.0), 1.0).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUINT)
+	await get_tree().create_timer(5.5).timeout
+	tween.kill()
+	var tween_2 = create_tween()
+	tween_2.tween_property(checkpoint_flag, "modulate:a", 0.0, 0.5)\
+			.set_ease(Tween.EASE_OUT)\
+			.set_trans(Tween.TRANS_QUINT)

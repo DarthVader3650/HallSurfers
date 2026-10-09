@@ -18,6 +18,7 @@ var arreglo_de_grados: Array = []
 var arreglo_de_rotaciones: Array = []
 var nivel_escogido: int
 var posicion_checkpoint: Vector3
+var cantidad_de_choques: int
 const DESAFIO_DIAMANTE = preload("uid://cksmcctf3418l")
 const ICON = preload("uid://bh1byf0odu58h")
 

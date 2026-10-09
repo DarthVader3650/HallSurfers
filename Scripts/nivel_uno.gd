@@ -27,6 +27,7 @@ var cantidad_secciones: int = 0
 var fin_del_nivel: bool = false
 
 func _ready() -> void:
+	Game.cantidad_de_choques = 0
 	Game.posicion_checkpoint = Vector3(0.0, 1.35, 0.0)
 	Game.arreglo_de_grados.assign([])
 	Game.arreglo_de_rotaciones.assign([])
@@ -35,7 +36,6 @@ func _ready() -> void:
 	GlobalSignal.nivel_completado.connect(recibir_nivel_completado)
 	GlobalSignal.nivel_fallido.connect(recibir_nivel_fallido)
 	GlobalSignal.reiniciar_en_checkpoint.connect(activar_fisicas)
-	Game.reintentos_jugador = 1
 	await GlobalSignal.cuenta_regresiva_terminada
 	for i in Game.cantidad_obstaculos:
 		var cell := Vector3i(carriles.pick_random(), 0, randi_range(-5, -70))
@@ -108,10 +108,10 @@ func spawn_monedas() -> void:
 	
 func _on_area_choque_body_entered(body: Node3D) -> void:
 	if body is GridMap or body is VehicleBody3D:
-		cantidad_choques += 1
-		if cantidad_choques == Game.numero_intentos:
+		Game.cantidad_de_choques += 1
+		if Game.cantidad_de_choques == Game.numero_intentos:
 			endgame_niveles.finalizar_partida(true)
-		print(cantidad_choques)
+		print(Game.cantidad_de_choques)
 
 func actualizar_posicion_reinicio() -> void:
 	Game.posicion_checkpoint = player.position

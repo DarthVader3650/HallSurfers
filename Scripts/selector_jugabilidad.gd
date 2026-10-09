@@ -10,6 +10,7 @@ var niveles_presionado: bool = false
 
 func _ready() -> void:
 	Game.nivel_escogido = 0
+	Game.reintentos_jugador = 1
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("volver") and niveles_presionado:

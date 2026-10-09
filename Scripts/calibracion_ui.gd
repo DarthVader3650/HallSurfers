@@ -31,17 +31,11 @@ func _on_comenzar_pressed() -> void:
 	if not GestorControles.checkeo_y_calibracion():
 		return
 	
-	var posicion_inicial = consejo.position
-	var posicion_visible = Vector2(posicion_inicial.x + 100.0, posicion_inicial.y)
 	var posicion_inicial_contador = contador.position
 	var posicion_visible_contador = Vector2(posicion_inicial_contador.x, posicion_inicial_contador.y + 50.0)
 	
 	var tween = create_tween()
-	tween.set_parallel(true)
 	tween.tween_property(consejo, "modulate:a", 1.0, 1.5)\
-			.set_ease(Tween.EASE_OUT)\
-			.set_trans(Tween.TRANS_QUINT)
-	tween.tween_property(consejo, "position", posicion_visible, 2.0)\
 			.set_ease(Tween.EASE_OUT)\
 			.set_trans(Tween.TRANS_QUINT)
 	

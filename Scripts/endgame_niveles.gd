@@ -21,8 +21,12 @@ const DESAFIO_TODOS_NIVELES = preload("uid://y14mj1xj2s8j")
 const DESAFIO_100_PUNTOS = preload("uid://dlkd4j8kbydof")
 
 var perdio_jugador: bool
+var actualizar_puntuacion: bool
+var valor_a_restar: int
 
 func _ready() -> void:
+	actualizar_puntuacion = false
+	valor_a_restar = 0
 	hide()
 
 func sumar_arreglo(arreglo: Array) -> float:
@@ -42,8 +46,13 @@ func finalizar_partida(es_derrota: bool = false) -> void:
 
 func toggle_pause() -> void:
 	var user: Game.UserData = Game.get_current_user()
-	var puntuacion_obtenida: int = player.monedas_recolectadas*10 + (-int(player.position.z))*10
+	var puntuacion_obtenida: int
 	
+	if actualizar_puntuacion:
+		puntuacion_obtenida = player.monedas_recolectadas*10 + (-int(player.position.z))*10 - valor_a_restar
+	else:
+		puntuacion_obtenida = player.monedas_recolectadas*10 + (-int(player.position.z))*10
+		
 	if not perdio_jugador:
 		monedas_obtenidas.text = "Monedas obtenidas: " + str(player.monedas_recolectadas)
 		user.add_progreso(DESAFIO_PUNTAJE.id, puntuacion_obtenida, DESAFIO_PUNTAJE.max_valor)
@@ -62,6 +71,10 @@ func toggle_pause() -> void:
 		monedas_obtenidas.text = "Monedas obtenidas: " + str(monedas_recolectadas_juego_fallido)
 	intentos_realizados.text = "Intentos realizados: " + str(Game.reintentos_jugador)
 	user.partidas_totales += 1
+	if Game.cantidad_de_choques == Game.numero_intentos:
+		print("No se puede volver a un checkpoint, lo siento")
+		volver_checkpoint.visible = false
+		volver_checkpoint.disabled = true
 	get_tree().paused = true
 	visible = true
 	var tween = create_tween()
@@ -71,6 +84,7 @@ func toggle_pause() -> void:
 	await tween.finished
 	volver_checkpoint.grab_focus()
 	#print("Reintentos hasta pasar el nivel: " + str(Game.reintentos_jugador))
+	print("Puntuación obtenida en este recorrido: ", puntuacion_obtenida)
 	print("Saltos totales: ", player.saltos)
 	print("Dashes totales: ", player.esquives)
 	var suma_grados = sumar_arreglo(player.grados_totales_obtenidos)
@@ -82,6 +96,7 @@ func toggle_pause() -> void:
 	print("Partidas hasta ahora: ", user.partidas_totales)
 
 func _on_reiniciar_nivel_pressed() -> void:
+	Game.reintentos_jugador += 1
 	pause_menu.set_process_input(true)
 	get_tree().paused = false
 	get_tree().reload_current_scene()
@@ -97,14 +112,30 @@ func _on_estadísticas_pressed() -> void:
 	get_tree().change_scene_to_file("res://UI/graficos_estadisticas.tscn")
 
 func _on_volver_checkpoint_pressed() -> void:
-	player.position = Game.posicion_checkpoint
+	print("Puntuación en ese punto: ", (-int(player.position.z))*10)
+	print("Puntuación del checkpoint en ese punto: ", (-int(Game.posicion_checkpoint.z))*10)
+	print("Puntuación que se restará: ", clamp(valor_a_restar, (-int(Game.posicion_checkpoint.z))*10, (-int(player.position.z))*10 - (-int(Game.posicion_checkpoint.z))*10))
+	
+	actualizar_puntuacion = true
+	valor_a_restar = clamp(valor_a_restar, (-int(Game.posicion_checkpoint.z))*10, (-int(player.position.z))*10 - (-int(Game.posicion_checkpoint.z))*10)
+	Game.reintentos_jugador += 1
+	#player.position = Game.posicion_checkpoint
 	player.monedas_recolectadas = 0
-	GlobalSignal.reiniciar_en_checkpoint.emit(player.position.z)
+	GlobalSignal.reiniciar_en_checkpoint.emit()
+	GlobalSignal.reiniciar_valores_hud.emit(player.position.z)
+	
 	var tween = create_tween()
+	tween.set_parallel(true)
 	tween.tween_property(control, "modulate:a", 0.0, 2.0)\
 			.set_ease(Tween.EASE_OUT)\
 			.set_trans(Tween.TRANS_QUINT)
+	tween.tween_property(player, "position", Game.posicion_checkpoint, 2.0)\
+			.set_ease(Tween.EASE_OUT)\
+			.set_trans(Tween.TRANS_QUINT)
+	player.position = Game.posicion_checkpoint
+	player.position.z += 4
 	await tween.finished
+	
 	visible = false
 	pause_menu.set_process_input(true)
 	get_tree().paused = false

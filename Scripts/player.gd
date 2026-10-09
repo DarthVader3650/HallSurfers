@@ -52,6 +52,8 @@ var tiempo_sin_avanzar: float = 0.0
 
 var puede_moverse: bool = false
 
+var se_actualizo_posicion: bool = false
+
 func _ready() -> void:
 	advertencias_brazo = 0
 	advertencias_codo = 0
@@ -62,6 +64,8 @@ func _ready() -> void:
 	if grid_map:
 		ultimo_z_limpiado = grid_map.local_to_map(global_position).z
 	GlobalSignal.cuenta_regresiva_terminada.connect(func(): puede_moverse = true)
+	GlobalSignal.reiniciar_en_checkpoint.connect(actualizar_posicion)
+	#GlobalSignal.llego_a_checkpoint.connect(limpiar_bloques_pasados)
 
 func _process(delta):
 	if not puede_moverse:
@@ -164,7 +168,11 @@ func _process(delta):
 			tiempo_transcurrido_para_obtencion_rotacion = 0
 		
 		carril_jugador = clamp(carril_jugador, 0, Game.carriles_juego.size() - 1)
-		position.x = move_toward(position.x, Game.carriles_juego[carril_jugador], dash_speed * delta)
+		if se_actualizo_posicion:
+			position.x = Game.posicion_checkpoint.x
+			se_actualizo_posicion = false
+		else:
+			position.x = move_toward(position.x, Game.carriles_juego[carril_jugador], dash_speed * delta)
 		
 		var distancia_recorrida = global_position.distance_to(posicion_antigua)
 		if distancia_recorrida < umbral_atasco:
@@ -190,3 +198,6 @@ func limpiar_bloques_pasados() -> void:
 			grid_map.set_cell_item(celda, -1)
 			
 		ultimo_z_limpiado = celda_actual_z
+
+func actualizar_posicion() -> void:
+	se_actualizo_posicion = true
