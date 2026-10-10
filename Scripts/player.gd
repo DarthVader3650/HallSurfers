@@ -65,7 +65,7 @@ func _ready() -> void:
 		ultimo_z_limpiado = grid_map.local_to_map(global_position).z
 	GlobalSignal.cuenta_regresiva_terminada.connect(func(): puede_moverse = true)
 	GlobalSignal.reiniciar_en_checkpoint.connect(actualizar_posicion)
-	#GlobalSignal.llego_a_checkpoint.connect(limpiar_bloques_pasados)
+	GlobalSignal.llego_a_checkpoint.connect(limpiar_bloques_hasta_checkpoint)
 
 func _process(delta):
 	if not puede_moverse:
@@ -167,12 +167,15 @@ func _process(delta):
 			rotaciones_totales_obtenidas.append(snapped(rotacion_obtenida, 0.01))
 			tiempo_transcurrido_para_obtencion_rotacion = 0
 		
-		carril_jugador = clamp(carril_jugador, 0, Game.carriles_juego.size() - 1)
 		if se_actualizo_posicion:
-			position.x = Game.posicion_checkpoint.x
+			if int(position.x) == 0:
+				carril_jugador = clamp(1, 0, Game.carriles_juego.size() - 1)
+			else:
+				carril_jugador = clamp(int(position.x), 0, Game.carriles_juego.size() - 1)
 			se_actualizo_posicion = false
 		else:
-			position.x = move_toward(position.x, Game.carriles_juego[carril_jugador], dash_speed * delta)
+			carril_jugador = clamp(carril_jugador, 0, Game.carriles_juego.size() - 1)
+		position.x = move_toward(position.x, Game.carriles_juego[carril_jugador], dash_speed * delta)
 		
 		var distancia_recorrida = global_position.distance_to(posicion_antigua)
 		if distancia_recorrida < umbral_atasco:
@@ -182,8 +185,6 @@ func _process(delta):
 		if tiempo_sin_avanzar >= tiempo_maximo_atascado:
 			GlobalSignal.nivel_fallido.emit()
 		posicion_antigua = global_position
-		
-		limpiar_bloques_pasados()
 
 func limpiar_bloques_pasados() -> void:
 	if not grid_map:
@@ -201,3 +202,12 @@ func limpiar_bloques_pasados() -> void:
 
 func actualizar_posicion() -> void:
 	se_actualizo_posicion = true
+
+func limpiar_bloques_hasta_checkpoint() -> void:
+	if not grid_map:
+		return
+	await get_tree().process_frame
+	var z_checkpoint: int = grid_map.local_to_map(Game.posicion_checkpoint).z - 10
+	for celda in grid_map.get_used_cells():
+		if celda.z > z_checkpoint:
+			grid_map.set_cell_item(celda, -1)

@@ -11,15 +11,27 @@ extends Node3D
 @onready var tren_3d_4: VehicleBody3D = $Tren3D4
 @onready var tren_3d_5: VehicleBody3D = $Tren3D5
 
+var tren_3d_original_position
+var tren_3d2_original_position
+var tren_3d3_original_position
+var tren_3d4_original_position
+var tren_3d5_original_position
+
 var posicion_partida: int
 var posicion_fin: int
 var carriles: Array[int] = [-3, 0, 3]
 
 func _ready() -> void:
+	tren_3d_original_position = tren_3d.position
+	tren_3d2_original_position = tren_3d_2.position
+	tren_3d3_original_position = tren_3d_3.position
+	tren_3d4_original_position = tren_3d_4.position
+	tren_3d5_original_position = tren_3d_5.position
 	posicion_partida = int(inicio_suelo.position.z)
 	posicion_fin = int(fin_suelo.position.z)
 	var espacios_libres = posiciones_libres_suelo(posicion_partida, posicion_fin, 1)
 	spawn_monedas(espacios_libres)
+	GlobalSignal.reiniciar_en_checkpoint.connect(resetear_autos)
 	#print(posiciones_libres_suelo(posicion_partida, posicion_fin, 1))
 	#print(posiciones_libres_suelo(posicion_partida, posicion_fin, 5))
 
@@ -49,3 +61,15 @@ func _on_area_3d_body_entered(body: Node3D) -> void:
 func _on_check_point_1_nivel_uno_body_entered(body: Node3D) -> void:
 	if body is CharacterBody3D:
 		GlobalSignal.llego_a_checkpoint.emit()
+
+func resetear_autos() -> void:
+	actualizar_auto(tren_3d, tren_3d_original_position)
+	actualizar_auto(tren_3d_2, tren_3d2_original_position)
+	actualizar_auto(tren_3d_3, tren_3d3_original_position)
+	actualizar_auto(tren_3d_4, tren_3d4_original_position)
+	actualizar_auto(tren_3d_5, tren_3d5_original_position)
+
+func actualizar_auto(auto: VehicleBody3D, auto_original_position: Vector3) -> void:
+	auto.ENGINE_POWER = 0
+	auto.position = auto_original_position
+	auto.rotation = Vector3(0,0,0)

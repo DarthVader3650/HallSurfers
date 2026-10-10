@@ -13,6 +13,12 @@ extends Node3D
 @onready var seccion_intermedia_1: Marker3D = %SeccionIntermedia1
 @onready var seccion_intermedia_2: Marker3D = %SeccionIntermedia2
 
+var tren_3d_original_position
+var tren_3d2_original_position
+var tren_3d3_original_position
+var tren_3d4_original_position
+var tren_3d5_original_position
+
 var posicion_partida: int
 var posicion_fin: int
 var inicio_seccion_altura: int
@@ -20,6 +26,11 @@ var fin_seccion_altura: int
 var carriles: Array[int] = [-3, 0, 3]
 
 func _ready() -> void:
+	tren_3d_original_position = tren_3d.position
+	tren_3d2_original_position = tren_3d_2.position
+	tren_3d3_original_position = tren_3d_3.position
+	tren_3d4_original_position = tren_3d_4.position
+	tren_3d5_original_position = tren_3d_5.position
 	posicion_partida = int(inicio_seccion.position.z)
 	posicion_fin = int(fin_seccion.position.z)
 	inicio_seccion_altura = int(seccion_intermedia_1.position.z)
@@ -27,6 +38,7 @@ func _ready() -> void:
 	var espacios_libres_1 = posiciones_libres_suelo(posicion_partida, inicio_seccion_altura, 1)
 	var espacios_libres_2 = posiciones_libres_suelo(fin_seccion_altura, posicion_fin, 1)
 	var espacios_libres_3 = posiciones_libres_suelo(inicio_seccion_altura, fin_seccion_altura, 7)
+	GlobalSignal.reiniciar_en_checkpoint.connect(resetear_autos)
 	spawn_monedas(espacios_libres_1)
 	spawn_monedas(espacios_libres_2)
 	spawn_monedas(espacios_libres_3)
@@ -50,7 +62,7 @@ func _on_primer_area_body_entered(body: Node3D) -> void:
 	if body is CharacterBody3D:
 		tren_3d.engine_force = 200
 	elif body is VehicleBody3D:
-		body.queue_free()
+		body.engine_force = 0
 
 func _on_segunda_area_body_entered(body: Node3D) -> void:
 	if body is CharacterBody3D:
@@ -68,8 +80,21 @@ func _on_fall_zone_body_entered(body: Node3D) -> void:
 	if body is CharacterBody3D:
 		GlobalSignal.nivel_fallido.emit()
 	elif body is VehicleBody3D:
-		body.queue_free()
+		#body.queue_free()
+		pass
 
 func _on_check_point_1_nivel_uno_seccion_dos_body_entered(body: Node3D) -> void:
 	if body is CharacterBody3D:
 		GlobalSignal.llego_a_checkpoint.emit()
+
+func resetear_autos() -> void:
+	actualizar_auto(tren_3d, tren_3d_original_position)
+	actualizar_auto(tren_3d_2, tren_3d2_original_position)
+	actualizar_auto(tren_3d_3, tren_3d3_original_position)
+	actualizar_auto(tren_3d_4, tren_3d4_original_position)
+	actualizar_auto(tren_3d_5, tren_3d5_original_position)
+
+func actualizar_auto(auto: VehicleBody3D, auto_original_position: Vector3) -> void:
+	auto.position = auto_original_position
+	auto.engine_force = 0
+	auto.rotation = Vector3(0,0,0)

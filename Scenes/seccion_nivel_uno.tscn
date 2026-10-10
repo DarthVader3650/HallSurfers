@@ -11,7 +11,7 @@
 size = Vector3(9.673889, 10.599129, 1)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_6a2ww"]
-size = Vector3(12.4408, 6.6092854, 1)
+size = Vector3(12.4408, 6.6092854, 0.083740234)
 
 [node name="SeccionNivelUno" type="Node3D" unique_id=925609246]
 script = ExtResource("1_c0bpi")
@@ -71,10 +71,10 @@ shape = SubResource("BoxShape3D_g4v7s")
 
 [node name="CheckPoint1NivelUno" type="Area3D" parent="." unique_id=1860677387]
 unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0321157, 2.5244868)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0321157, 6.585416)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="CheckPoint1NivelUno" unique_id=1971272280]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00765419, 2.7838824, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00765419, 2.7838824, 0.45812988)
 shape = SubResource("BoxShape3D_6a2ww")
 debug_color = Color(0.8117647, 0.3019608, 0, 1)
 

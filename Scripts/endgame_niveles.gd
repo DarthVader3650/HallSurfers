@@ -75,6 +75,9 @@ func toggle_pause() -> void:
 		print("No se puede volver a un checkpoint, lo siento")
 		volver_checkpoint.visible = false
 		volver_checkpoint.disabled = true
+		reiniciar_nivel.grab_focus()
+	else:
+		volver_checkpoint.grab_focus()
 	get_tree().paused = true
 	visible = true
 	var tween = create_tween()
@@ -82,7 +85,6 @@ func toggle_pause() -> void:
 			.set_ease(Tween.EASE_OUT)\
 			.set_trans(Tween.TRANS_QUINT)
 	await tween.finished
-	volver_checkpoint.grab_focus()
 	#print("Reintentos hasta pasar el nivel: " + str(Game.reintentos_jugador))
 	print("Puntuación obtenida en este recorrido: ", puntuacion_obtenida)
 	print("Saltos totales: ", player.saltos)
@@ -129,11 +131,10 @@ func _on_volver_checkpoint_pressed() -> void:
 	tween.tween_property(control, "modulate:a", 0.0, 2.0)\
 			.set_ease(Tween.EASE_OUT)\
 			.set_trans(Tween.TRANS_QUINT)
-	tween.tween_property(player, "position", Game.posicion_checkpoint, 2.0)\
+	tween.tween_property(player, "position", Vector3(player.position.x, Game.posicion_checkpoint.y, Game.posicion_checkpoint.z + 1), 2.0)\
 			.set_ease(Tween.EASE_OUT)\
 			.set_trans(Tween.TRANS_QUINT)
-	player.position = Game.posicion_checkpoint
-	player.position.z += 4
+	#player.position = Game.posicion_checkpoint
 	await tween.finished
 	
 	visible = false

@@ -15,6 +15,7 @@ var user: Game.UserData = Game.get_current_user()
 var puntuacion_actual: int
 var actualizar_valores: bool
 var valor_a_restar: int
+var checkpoints_mostrados: Array[int] = []
 
 func _ready() -> void:
 	actualizar_valores = false
@@ -22,7 +23,7 @@ func _ready() -> void:
 	GlobalSignal.warning_brazo.connect(mostrar_advertencia.bind(warning))
 	GlobalSignal.warning_codo.connect(mostrar_advertencia.bind(warning_2))
 	GlobalSignal.reiniciar_valores_hud.connect(actualizar_valores_hud)
-	GlobalSignal.llego_a_checkpoint.connect(mostrar_flag)
+	GlobalSignal.llego_a_checkpoint.connect(mostrar_checkpoints)
 	await get_tree().create_timer(3.9).timeout
 	game_start = true
 
@@ -58,6 +59,17 @@ func mostrar_advertencia(imagen: TextureRect) -> void:
 func actualizar_valores_hud(posicion_player_z: float) -> void:
 	actualizar_valores = true
 	valor_a_restar = clamp(valor_a_restar, (-int(Game.posicion_checkpoint.z))*10, (-int(player.position.z))*10 - (-int(Game.posicion_checkpoint.z))*10)
+
+func mostrar_checkpoints() -> void:
+	await get_tree().process_frame
+	var z_actual: int = int(Game.posicion_checkpoint.z)
+	print("El z_actual: ", z_actual)
+	if z_actual in checkpoints_mostrados:
+		print("Lista de checkpoints en el return: ", checkpoints_mostrados)
+		return
+	checkpoints_mostrados.append(z_actual)
+	mostrar_flag()
+	print("Lista de checkpoints tras mostrar la flag: ", checkpoints_mostrados)
 
 func mostrar_flag() -> void:
 	var tween = create_tween()
