@@ -22,5 +22,6 @@ func _ready() -> void:
 		grab_focus()
 
 func _on_pressed() -> void:
+	Game.mensaje_bienvenida_mostrado = false
 	Game.current_user_id = actual_user_id
 	get_tree().change_scene_to_file("res://UI/main_menu.tscn")

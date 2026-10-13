@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://cwd85288sduql" path="res://Scripts/vista_perfil.gd" id="1_0yhtk"]
 [ext_resource type="Shader" uid="uid://c07dcmaurjfu5" path="res://Material/main_menu.gdshader" id="1_6dpht"]
 [ext_resource type="FontFile" uid="uid://7pbfwphor6x7" path="res://Fonts/Lexend_deca_font/static/LexendDeca-Medium.ttf" id="3_5pwcb"]
+[ext_resource type="Texture2D" uid="uid://escss8x73mbo" path="res://Iconos/iconosHD/Settings 1 2nd 256px.png" id="4_kdrmh"]
 [ext_resource type="Texture2D" uid="uid://b4kqbf60n717m" path="res://Iconos/iconosHD/Crown 2nd 256px.png" id="4_m1f37"]
 [ext_resource type="FontFile" uid="uid://deab1evts1e1a" path="res://Fonts/Space_Grotesk_font/static/SpaceGrotesk-Bold.ttf" id="4_mi14j"]
 [ext_resource type="PackedScene" uid="uid://ckw06x6js1fm0" path="res://UI/barra_controles.tscn" id="5_5pwcb"]
@@ -70,6 +71,23 @@ corner_radius_top_left = 5
 corner_radius_top_right = 5
 corner_radius_bottom_right = 5
 corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_658jc"]
+bg_color = Color(0, 0, 0, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_oefdo"]
+bg_color = Color(0, 0, 0, 0.5921569)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xuxf8"]
+bg_color = Color(0.40691957, 0.52979386, 0.4886126, 0.5372549)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_57qmd"]
 bg_color = Color(0, 0, 0, 0.09803922)
@@ -211,7 +229,12 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 12
 text = "monedas disponibles"
 
-[node name="FechaSesion" type="Label" parent="MainContainer/VBoxContainer/HeaderContainer/HBoxContainer" unique_id=1463143158]
+[node name="VBoxContainer2" type="VBoxContainer" parent="MainContainer/VBoxContainer/HeaderContainer/HBoxContainer" unique_id=1616664736]
+layout_mode = 2
+size_flags_horizontal = 3
+alignment = 1
+
+[node name="FechaSesion" type="Label" parent="MainContainer/VBoxContainer/HeaderContainer/HBoxContainer/VBoxContainer2" unique_id=1463143158]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 10
@@ -222,20 +245,11 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_0mymv")
 text = " Día en sesión: "
 horizontal_alignment = 1
 
-[node name="Sesiones" type="Button" parent="MainContainer/VBoxContainer/HeaderContainer/HBoxContainer/FechaSesion" unique_id=7797538]
+[node name="Sesiones" type="Button" parent="MainContainer/VBoxContainer/HeaderContainer/HBoxContainer/VBoxContainer2" unique_id=7797538]
 unique_name_in_owner = true
-layout_mode = 1
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -88.5
-offset_top = 6.0
-offset_right = 88.5
-offset_bottom = 42.0
-grow_horizontal = 2
-grow_vertical = 0
+custom_minimum_size = Vector2(176, 40)
+layout_mode = 2
+size_flags_horizontal = 8
 theme_override_fonts/font = ExtResource("4_mi14j")
 theme_override_font_sizes/font_size = 20
 theme_override_styles/normal = SubResource("StyleBoxFlat_8cxyx")
@@ -243,6 +257,18 @@ theme_override_styles/pressed = SubResource("StyleBoxFlat_mi14j")
 theme_override_styles/hover = SubResource("StyleBoxFlat_kdrmh")
 theme_override_styles/focus = SubResource("StyleBoxFlat_kdrmh")
 text = "Sesiones Totales"
+
+[node name="ConfigButton" type="Button" parent="MainContainer/VBoxContainer/HeaderContainer/HBoxContainer" unique_id=1504816600]
+unique_name_in_owner = true
+custom_maximum_size = Vector2(120, 120)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/icon_max_width = 70
+theme_override_styles/normal = SubResource("StyleBoxFlat_658jc")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_oefdo")
+theme_override_styles/hover = SubResource("StyleBoxFlat_xuxf8")
+theme_override_styles/focus = SubResource("StyleBoxFlat_xuxf8")
+icon = ExtResource("4_kdrmh")
 
 [node name="BottomContainer" type="MarginContainer" parent="MainContainer/VBoxContainer" unique_id=1521140532]
 layout_mode = 2
@@ -423,4 +449,5 @@ text = "Partidas totales: "
 [node name="Barra_controles" parent="." unique_id=487849450 instance=ExtResource("5_5pwcb")]
 layout_mode = 1
 
-[connection signal="pressed" from="MainContainer/VBoxContainer/HeaderContainer/HBoxContainer/FechaSesion/Sesiones" to="." method="_on_sesiones_pressed"]
+[connection signal="pressed" from="MainContainer/VBoxContainer/HeaderContainer/HBoxContainer/VBoxContainer2/Sesiones" to="." method="_on_sesiones_pressed"]
+[connection signal="pressed" from="MainContainer/VBoxContainer/HeaderContainer/HBoxContainer/ConfigButton" to="." method="_on_config_button_pressed"]

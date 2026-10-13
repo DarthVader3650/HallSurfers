@@ -17,6 +17,7 @@ var user: Game.UserData = Game.get_current_user()
 @onready var intentos_totales: Label = %IntentosTotales
 @onready var fecha_sesion: Label = %FechaSesion
 @onready var sesiones: Button = %Sesiones
+@onready var config_button: Button = %ConfigButton
 const DESAFIO_DIAMANTE = preload("uid://cksmcctf3418l")
 const ICON = preload("uid://bh1byf0odu58h")
 
@@ -41,6 +42,7 @@ func _ready() -> void:
 	banners_bar.value = user.banners_id.size()
 	puntuacion_mas_alta.text += "%d" % user.mejor_puntuacion
 	intentos_totales.text += str(user.partidas_totales)
+	config_button.grab_focus()
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("volver"):
@@ -48,3 +50,6 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _on_sesiones_pressed() -> void:
 	get_tree().change_scene_to_file("res://UI/grafico_sesiones.tscn")
+
+func _on_config_button_pressed() -> void:
+	get_tree().change_scene_to_file("res://UI/cambiar_icono.tscn")

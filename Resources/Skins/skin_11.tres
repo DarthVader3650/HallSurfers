@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="SkinData" format=3 uid="uid://cwqx8isdbyuy6"]
+
+[ext_resource type="Texture2D" uid="uid://cwd8sjgcpkj3a" path="res://Iconos/iconosPerfilTienda/Purple Diamond 1st 256px.png" id="1_lmvyu"]
+[ext_resource type="Script" uid="uid://doub04qcshmek" path="res://Scripts/skin_data.gd" id="1_sdamc"]
+
+[resource]
+script = ExtResource("1_sdamc")
+id = 11
+precio = 5000
+descripcion = "Un diamante morado, si lo deseas deberás gastar un montón."
+icono = ExtResource("1_lmvyu")
+metadata/_custom_type_script = "uid://doub04qcshmek"

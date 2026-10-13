@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="SkinData" format=3 uid="uid://7v3ci3twp5he"]
+
+[ext_resource type="Texture2D" uid="uid://ce82xnb6chu16" path="res://Iconos/iconosPerfilTienda/Crystal Yellow 256px.png" id="1_48vnq"]
+[ext_resource type="Script" uid="uid://doub04qcshmek" path="res://Scripts/skin_data.gd" id="1_pcfly"]
+
+[resource]
+script = ExtResource("1_pcfly")
+id = 8
+precio = 1500
+descripcion = "Un cristal dorado muy premium."
+icono = ExtResource("1_48vnq")
+metadata/_custom_type_script = "uid://doub04qcshmek"

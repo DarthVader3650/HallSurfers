@@ -41,6 +41,7 @@ offset_right = 250.0
 offset_bottom = 300.0
 theme_override_styles/normal = SubResource("StyleBoxFlat_g4v7s")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_57qmd")
+theme_override_styles/hover = SubResource("StyleBoxFlat_yf5fn")
 theme_override_styles/focus = SubResource("StyleBoxFlat_yf5fn")
 script = ExtResource("1_32we5")
 

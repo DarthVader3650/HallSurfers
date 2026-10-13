@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="SkinData" format=3 uid="uid://bgqrhl7whm5nl"]
+
+[ext_resource type="Texture2D" uid="uid://bmhlbymmffb6q" path="res://Iconos/iconosPerfilTienda/Crystal Green 256px.png" id="1_p2m5s"]
+[ext_resource type="Script" uid="uid://doub04qcshmek" path="res://Scripts/skin_data.gd" id="1_qs2y0"]
+
+[resource]
+script = ExtResource("1_qs2y0")
+id = 6
+precio = 1000
+descripcion = "Un cristal verde reluciente."
+icono = ExtResource("1_p2m5s")
+metadata/_custom_type_script = "uid://doub04qcshmek"

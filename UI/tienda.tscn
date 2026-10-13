@@ -8,8 +8,17 @@
 [ext_resource type="Resource" uid="uid://bcwsgproggrig" path="res://Resources/Skins/skin_01.tres" id="5_ud8do"]
 [ext_resource type="Resource" uid="uid://cnikjm77slmfe" path="res://Resources/Skins/skin_02.tres" id="6_e66de"]
 [ext_resource type="Resource" uid="uid://ea1crkm06ioo" path="res://Resources/Skins/skin_03.tres" id="7_1g84r"]
+[ext_resource type="Resource" uid="uid://d330jog53kmnp" path="res://Resources/Skins/skin_04.tres" id="7_i57m0"]
+[ext_resource type="Resource" uid="uid://cix3xtuamsiaj" path="res://Resources/Skins/skin_05.tres" id="8_vl2ue"]
+[ext_resource type="Resource" uid="uid://bgqrhl7whm5nl" path="res://Resources/Skins/skin_06.tres" id="9_0a03p"]
 [ext_resource type="PackedScene" uid="uid://ckw06x6js1fm0" path="res://UI/barra_controles.tscn" id="9_e66de"]
 [ext_resource type="FontFile" uid="uid://8o3atitilpiu" path="res://Fonts/Lexend_deca_font/static/LexendDeca-Bold.ttf" id="10_1g84r"]
+[ext_resource type="Resource" uid="uid://bl7gcrjhcjoi6" path="res://Resources/Skins/skin_07.tres" id="10_utcq7"]
+[ext_resource type="Resource" uid="uid://7v3ci3twp5he" path="res://Resources/Skins/skin_08.tres" id="11_5qbge"]
+[ext_resource type="Resource" uid="uid://bqtw73odr0ox0" path="res://Resources/Skins/skin_09.tres" id="12_w24bv"]
+[ext_resource type="Resource" uid="uid://deesg4s83lw13" path="res://Resources/Skins/skin_10.tres" id="13_rhow4"]
+[ext_resource type="Resource" uid="uid://cwqx8isdbyuy6" path="res://Resources/Skins/skin_11.tres" id="14_yiu85"]
+[ext_resource type="Resource" uid="uid://dpc8n1jdma27c" path="res://Resources/Skins/skin_12.tres" id="15_dhu8a"]
 
 [sub_resource type="Theme" id="Theme_g4v7s"]
 Label/fonts/font = ExtResource("1_mfas7")
@@ -42,6 +51,19 @@ bg_color = Color(0.050980393, 0.050980393, 0.050980393, 0.3529412)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_57qmd"]
 bg_color = Color(0, 0, 0, 0.2627451)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_i57m0"]
+bg_color = Color(0.23657268, 0.4002753, 0.49698937, 1)
+border_width_left = 16
+border_width_top = 16
+border_width_right = 16
+border_width_bottom = 16
+border_color = Color(0.5536792, 0.8432911, 1, 1)
+border_blend = true
 corner_radius_top_left = 16
 corner_radius_top_right = 16
 corner_radius_bottom_right = 16
@@ -83,7 +105,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("2_afyrj")
 tarjetas_tienda = ExtResource("3_xv7ht")
-skins_data = Array[ExtResource("4_ud8do")]([ExtResource("5_ud8do"), ExtResource("6_e66de"), ExtResource("7_1g84r")])
+skins_data = Array[ExtResource("4_ud8do")]([ExtResource("5_ud8do"), ExtResource("6_e66de"), ExtResource("7_1g84r"), ExtResource("7_i57m0"), ExtResource("8_vl2ue"), ExtResource("9_0a03p"), ExtResource("10_utcq7"), ExtResource("11_5qbge"), ExtResource("12_w24bv"), ExtResource("13_rhow4"), ExtResource("14_yiu85"), ExtResource("15_dhu8a")])
 banners_data = Array[ExtResource("4_ud8do")]([ExtResource("5_ud8do")])
 
 [node name="Fondo" type="ColorRect" parent="." unique_id=912148431]
@@ -181,6 +203,8 @@ custom_minimum_size = Vector2(0, 75)
 layout_mode = 2
 theme_override_font_sizes/font_size = 26
 theme_override_styles/normal = SubResource("StyleBoxFlat_57qmd")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_i57m0")
+theme_override_styles/hover = SubResource("StyleBoxFlat_d0u6y")
 theme_override_styles/focus = SubResource("StyleBoxFlat_d0u6y")
 text = "Íconos"
 script = ExtResource("4_8y1kv")
@@ -190,6 +214,8 @@ custom_minimum_size = Vector2(0, 75)
 layout_mode = 2
 theme_override_font_sizes/font_size = 26
 theme_override_styles/normal = SubResource("StyleBoxFlat_57qmd")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_i57m0")
+theme_override_styles/hover = SubResource("StyleBoxFlat_d0u6y")
 theme_override_styles/focus = SubResource("StyleBoxFlat_d0u6y")
 text = "Banners"
 
@@ -198,6 +224,8 @@ custom_minimum_size = Vector2(0, 75)
 layout_mode = 2
 theme_override_font_sizes/font_size = 26
 theme_override_styles/normal = SubResource("StyleBoxFlat_57qmd")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_i57m0")
+theme_override_styles/hover = SubResource("StyleBoxFlat_d0u6y")
 theme_override_styles/focus = SubResource("StyleBoxFlat_d0u6y")
 text = "Otros"
 
@@ -217,6 +245,7 @@ theme_override_constants/margin_bottom = 10
 
 [node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/VBoxContainer/MainContent/MarginContainer2" unique_id=1214712496]
 layout_mode = 2
+follow_focus = true
 
 [node name="SkinsContainer" type="GridContainer" parent="MarginContainer/VBoxContainer/MainContent/MarginContainer2/ScrollContainer" unique_id=1893480372]
 unique_name_in_owner = true
@@ -225,6 +254,7 @@ columns = 4
 
 [node name="ScrollContainer2" type="ScrollContainer" parent="MarginContainer/VBoxContainer/MainContent/MarginContainer2" unique_id=755927351]
 layout_mode = 2
+follow_focus = true
 
 [node name="BannersContainer" type="GridContainer" parent="MarginContainer/VBoxContainer/MainContent/MarginContainer2/ScrollContainer2" unique_id=280988193]
 unique_name_in_owner = true

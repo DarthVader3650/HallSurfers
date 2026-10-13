@@ -1,0 +1,245 @@
+[gd_scene format=3 uid="uid://bvqm54hx2ask1"]
+
+[ext_resource type="Shader" uid="uid://c07dcmaurjfu5" path="res://Material/main_menu.gdshader" id="1_m8pro"]
+[ext_resource type="Script" uid="uid://yc110tspdeo1" path="res://Scripts/cambiar_icono.gd" id="1_w3e40"]
+[ext_resource type="PackedScene" uid="uid://cdppp7mkc6225" path="res://UI/tarjeta_icono_creador_perfil.tscn" id="2_3xfqd"]
+[ext_resource type="Script" uid="uid://doub04qcshmek" path="res://Scripts/skin_data.gd" id="2_ik27w"]
+[ext_resource type="FontFile" uid="uid://7pbfwphor6x7" path="res://Fonts/Lexend_deca_font/static/LexendDeca-Medium.ttf" id="2_w3e40"]
+[ext_resource type="Resource" uid="uid://bcwsgproggrig" path="res://Resources/Skins/skin_01.tres" id="3_rt7dj"]
+[ext_resource type="FontFile" uid="uid://bxv068bdcm8kg" path="res://Fonts/Space_Grotesk_font/static/SpaceGrotesk-Medium.ttf" id="3_y5ck0"]
+[ext_resource type="Resource" uid="uid://cnikjm77slmfe" path="res://Resources/Skins/skin_02.tres" id="4_3xfqd"]
+[ext_resource type="Resource" uid="uid://ea1crkm06ioo" path="res://Resources/Skins/skin_03.tres" id="5_02kfo"]
+[ext_resource type="Resource" uid="uid://d330jog53kmnp" path="res://Resources/Skins/skin_04.tres" id="6_85kbp"]
+[ext_resource type="Resource" uid="uid://cix3xtuamsiaj" path="res://Resources/Skins/skin_05.tres" id="7_8k71r"]
+[ext_resource type="Resource" uid="uid://bgqrhl7whm5nl" path="res://Resources/Skins/skin_06.tres" id="8_pys6u"]
+[ext_resource type="Resource" uid="uid://bl7gcrjhcjoi6" path="res://Resources/Skins/skin_07.tres" id="9_vwlia"]
+[ext_resource type="Resource" uid="uid://7v3ci3twp5he" path="res://Resources/Skins/skin_08.tres" id="10_fgt74"]
+[ext_resource type="Resource" uid="uid://bqtw73odr0ox0" path="res://Resources/Skins/skin_09.tres" id="11_mwy7b"]
+[ext_resource type="Resource" uid="uid://deesg4s83lw13" path="res://Resources/Skins/skin_10.tres" id="12_mldqg"]
+[ext_resource type="Resource" uid="uid://cwqx8isdbyuy6" path="res://Resources/Skins/skin_11.tres" id="13_bt622"]
+[ext_resource type="Resource" uid="uid://dpc8n1jdma27c" path="res://Resources/Skins/skin_12.tres" id="14_vi3et"]
+[ext_resource type="PackedScene" uid="uid://ckw06x6js1fm0" path="res://UI/barra_controles.tscn" id="18_rt7dj"]
+[ext_resource type="FontFile" uid="uid://deab1evts1e1a" path="res://Fonts/Space_Grotesk_font/static/SpaceGrotesk-Bold.ttf" id="20_02kfo"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_44hbh"]
+shader = ExtResource("1_m8pro")
+shader_parameter/color_izquierda = Color(0, 0.2901961, 0.6784314, 1)
+shader_parameter/color_derecha = Color(0.79607844, 0.42352942, 0.9019608, 1)
+shader_parameter/punto_inicio = 0.3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_x4ptf"]
+bg_color = Color(0.5377662, 0.5941488, 0.76813096, 0.78431374)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0mymv"]
+bg_color = Color(0.6509804, 0.5568628, 0.7294118, 0.5647059)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8cxyx"]
+bg_color = Color(0.6509804, 0.5568628, 0.7294118, 0.5647059)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_85kbp"]
+bg_color = Color(0.84869176, 0.8001096, 0.89155656, 0.5647059)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8k71r"]
+bg_color = Color(0.6509804, 0.5568628, 0.7294118, 0.5647059)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pys6u"]
+bg_color = Color(0.6509804, 0.5568628, 0.7294118, 0.5647059)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[node name="CambiarIcono" type="Control" unique_id=457599662]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_w3e40")
+tarjetas_icono = ExtResource("2_3xfqd")
+iconos = Array[ExtResource("2_ik27w")]([ExtResource("3_rt7dj"), ExtResource("4_3xfqd"), ExtResource("5_02kfo"), ExtResource("6_85kbp"), ExtResource("7_8k71r"), ExtResource("8_pys6u"), ExtResource("9_vwlia"), ExtResource("10_fgt74"), ExtResource("11_mwy7b"), ExtResource("12_mldqg"), ExtResource("13_bt622"), ExtResource("14_vi3et")])
+
+[node name="Fondo" type="ColorRect" parent="." unique_id=48838876]
+material = SubResource("ShaderMaterial_44hbh")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.5568628, 0.8666667, 0.85490197, 1)
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=162745925]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_top = 15
+theme_override_constants/margin_right = 15
+theme_override_constants/margin_bottom = 15
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1308540461]
+layout_mode = 2
+
+[node name="TituloSeccion" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1836655141]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_w3e40")
+theme_override_font_sizes/font_size = 36
+text = "Configuración del perfil"
+horizontal_alignment = 1
+
+[node name="Panel" type="Panel" parent="MarginContainer/VBoxContainer/TituloSeccion" unique_id=1546153716]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -207.0
+offset_top = -4.0
+offset_right = 207.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_x4ptf")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1795695497]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=963454107]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_y5ck0")
+theme_override_font_sizes/font_size = 24
+text = "Cambiar ícono del perfil: "
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=231686196]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="IconosUserContainer" type="GridContainer" parent="MarginContainer/VBoxContainer/HBoxContainer/MarginContainer" unique_id=1402999771]
+unique_name_in_owner = true
+layout_mode = 2
+columns = 5
+
+[node name="Barra_controles" parent="." unique_id=487849450 instance=ExtResource("18_rt7dj")]
+layout_mode = 1
+
+[node name="FondoConfirmacion" type="ColorRect" parent="." unique_id=1963362683]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.5176471)
+
+[node name="ConfirmacionContainer" type="VBoxContainer" parent="FondoConfirmacion" unique_id=1256086319]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 10
+
+[node name="Label" type="Label" parent="FondoConfirmacion/ConfirmacionContainer" unique_id=270732778]
+custom_minimum_size = Vector2(400, 45)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_y5ck0")
+theme_override_font_sizes/font_size = 28
+theme_override_styles/normal = SubResource("StyleBoxFlat_0mymv")
+text = "¿Deseas cambiar tu ícono?"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="FondoConfirmacion/ConfirmacionContainer" unique_id=386216894]
+layout_mode = 2
+alignment = 1
+
+[node name="SiButton" type="Button" parent="FondoConfirmacion/ConfirmacionContainer/HBoxContainer" unique_id=941111045]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(60, 25)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("20_02kfo")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_8cxyx")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_85kbp")
+theme_override_styles/hover = SubResource("StyleBoxFlat_8k71r")
+theme_override_styles/focus = SubResource("StyleBoxFlat_pys6u")
+text = "Si"
+
+[node name="NoButton" type="Button" parent="FondoConfirmacion/ConfirmacionContainer/HBoxContainer" unique_id=1047570881]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(60, 25)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("20_02kfo")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_8cxyx")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_85kbp")
+theme_override_styles/hover = SubResource("StyleBoxFlat_8k71r")
+theme_override_styles/focus = SubResource("StyleBoxFlat_pys6u")
+text = "No"
+
+[node name="IconoCambiado" type="Label" parent="." unique_id=2112280008]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -32.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_fonts/font = ExtResource("20_02kfo")
+theme_override_font_sizes/font_size = 24
+text = "¡Ícono cambiado!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="pressed" from="FondoConfirmacion/ConfirmacionContainer/HBoxContainer/SiButton" to="." method="_on_si_button_pressed"]
+[connection signal="pressed" from="FondoConfirmacion/ConfirmacionContainer/HBoxContainer/NoButton" to="." method="_on_no_button_pressed"]

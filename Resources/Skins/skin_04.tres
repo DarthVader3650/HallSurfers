@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="SkinData" format=3 uid="uid://d330jog53kmnp"]
+
+[ext_resource type="Script" uid="uid://doub04qcshmek" path="res://Scripts/skin_data.gd" id="1_1j8c2"]
+[ext_resource type="Texture2D" uid="uid://fc2m85js8ab1" path="res://Iconos/iconosPerfilTienda/Bunny 1st 256px.png" id="1_r638u"]
+
+[resource]
+script = ExtResource("1_1j8c2")
+id = 4
+precio = 2000
+descripcion = "Un conejo muy agradable."
+icono = ExtResource("1_r638u")
+metadata/_custom_type_script = "uid://doub04qcshmek"
