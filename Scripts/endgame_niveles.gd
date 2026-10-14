@@ -69,23 +69,10 @@ func toggle_pause() -> void:
 		user.monedas += monedas_recolectadas_juego_fallido
 		Game.save_game()
 		monedas_obtenidas.text = "Monedas obtenidas: " + str(monedas_recolectadas_juego_fallido)
+		
 	intentos_realizados.text = "Intentos realizados: " + str(Game.reintentos_jugador)
 	user.partidas_totales += 1
-	if Game.cantidad_de_choques == Game.numero_intentos:
-		print("No se puede volver a un checkpoint, lo siento")
-		volver_checkpoint.visible = false
-		volver_checkpoint.disabled = true
-		reiniciar_nivel.grab_focus()
-	else:
-		volver_checkpoint.grab_focus()
-	get_tree().paused = true
-	visible = true
-	var tween = create_tween()
-	tween.tween_property(control, "modulate:a", 1.0, 1.5)\
-			.set_ease(Tween.EASE_OUT)\
-			.set_trans(Tween.TRANS_QUINT)
-	await tween.finished
-	#print("Reintentos hasta pasar el nivel: " + str(Game.reintentos_jugador))
+	
 	print("Puntuación obtenida en este recorrido: ", puntuacion_obtenida)
 	print("Saltos totales: ", player.saltos)
 	print("Dashes totales: ", player.esquives)
@@ -96,6 +83,30 @@ func toggle_pause() -> void:
 	print("Grados obtenidos: ", Game.arreglo_de_grados)
 	print("Rotaciones obtenidas: ", Game.arreglo_de_rotaciones)
 	print("Partidas hasta ahora: ", user.partidas_totales)
+	
+	var sesion := Game.SesionData.new()
+	sesion.fecha = int(Time.get_unix_time_from_system())
+	sesion.nivel = Game.nivel_escogido
+	sesion.grados_brazo = Game.arreglo_de_grados.duplicate()
+	sesion.rotaciones_brazo = Game.arreglo_de_rotaciones.duplicate()
+	Game.guardar_datos_usuario(user.id, sesion.to_dicc())
+	
+	if Game.cantidad_de_choques == Game.numero_intentos:
+		print("No se puede volver a un checkpoint, lo siento")
+		volver_checkpoint.visible = false
+		volver_checkpoint.disabled = true
+		reiniciar_nivel.grab_focus()
+	else:
+		volver_checkpoint.grab_focus()
+		
+	get_tree().paused = true
+	visible = true
+	var tween = create_tween()
+	tween.tween_property(control, "modulate:a", 1.0, 1.5)\
+			.set_ease(Tween.EASE_OUT)\
+			.set_trans(Tween.TRANS_QUINT)
+	await tween.finished
+	#print("Reintentos hasta pasar el nivel: " + str(Game.reintentos_jugador))
 
 func _on_reiniciar_nivel_pressed() -> void:
 	Game.reintentos_jugador += 1

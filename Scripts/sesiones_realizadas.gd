@@ -1,0 +1,93 @@
+extends Control
+
+@export var boton_fecha: PackedScene
+@export var boton_partida: PackedScene
+@onready var fechas_container: GridContainer = %FechasContainer
+@onready var sesiones_container: GridContainer = %SesionesContainer
+@onready var scroll_container: ScrollContainer = $MarginContainer/VBoxContainer/MarginContainer/ScrollContainer
+@onready var scroll_container_2: ScrollContainer = $MarginContainer/VBoxContainer/MarginContainer/ScrollContainer2
+var user: Game.UserData = Game.get_current_user()
+var fecha = Time.get_date_string_from_system()
+var estado_escena: int
+var partidas_mostradas: bool
+var meses = [
+	"Enero", 
+	"Febrero", 
+	"Marzo", 
+	"Abril", 
+	"Mayo", 
+	"Junio", 
+	"Julio", 
+	"Agosto", 
+	"Septiembre", 
+	"Octubre",
+	"Noviembre",
+	"Diciembre"
+]
+
+func _ready() -> void:
+	estado_escena = 0
+	var json_sesiones = listar_archivos_sesiones(user.id)
+	print(json_sesiones)
+	for ruta in json_sesiones:
+		var sesiones = Game.cargar_json(ruta[0])
+		if sesiones != null:
+			var nuevo_boton = boton_fecha.instantiate()
+			fechas_container.add_child(nuevo_boton)
+			nuevo_boton.ruta_sesion = ruta[0]
+			if sesiones.size() == 1:
+				nuevo_boton.text = ruta[1] + "\n" + str(sesiones.size()) + " partida"
+			else:
+				nuevo_boton.text = ruta[1] + "\n" + str(sesiones.size()) + " partidas"
+			print(ruta[1], " -> ", sesiones.size(), " sesiones")
+	scroll_container.get_v_scroll_bar().value = 0
+	GlobalSignal.boton_sesion_click.connect(_on_boton_seleccionado)
+	GlobalSignal.boton_partida_click.connect(_on_boton_partida_seleccionado)
+
+func listar_archivos_sesiones(id_usuario: int) -> Array[Array]:
+	var carpeta = "user://users_sessions/%d" % id_usuario
+	var rutas: Array[Array] = []
+	var nombres = Array(DirAccess.get_files_at(carpeta))
+	nombres.sort()
+	for nombre in nombres:
+		if nombre.begins_with("data_") and nombre.ends_with(".json"):
+			var fecha_texto = nombre.trim_prefix("data_").trim_suffix(".json")
+			var data_final: Array[String] = [carpeta + "/" + nombre, fecha_texto]
+			rutas.append(data_final)
+	return rutas
+
+func obtener_fechas_rutas(arreglo_rutas: Array[String]) -> Array:
+	var fechas = []
+	for ruta in arreglo_rutas:
+		var fecha_texto = ruta.trim_prefix("data_").trim_suffix(".json")
+		fechas.append(fecha_texto)
+	return fechas
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("volver"):
+		if estado_escena == 0:
+			get_tree().change_scene_to_file("res://UI/vista_perfil.tscn")
+		elif estado_escena == 1:
+			scroll_container_2.hide()
+			scroll_container.visible = true
+			estado_escena -= 1
+
+func _on_boton_seleccionado(ruta_boton: String) -> void:
+	estado_escena += 1
+	scroll_container.hide()
+	scroll_container_2.visible = true
+	for hijo in sesiones_container.get_children():
+		hijo.queue_free()
+	var sesiones = Game.cargar_json(ruta_boton)
+	for i in range(sesiones.size()):
+		var sesion = sesiones[i]
+		#var fecha_boton_actual = Time.get_datetime_string_from_unix_time(sesion.fecha, true)
+		var nuevo_boton = boton_partida.instantiate()
+		sesiones_container.add_child(nuevo_boton)
+		nuevo_boton.text = "Partida %d" % (i+1)
+		nuevo_boton.data_partida = sesion
+
+func _on_boton_partida_seleccionado(datos_partida: Game.SesionData) -> void:
+	Game.arreglo_grados_partida.assign(datos_partida.grados_brazo)
+	Game.arreglo_rotaciones_partida.assign(datos_partida.rotaciones_brazo)
+	get_tree().change_scene_to_file("res://UI/graficos_por_fecha.tscn")

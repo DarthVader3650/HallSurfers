@@ -258,6 +258,19 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_kdrmh")
 theme_override_styles/focus = SubResource("StyleBoxFlat_kdrmh")
 text = "Sesiones Totales"
 
+[node name="SesionesTotales" type="Button" parent="MainContainer/VBoxContainer/HeaderContainer/HBoxContainer/VBoxContainer2" unique_id=973431898]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(210, 40)
+layout_mode = 2
+size_flags_horizontal = 8
+theme_override_fonts/font = ExtResource("4_mi14j")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_8cxyx")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_mi14j")
+theme_override_styles/hover = SubResource("StyleBoxFlat_kdrmh")
+theme_override_styles/focus = SubResource("StyleBoxFlat_kdrmh")
+text = "Sesiones Realizadas"
+
 [node name="ConfigButton" type="Button" parent="MainContainer/VBoxContainer/HeaderContainer/HBoxContainer" unique_id=1504816600]
 unique_name_in_owner = true
 custom_maximum_size = Vector2(120, 120)
@@ -450,4 +463,5 @@ text = "Partidas totales: "
 layout_mode = 1
 
 [connection signal="pressed" from="MainContainer/VBoxContainer/HeaderContainer/HBoxContainer/VBoxContainer2/Sesiones" to="." method="_on_sesiones_pressed"]
+[connection signal="pressed" from="MainContainer/VBoxContainer/HeaderContainer/HBoxContainer/VBoxContainer2/SesionesTotales" to="." method="_on_sesiones_totales_pressed"]
 [connection signal="pressed" from="MainContainer/VBoxContainer/HeaderContainer/HBoxContainer/ConfigButton" to="." method="_on_config_button_pressed"]

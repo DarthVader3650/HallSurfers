@@ -1,0 +1,109 @@
+[gd_scene format=3 uid="uid://d3cl8hjmgb3fn"]
+
+[ext_resource type="Shader" uid="uid://c07dcmaurjfu5" path="res://Material/main_menu.gdshader" id="1_6q2ye"]
+[ext_resource type="Script" uid="uid://d2woyhy3e73ib" path="res://Scripts/sesiones_realizadas.gd" id="1_iaocc"]
+[ext_resource type="PackedScene" uid="uid://ckw06x6js1fm0" path="res://UI/barra_controles.tscn" id="2_iaocc"]
+[ext_resource type="PackedScene" uid="uid://dpuagplh4odu" path="res://UI/boton_fechas.tscn" id="2_lmopx"]
+[ext_resource type="FontFile" uid="uid://8o3atitilpiu" path="res://Fonts/Lexend_deca_font/static/LexendDeca-Bold.ttf" id="3_lmopx"]
+[ext_resource type="PackedScene" uid="uid://b32aif0djysk3" path="res://UI/boton_sesiones.tscn" id="3_vu6sh"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vu6sh"]
+shader = ExtResource("1_6q2ye")
+shader_parameter/color_izquierda = Color(0, 0.2901961, 0.6784314, 1)
+shader_parameter/color_derecha = Color(0.79607844, 0.42352942, 0.9019608, 1)
+shader_parameter/punto_inicio = 0.3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_e2wac"]
+bg_color = Color(0.5377662, 0.5941488, 0.76813096, 0.78431374)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[node name="SesionesRealizadas" type="Control" unique_id=266110799]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_iaocc")
+boton_fecha = ExtResource("2_lmopx")
+boton_partida = ExtResource("3_vu6sh")
+
+[node name="Fondo" type="ColorRect" parent="." unique_id=1966960740]
+material = SubResource("ShaderMaterial_vu6sh")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.5568628, 0.8666667, 0.85490197, 1)
+
+[node name="Barra_controles" parent="." unique_id=487849450 instance=ExtResource("2_iaocc")]
+layout_mode = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1074181863]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 30
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 35
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=946028517]
+layout_mode = 2
+
+[node name="TituloSesiones" type="Label" parent="MarginContainer/VBoxContainer" unique_id=484310067]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("3_lmopx")
+theme_override_font_sizes/font_size = 32
+text = "Sesiones Realizadas"
+horizontal_alignment = 1
+
+[node name="Panel" type="Panel" parent="MarginContainer/VBoxContainer/TituloSesiones" unique_id=1704676398]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -164.5
+offset_top = -4.0
+offset_right = 164.5
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_e2wac")
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer" unique_id=274942512]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 10
+
+[node name="ScrollContainer2" type="ScrollContainer" parent="MarginContainer/VBoxContainer/MarginContainer" unique_id=873435553]
+visible = false
+layout_mode = 2
+follow_focus = true
+
+[node name="SesionesContainer" type="GridContainer" parent="MarginContainer/VBoxContainer/MarginContainer/ScrollContainer2" unique_id=490765996]
+unique_name_in_owner = true
+layout_mode = 2
+columns = 3
+
+[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/VBoxContainer/MarginContainer" unique_id=1338448921]
+layout_mode = 2
+follow_focus = true
+
+[node name="FechasContainer" type="GridContainer" parent="MarginContainer/VBoxContainer/MarginContainer/ScrollContainer" unique_id=402575757]
+unique_name_in_owner = true
+layout_mode = 2
+columns = 3

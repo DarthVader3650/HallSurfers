@@ -179,7 +179,7 @@ func _on_siguiente_pressed() -> void:
 		if not rotaciones_generado:
 			await get_tree().process_frame
 			grafico_linea_con_puntos(estadisticas_rotaciones, "Estadísticas Rotaciones", TauLineConfig.InterpolationMode.SMOOTH_MONOTONE, arreglo_rotaciones, 2.0, "Rotaciones")
-			rotaciones_generado
+			rotaciones_generado = true
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("volver"):

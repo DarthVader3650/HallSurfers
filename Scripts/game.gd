@@ -16,6 +16,8 @@ var cantidad_de_advertencias: int = 5
 var mensaje_bienvenida_mostrado: bool = false
 var arreglo_de_grados: Array = []
 var arreglo_de_rotaciones: Array = []
+var arreglo_grados_partida: Array = []
+var arreglo_rotaciones_partida: Array = []
 var nivel_escogido: int
 var posicion_checkpoint: Vector3
 var cantidad_de_choques: int
@@ -142,6 +144,9 @@ func load_game() -> void:
 	var array = JSON.parse_string(file.get_as_text())
 	file.close()
 	
+	if array == null:
+		return
+		
 	for data in array:
 		users_data.push_back(UserData.from_dicc(data))
 	
@@ -183,3 +188,55 @@ class Desafio:
 			"progreso": progreso,
 			"completado": completado,
 		}
+
+class SesionData:
+	var fecha: int
+	var nivel: int
+	var grados_brazo: Array
+	var rotaciones_brazo: Array
+	static func from_dicc(dicc: Dictionary) -> SesionData:
+		var sesion = SesionData.new()
+		sesion.fecha = int(dicc.fecha) if "fecha" in dicc else 0
+		sesion.nivel = int(dicc.nivel) if "nivel" in dicc else -1
+		sesion.grados_brazo.assign(dicc.grados_brazo if "grados_brazo" in dicc else [])
+		sesion.rotaciones_brazo.assign(dicc.rotaciones_brazo if "rotaciones_brazo" in dicc else [])
+		return sesion
+	func to_dicc() -> Dictionary:
+		return {
+			"fecha": fecha,
+			"nivel": nivel,
+			"grados_brazo": grados_brazo,
+			"rotaciones_brazo": rotaciones_brazo,
+		}
+
+func guardar_datos_usuario(id_usuario: int, datos: Dictionary) -> void:
+	var carpeta = "user://users_sessions/%d" % id_usuario
+	var ruta = "%s/data_%s.json" % [carpeta, Time.get_date_string_from_system()]
+	DirAccess.make_dir_recursive_absolute(carpeta)
+	var sesiones: Array = []
+	if FileAccess.file_exists(ruta):
+		var lectura = FileAccess.open(ruta, FileAccess.READ)
+		var previo = JSON.parse_string(lectura.get_as_text())
+		lectura.close()
+		if previo is Array:
+			sesiones = previo
+	sesiones.append(datos)
+	var file = FileAccess.open(ruta, FileAccess.WRITE)
+	file.store_string(JSON.stringify(sesiones))
+	file.close()
+
+func cargar_json(ruta: String) -> Variant:
+	var data_sesion: Array[SesionData] = []
+	if not FileAccess.file_exists(ruta):
+		return null
+	var file = FileAccess.open(ruta, FileAccess.READ)
+	var resultado = JSON.parse_string(file.get_as_text())
+	file.close()
+	
+	if resultado == null:
+		return
+		
+	for data in resultado:
+		data_sesion.push_back(SesionData.from_dicc(data))
+	
+	return data_sesion

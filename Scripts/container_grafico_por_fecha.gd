@@ -1,0 +1,201 @@
+extends CenterContainer
+
+var user: Game.UserData = Game.get_current_user()
+var fecha = Time.get_date_string_from_system()
+var arreglo_grados: Array = Game.arreglo_grados_partida
+var arreglo_rotaciones: Array = Game.arreglo_rotaciones_partida
+@onready var estadisticas_plot: TauPlot = $EstadisticasPlot
+@onready var estadisticas_grados: TauPlot = $EstadisticasGrados
+@onready var estadisticas_rotaciones: TauPlot = $EstadisticasRotaciones
+@onready var atras: Button = %Atras
+@onready var siguiente: Button = %Siguiente
+@onready var mensaje: Label = %Mensaje
+var grafico_actual: int
+var grados_generado := false
+var rotaciones_generado := false
+
+func _ready() -> void:
+	#var nombre_ruta = "user://users_sessions/%d/data_%s.json" % [user.id, fecha]
+	#var datos = Game.cargar_json(nombre_ruta)
+	#if datos == null:
+		#siguiente.disabled = true
+		#arreglo_grados = []
+		#arreglo_rotaciones = []
+		#var tween = create_tween()
+		#tween.tween_property(mensaje, "modulate:a", 1.0, 2.5)\
+			#.set_ease(Tween.EASE_OUT)\
+			#.set_trans(Tween.TRANS_QUINT)
+		#await tween.finished
+		#return
+	#return print(datos)
+	grafico_actual = 0
+	_setup_test_7()
+
+func time_array(arreglo: Array, intervalo_tiempo: float) -> Array:
+	var nuevo_arreglo: Array
+	for i in range(arreglo.size()):
+		nuevo_arreglo.append(i*intervalo_tiempo)
+	return nuevo_arreglo
+
+func destacar_valores(arreglo: Array, valor: float) -> Array:
+	var nuevo_arreglo: Array = []
+	nuevo_arreglo.resize(arreglo.size())
+	for i in range(arreglo.size()):
+		if arreglo[i] >= valor:
+			nuevo_arreglo[i] = arreglo[i]
+		else:
+			nuevo_arreglo[i] = NAN
+	return nuevo_arreglo
+
+func grafico_linea_con_puntos(p_plot: TauPlot, p_title: String, p_interpolation: TauLineConfig.InterpolationMode, arreglo_valores: Array, valor_destacado: float, nombre_serie: String) -> void:
+	var series_names := PackedStringArray([nombre_serie, nombre_serie + " destacado"])
+	var arreglo_tiempo = time_array(arreglo_valores, 0.5)
+	var x := PackedFloat64Array(arreglo_tiempo)
+	var y_a := PackedFloat64Array(arreglo_valores)
+	
+	var arreglo_destacado: Array = destacar_valores(arreglo_valores, valor_destacado)
+	var y_b := PackedFloat64Array(arreglo_destacado)
+	
+	var dataset := TauPlot.Dataset.make_shared_x_continuous(series_names, x, [y_a, y_b])
+	
+	p_plot.title = p_title
+	
+	var x_axis := TauAxisConfig.new()
+	x_axis.title = "Tiempo (s)"
+	x_axis.type = TauAxisConfig.Type.CONTINUOUS
+	x_axis.scale = TauAxisConfig.Scale.LINEAR
+
+	var y_axis := TauAxisConfig.new()
+	y_axis.title = nombre_serie
+	y_axis.type = TauAxisConfig.Type.CONTINUOUS
+	y_axis.scale = TauAxisConfig.Scale.LINEAR
+	y_axis.tick_count_preferred = 10
+	y_axis.overlap_strategy = TauAxisConfig.OverlapStrategy.NONE
+	
+	var line_config := TauLineConfig.new()
+	line_config.mode = TauLineConfig.LineMode.INDEPENDENT
+	line_config.interpolation_modes = [p_interpolation]
+	line_config.style.dash_lengths_px = []
+	line_config.style.line_widths_px = [2.0]
+	
+	var scatter_config := TauScatterConfig.new()
+	scatter_config.style.marker_shapes = [TauScatterStyle.MarkerShape.CIRCLE]
+	
+	var pane := TauPaneConfig.new()
+	pane.y_left_axis = y_axis
+	pane.overlays = [line_config, scatter_config]
+
+	var config := TauXYConfig.new()
+	config.x_axis = x_axis
+	config.panes = [pane]
+
+	var sb_a := TauXYSeriesBinding.new()
+	sb_a.series_id = dataset.get_series_id_by_index(0)
+	sb_a.overlay_type = TauXYSeriesBinding.PaneOverlayType.LINE
+	sb_a.y_axis_id = TauPlot.AxisId.LEFT
+	
+	var sb_b := TauXYSeriesBinding.new()
+	sb_b.series_id = dataset.get_series_id_by_index(1)
+	sb_b.overlay_type = TauXYSeriesBinding.PaneOverlayType.SCATTER
+	sb_b.y_axis_id = TauPlot.AxisId.LEFT
+	sb_b.show_in_legend = false
+	
+	var bindings: Array[TauXYSeriesBinding] = [sb_a, sb_b]
+
+	p_plot.plot_xy(dataset, config, bindings)
+	
+	var hover := TauHoverConfig.new()
+	hover.tooltip_precision_digits = 4
+	
+	p_plot.hover_config = hover
+	p_plot.hover_enabled = true
+	
+	hover.format_tooltip_text = func(hits: Array[TauPlot.SampleHit]) -> String:
+		return "Tiempo: (%.1f)\n%s: %.2f" % [hits[0].x_value, hits[0].series_name, hits[0].y_raw_value]
+	
+
+func make_shared_x_continuous_plot(p_plot: TauPlot, p_title: String, p_interpolation: TauLineConfig.InterpolationMode, p_series_a_dash_px: int) -> void:
+	var series_names := PackedStringArray(["Grado", "Velocidad rotación"])
+	var arreglo_tiempo = time_array(arreglo_grados, 0.5)
+	var x := PackedFloat64Array(arreglo_tiempo)
+	var y_a := PackedFloat64Array(arreglo_grados)
+	var y_b := PackedFloat64Array(arreglo_rotaciones)
+
+	var dataset := TauPlot.Dataset.make_shared_x_continuous(series_names, x, [y_a, y_b])
+
+	p_plot.title = p_title
+
+	var x_axis := TauAxisConfig.new()
+	x_axis.title = "Tiempo (s)"
+	x_axis.type = TauAxisConfig.Type.CONTINUOUS
+	x_axis.scale = TauAxisConfig.Scale.LINEAR
+
+	var y_axis := TauAxisConfig.new()
+	y_axis.type = TauAxisConfig.Type.CONTINUOUS
+	y_axis.scale = TauAxisConfig.Scale.LINEAR
+	y_axis.tick_count_preferred = 10
+	y_axis.overlap_strategy = TauAxisConfig.OverlapStrategy.NONE
+
+	var line_config := TauLineConfig.new()
+	line_config.mode = TauLineConfig.LineMode.INDEPENDENT
+	line_config.interpolation_modes = [p_interpolation]
+	line_config.style.dash_lengths_px = [p_series_a_dash_px, 0]
+	
+	var pane := TauPaneConfig.new()
+	pane.y_left_axis = y_axis
+	pane.overlays = [line_config]
+
+	var config := TauXYConfig.new()
+	config.x_axis = x_axis
+	config.panes = [pane]
+
+	var sb_a := TauXYSeriesBinding.new()
+	sb_a.series_id = dataset.get_series_id_by_index(0)
+	sb_a.overlay_type = TauXYSeriesBinding.PaneOverlayType.LINE
+	sb_a.y_axis_id = TauPlot.AxisId.LEFT
+
+	var sb_b := TauXYSeriesBinding.new()
+	sb_b.series_id = dataset.get_series_id_by_index(1)
+	sb_b.overlay_type = TauXYSeriesBinding.PaneOverlayType.LINE
+	sb_b.y_axis_id = TauPlot.AxisId.LEFT
+
+	var bindings: Array[TauXYSeriesBinding] = [sb_a, sb_b]
+
+	p_plot.plot_xy(dataset, config, bindings)
+	
+func _setup_test_7() -> void:
+	make_shared_x_continuous_plot(estadisticas_plot, "Estadísticas Partida", TauLineConfig.InterpolationMode.SMOOTH_MONOTONE, 2)
+
+func _on_atras_pressed() -> void:
+	grafico_actual -= 1
+	if grafico_actual == 1:
+		siguiente.visible = true
+		estadisticas_rotaciones.visible = false
+		estadisticas_grados.visible = true
+	if grafico_actual == 0:
+		atras.visible = false
+		estadisticas_plot.visible = true
+		estadisticas_grados.visible = false
+
+func _on_siguiente_pressed() -> void:
+	grafico_actual += 1
+	if grafico_actual == 1:
+		estadisticas_plot.visible = false
+		estadisticas_grados.visible = true
+		atras.visible = true
+		if not grados_generado:
+			await get_tree().process_frame
+			grafico_linea_con_puntos(estadisticas_grados, "Estadísticas Grados", TauLineConfig.InterpolationMode.SMOOTH_MONOTONE, arreglo_grados, 45.0, "Grados")
+			grados_generado = true
+	if grafico_actual == 2:
+		estadisticas_grados.visible = false
+		estadisticas_rotaciones.visible = true
+		siguiente.visible = false
+		if not rotaciones_generado:
+			await get_tree().process_frame
+			grafico_linea_con_puntos(estadisticas_rotaciones, "Estadísticas Rotaciones", TauLineConfig.InterpolationMode.SMOOTH_MONOTONE, arreglo_rotaciones, 2.0, "Rotaciones")
+			rotaciones_generado = true
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("volver"):
+		get_tree().change_scene_to_file("res://UI/sesiones_realizadas.tscn")

@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://b32aif0djysk3"]
+
+[ext_resource type="FontFile" uid="uid://7pbfwphor6x7" path="res://Fonts/Lexend_deca_font/static/LexendDeca-Medium.ttf" id="1_oqj84"]
+[ext_resource type="Script" uid="uid://ctslgjo7w3pvc" path="res://Scripts/boton_sesiones.gd" id="2_oqj84"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0mymv"]
+bg_color = Color(0.3816795, 0.643423, 0.73968965, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ou3wi"]
+bg_color = Color(0.21663359, 0.4163648, 0.48931652, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yn0a4"]
+bg_color = Color(0.5291581, 0.7706524, 0.86371166, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.12664694, 0.49980813, 0.58876705, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+
+[node name="Button" type="Button" unique_id=2115680453]
+custom_minimum_size = Vector2(300, 100)
+offset_right = 8.0
+offset_bottom = 8.0
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = ExtResource("1_oqj84")
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_0mymv")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_ou3wi")
+theme_override_styles/hover = SubResource("StyleBoxFlat_yn0a4")
+theme_override_styles/focus = SubResource("StyleBoxFlat_yn0a4")
+text = "Octubre 2026"
+script = ExtResource("2_oqj84")
+
+[connection signal="pressed" from="." to="." method="_on_pressed"]
