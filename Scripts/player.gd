@@ -21,13 +21,13 @@ var tiempo_desde_giro_izq: float = 999.0
 var tiempo_desde_giro_der: float = 999.0
 
 # Brazo
-var intervalo_obtencion_grado: float = 0.5 # Importante!!
+var intervalo_obtencion_grado: float = Game.tiempo_obtencion_valores # Importante!!
 var tiempo_transcurrido_para_obtencion: float = 0.0
 var grado_obtenido: float
 var grados_totales_obtenidos: Array[float] = []
 
 # Codo o antebrazo
-var intervalo_obtencion_rotacion: float = 0.5 # Importante!!
+var intervalo_obtencion_rotacion: float = Game.tiempo_obtencion_valores # Importante!!
 var tiempo_transcurrido_para_obtencion_rotacion: float = 0.0
 var rotacion_obtenida: float
 var rotaciones_totales_obtenidas: Array[float] = []

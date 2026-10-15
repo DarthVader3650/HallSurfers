@@ -54,6 +54,8 @@ func toggle_pause() -> void:
 		puntuacion_obtenida = player.monedas_recolectadas*10 + (-int(player.position.z))*10
 		
 	if not perdio_jugador:
+		if user.niveles_completados.count(Game.nivel_escogido) == 0:
+			user.niveles_completados.append(Game.nivel_escogido)
 		monedas_obtenidas.text = "Monedas obtenidas: " + str(player.monedas_recolectadas)
 		user.add_progreso(DESAFIO_PUNTAJE.id, puntuacion_obtenida, DESAFIO_PUNTAJE.max_valor)
 		user.add_progreso(DESAFIO_100_PUNTOS.id, puntuacion_obtenida, DESAFIO_100_PUNTOS.max_valor)
@@ -63,15 +65,16 @@ func toggle_pause() -> void:
 		user.add_progreso(DESAFIO_COMPLETAR_NIVEL.id)
 		user.add_progreso(DESAFIO_25_SALTOS.id, clamp(player.saltos, 0, DESAFIO_25_SALTOS.max_valor), DESAFIO_25_SALTOS.max_valor)
 		user.monedas += player.monedas_recolectadas
+		user.partidas_totales += 1
 		Game.save_game()
 	else:
 		var monedas_recolectadas_juego_fallido: int = int(player.monedas_recolectadas/2)
 		user.monedas += monedas_recolectadas_juego_fallido
+		user.partidas_totales += 1
 		Game.save_game()
 		monedas_obtenidas.text = "Monedas obtenidas: " + str(monedas_recolectadas_juego_fallido)
 		
 	intentos_realizados.text = "Intentos realizados: " + str(Game.reintentos_jugador)
-	user.partidas_totales += 1
 	
 	print("Puntuación obtenida en este recorrido: ", puntuacion_obtenida)
 	print("Saltos totales: ", player.saltos)

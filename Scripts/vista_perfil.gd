@@ -2,6 +2,9 @@ extends Control
 
 var user: Game.UserData = Game.get_current_user()
 
+@export var iconos: Array[SkinData]
+@export var desafios: Array[DesafioData]
+
 @onready var icono_usuario: TextureRect = %IconoUsuario
 @onready var titulo_nombre_usuario: Label = %TituloNombreUsuario
 @onready var cantidad_monedas: Label = %CantidadMonedas
@@ -32,17 +35,20 @@ func _ready() -> void:
 	fecha_sesion.text +=  str(fecha_actual["day"]) + "-" + str(fecha_actual["month"]) + "-" + str(fecha_actual["year"]) + " "
 	titulo_nombre_usuario.text = user.name
 	cantidad_monedas.text += str(user.monedas)
-	cantidad_desafios.text = "%d/9" % user.desafios.filter(func (desafio: Game.Desafio) -> bool: return desafio.completado).size()
+	cantidad_desafios.text = "%d/%d" % [user.desafios.filter(func (desafio: Game.Desafio) -> bool: return desafio.completado).size(), desafios.size()]
 	desafios_bar.max_value = DESAFIO_DIAMANTE.max_valor
 	desafios_bar.value = user.desafios.filter(func (desafio: Game.Desafio) -> bool: return desafio.completado).size()
-	cantidad_skins.text = "%d/3" % user.skins_id.size()
-	skins_bar.max_value = 3
+	cantidad_skins.text = "%d/%d" % [user.skins_id.size(), iconos.size()]
+	skins_bar.max_value = iconos.size()
 	skins_bar.value = user.skins_id.size()
 	cantidad_banners.text = "%d/1" % user.banners_id.size()
 	banners_bar.max_value = 1
 	banners_bar.value = user.banners_id.size()
 	puntuacion_mas_alta.text += "%d" % user.mejor_puntuacion
 	intentos_totales.text += str(user.partidas_totales)
+	cantidad_niveles.text = "%d/%d" % [user.niveles_completados.size(), Game.cantidad_de_niveles]
+	niveles_bar.max_value = Game.cantidad_de_niveles
+	niveles_bar.value = user.niveles_completados.size()
 	config_button.grab_focus()
 
 func _unhandled_input(event: InputEvent) -> void:

@@ -42,6 +42,6 @@ func _on_line_edit_text_changed(new_text: String) -> void:
 			var nombre_usuario = label[0].text
 			if nombre_usuario.to_lower().contains(new_text.to_lower()):
 				h.visible = true
-				print("Coincidencia encontrada: ", nombre_usuario)
+				#print("Coincidencia encontrada: ", nombre_usuario)
 			else:
 				h.visible = false

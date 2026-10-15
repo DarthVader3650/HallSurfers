@@ -10,6 +10,7 @@ var user: Game.UserData = Game.get_current_user()
 var fecha = Time.get_date_string_from_system()
 var estado_escena: int
 var partidas_mostradas: bool
+var ultimo_boton_fechas: Control
 var meses = [
 	"Enero", 
 	"Febrero", 
@@ -28,7 +29,7 @@ var meses = [
 func _ready() -> void:
 	estado_escena = 0
 	var json_sesiones = listar_archivos_sesiones(user.id)
-	print(json_sesiones)
+	#print(json_sesiones)
 	for ruta in json_sesiones:
 		var sesiones = Game.cargar_json(ruta[0])
 		if sesiones != null:
@@ -39,7 +40,7 @@ func _ready() -> void:
 				nuevo_boton.text = ruta[1] + "\n" + str(sesiones.size()) + " partida"
 			else:
 				nuevo_boton.text = ruta[1] + "\n" + str(sesiones.size()) + " partidas"
-			print(ruta[1], " -> ", sesiones.size(), " sesiones")
+			#print(ruta[1], " -> ", sesiones.size(), " sesiones")
 	scroll_container.get_v_scroll_bar().value = 0
 	GlobalSignal.boton_sesion_click.connect(_on_boton_seleccionado)
 	GlobalSignal.boton_partida_click.connect(_on_boton_partida_seleccionado)
@@ -71,23 +72,32 @@ func _unhandled_input(event: InputEvent) -> void:
 			scroll_container_2.hide()
 			scroll_container.visible = true
 			estado_escena -= 1
+			if ultimo_boton_fechas:
+				ultimo_boton_fechas.grab_focus()
 
 func _on_boton_seleccionado(ruta_boton: String) -> void:
 	estado_escena += 1
+	ultimo_boton_fechas = get_viewport().gui_get_focus_owner()
 	scroll_container.hide()
 	scroll_container_2.visible = true
 	for hijo in sesiones_container.get_children():
 		hijo.queue_free()
+	await get_tree().process_frame
 	var sesiones = Game.cargar_json(ruta_boton)
 	for i in range(sesiones.size()):
 		var sesion = sesiones[i]
-		#var fecha_boton_actual = Time.get_datetime_string_from_unix_time(sesion.fecha, true)
+		var fecha_boton_actual = Time.get_datetime_string_from_unix_time(sesion.fecha, true)
 		var nuevo_boton = boton_partida.instantiate()
 		sesiones_container.add_child(nuevo_boton)
-		nuevo_boton.text = "Partida %d" % (i+1)
+		nuevo_boton.text = "Partida %d \n %s" % [(i+1), fecha_boton_actual]
 		nuevo_boton.data_partida = sesion
+	await get_tree().process_frame
+	primer_boton_de(sesiones_container).grab_focus()
 
 func _on_boton_partida_seleccionado(datos_partida: Game.SesionData) -> void:
 	Game.arreglo_grados_partida.assign(datos_partida.grados_brazo)
 	Game.arreglo_rotaciones_partida.assign(datos_partida.rotaciones_brazo)
 	get_tree().change_scene_to_file("res://UI/graficos_por_fecha.tscn")
+
+func primer_boton_de(grid: GridContainer) -> Control:
+	return grid.get_child(0)

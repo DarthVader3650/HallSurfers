@@ -30,6 +30,7 @@ func _ready() -> void:
 	#return print(datos)
 	grafico_actual = 0
 	_setup_test_7()
+	siguiente.grab_focus()
 
 func time_array(arreglo: Array, intervalo_tiempo: float) -> Array:
 	var nuevo_arreglo: Array
@@ -49,7 +50,7 @@ func destacar_valores(arreglo: Array, valor: float) -> Array:
 
 func grafico_linea_con_puntos(p_plot: TauPlot, p_title: String, p_interpolation: TauLineConfig.InterpolationMode, arreglo_valores: Array, valor_destacado: float, nombre_serie: String) -> void:
 	var series_names := PackedStringArray([nombre_serie, nombre_serie + " destacado"])
-	var arreglo_tiempo = time_array(arreglo_valores, 0.5)
+	var arreglo_tiempo = time_array(arreglo_valores, Game.tiempo_obtencion_valores)
 	var x := PackedFloat64Array(arreglo_tiempo)
 	var y_a := PackedFloat64Array(arreglo_valores)
 	
@@ -116,7 +117,7 @@ func grafico_linea_con_puntos(p_plot: TauPlot, p_title: String, p_interpolation:
 
 func make_shared_x_continuous_plot(p_plot: TauPlot, p_title: String, p_interpolation: TauLineConfig.InterpolationMode, p_series_a_dash_px: int) -> void:
 	var series_names := PackedStringArray(["Grado", "Velocidad rotación"])
-	var arreglo_tiempo = time_array(arreglo_grados, 0.5)
+	var arreglo_tiempo = time_array(arreglo_grados, Game.tiempo_obtencion_valores)
 	var x := PackedFloat64Array(arreglo_tiempo)
 	var y_a := PackedFloat64Array(arreglo_grados)
 	var y_b := PackedFloat64Array(arreglo_rotaciones)
@@ -172,10 +173,12 @@ func _on_atras_pressed() -> void:
 		siguiente.visible = true
 		estadisticas_rotaciones.visible = false
 		estadisticas_grados.visible = true
+		siguiente.grab_focus()
 	if grafico_actual == 0:
 		atras.visible = false
 		estadisticas_plot.visible = true
 		estadisticas_grados.visible = false
+		siguiente.grab_focus()
 
 func _on_siguiente_pressed() -> void:
 	grafico_actual += 1
@@ -183,6 +186,7 @@ func _on_siguiente_pressed() -> void:
 		estadisticas_plot.visible = false
 		estadisticas_grados.visible = true
 		atras.visible = true
+		atras.grab_focus()
 		if not grados_generado:
 			await get_tree().process_frame
 			grafico_linea_con_puntos(estadisticas_grados, "Estadísticas Grados", TauLineConfig.InterpolationMode.SMOOTH_MONOTONE, arreglo_grados, 45.0, "Grados")
@@ -191,6 +195,7 @@ func _on_siguiente_pressed() -> void:
 		estadisticas_grados.visible = false
 		estadisticas_rotaciones.visible = true
 		siguiente.visible = false
+		atras.grab_focus()
 		if not rotaciones_generado:
 			await get_tree().process_frame
 			grafico_linea_con_puntos(estadisticas_rotaciones, "Estadísticas Rotaciones", TauLineConfig.InterpolationMode.SMOOTH_MONOTONE, arreglo_rotaciones, 2.0, "Rotaciones")

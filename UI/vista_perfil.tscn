@@ -2,12 +2,35 @@
 
 [ext_resource type="Script" uid="uid://cwd85288sduql" path="res://Scripts/vista_perfil.gd" id="1_0yhtk"]
 [ext_resource type="Shader" uid="uid://c07dcmaurjfu5" path="res://Material/main_menu.gdshader" id="1_6dpht"]
+[ext_resource type="Script" uid="uid://doub04qcshmek" path="res://Scripts/skin_data.gd" id="2_xqern"]
 [ext_resource type="FontFile" uid="uid://7pbfwphor6x7" path="res://Fonts/Lexend_deca_font/static/LexendDeca-Medium.ttf" id="3_5pwcb"]
+[ext_resource type="Resource" uid="uid://bcwsgproggrig" path="res://Resources/Skins/skin_01.tres" id="3_8llre"]
 [ext_resource type="Texture2D" uid="uid://escss8x73mbo" path="res://Iconos/iconosHD/Settings 1 2nd 256px.png" id="4_kdrmh"]
 [ext_resource type="Texture2D" uid="uid://b4kqbf60n717m" path="res://Iconos/iconosHD/Crown 2nd 256px.png" id="4_m1f37"]
 [ext_resource type="FontFile" uid="uid://deab1evts1e1a" path="res://Fonts/Space_Grotesk_font/static/SpaceGrotesk-Bold.ttf" id="4_mi14j"]
+[ext_resource type="Resource" uid="uid://cnikjm77slmfe" path="res://Resources/Skins/skin_02.tres" id="4_pxymf"]
 [ext_resource type="PackedScene" uid="uid://ckw06x6js1fm0" path="res://UI/barra_controles.tscn" id="5_5pwcb"]
 [ext_resource type="Texture2D" uid="uid://c7ytfk20kw6ye" path="res://Iconos/iconosHD/Stats 1st 256px.png" id="5_mi14j"]
+[ext_resource type="Resource" uid="uid://ea1crkm06ioo" path="res://Resources/Skins/skin_03.tres" id="5_rirxv"]
+[ext_resource type="Resource" uid="uid://d330jog53kmnp" path="res://Resources/Skins/skin_04.tres" id="6_wq1ys"]
+[ext_resource type="Resource" uid="uid://cix3xtuamsiaj" path="res://Resources/Skins/skin_05.tres" id="7_68ys3"]
+[ext_resource type="Resource" uid="uid://bgqrhl7whm5nl" path="res://Resources/Skins/skin_06.tres" id="8_8olgb"]
+[ext_resource type="Resource" uid="uid://bl7gcrjhcjoi6" path="res://Resources/Skins/skin_07.tres" id="9_27kqo"]
+[ext_resource type="Resource" uid="uid://7v3ci3twp5he" path="res://Resources/Skins/skin_08.tres" id="10_0067x"]
+[ext_resource type="Resource" uid="uid://bqtw73odr0ox0" path="res://Resources/Skins/skin_09.tres" id="11_q2jf7"]
+[ext_resource type="Resource" uid="uid://deesg4s83lw13" path="res://Resources/Skins/skin_10.tres" id="12_534jc"]
+[ext_resource type="Resource" uid="uid://cwqx8isdbyuy6" path="res://Resources/Skins/skin_11.tres" id="13_pv5fy"]
+[ext_resource type="Resource" uid="uid://dpc8n1jdma27c" path="res://Resources/Skins/skin_12.tres" id="14_bjnwb"]
+[ext_resource type="Script" uid="uid://bsqeb1w70jer1" path="res://Scripts/desafios_data.gd" id="15_t4pek"]
+[ext_resource type="Resource" uid="uid://b0qenc2ui211j" path="res://Resources/Desafíos/desafio_25_saltos.tres" id="16_fe8ot"]
+[ext_resource type="Resource" uid="uid://dlkd4j8kbydof" path="res://Resources/Desafíos/desafio_100_puntos.tres" id="17_f4jui"]
+[ext_resource type="Resource" uid="uid://c70dw2cg7ksw3" path="res://Resources/Desafíos/desafio_completar_nivel.tres" id="18_e2wf4"]
+[ext_resource type="Resource" uid="uid://ma28mmja3x6l" path="res://Resources/Desafíos/desafio_completar_un_intento.tres" id="19_3drnr"]
+[ext_resource type="Resource" uid="uid://cksmcctf3418l" path="res://Resources/Desafíos/desafio_diamante.tres" id="20_calr7"]
+[ext_resource type="Resource" uid="uid://dwyaca4hrasm5" path="res://Resources/Desafíos/desafio_obten_todas_monedas.tres" id="21_8p0w5"]
+[ext_resource type="Resource" uid="uid://1ryeuubk3sm3" path="res://Resources/Desafíos/desafio_puntaje.tres" id="22_5wylj"]
+[ext_resource type="Resource" uid="uid://8j0s82mix5h4" path="res://Resources/Desafíos/desafio_sin_potenciadores.tres" id="23_ff4ob"]
+[ext_resource type="Resource" uid="uid://y14mj1xj2s8j" path="res://Resources/Desafíos/desafio_todos_niveles.tres" id="24_ftgd0"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_m1f37"]
 shader = ExtResource("1_6dpht")
@@ -144,6 +167,8 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_0yhtk")
+iconos = Array[ExtResource("2_xqern")]([ExtResource("3_8llre"), ExtResource("4_pxymf"), ExtResource("5_rirxv"), ExtResource("6_wq1ys"), ExtResource("7_68ys3"), ExtResource("8_8olgb"), ExtResource("9_27kqo"), ExtResource("10_0067x"), ExtResource("11_q2jf7"), ExtResource("12_534jc"), ExtResource("13_pv5fy"), ExtResource("14_bjnwb")])
+desafios = Array[ExtResource("15_t4pek")]([ExtResource("16_fe8ot"), ExtResource("17_f4jui"), ExtResource("18_e2wf4"), ExtResource("19_3drnr"), ExtResource("20_calr7"), ExtResource("21_8p0w5"), ExtResource("22_5wylj"), ExtResource("23_ff4ob"), ExtResource("24_ftgd0")])
 
 [node name="Fondo" type="ColorRect" parent="." unique_id=1117359587]
 material = SubResource("ShaderMaterial_m1f37")
