@@ -11,6 +11,8 @@ var fecha = Time.get_date_string_from_system()
 var estado_escena: int
 var partidas_mostradas: bool
 var ultimo_boton_fechas: Control
+var fechas_hijas: Array[Node]
+var partidas_hijas: Array[Node]
 var meses = [
 	"Enero", 
 	"Febrero", 
@@ -41,6 +43,7 @@ func _ready() -> void:
 			else:
 				nuevo_boton.text = ruta[1] + "\n" + str(sesiones.size()) + " partidas"
 			#print(ruta[1], " -> ", sesiones.size(), " sesiones")
+	fechas_hijas = fechas_container.get_children()
 	scroll_container.get_v_scroll_bar().value = 0
 	GlobalSignal.boton_sesion_click.connect(_on_boton_seleccionado)
 	GlobalSignal.boton_partida_click.connect(_on_boton_partida_seleccionado)
@@ -92,6 +95,7 @@ func _on_boton_seleccionado(ruta_boton: String) -> void:
 		nuevo_boton.text = "Partida %d \n %s" % [(i+1), fecha_boton_actual]
 		nuevo_boton.data_partida = sesion
 	await get_tree().process_frame
+	partidas_hijas = sesiones_container.get_children()
 	primer_boton_de(sesiones_container).grab_focus()
 
 func _on_boton_partida_seleccionado(datos_partida: Game.SesionData) -> void:
@@ -101,3 +105,31 @@ func _on_boton_partida_seleccionado(datos_partida: Game.SesionData) -> void:
 
 func primer_boton_de(grid: GridContainer) -> Control:
 	return grid.get_child(0)
+
+func _on_buscador_text_changed(new_text: String) -> void:
+	if estado_escena == 0:
+		if new_text == "":
+			for f in fechas_hijas:
+				f.visible = true
+			return
+		for f in fechas_hijas:
+			if f is Button:
+				var fecha_text = f.text
+				if fecha_text.to_lower().contains(new_text.to_lower()):
+					f.visible = true
+					#print("Coincidencia encontrada: ", fecha_text)
+				else:
+					f.visible = false
+	elif estado_escena == 1:
+		if new_text == "":
+			for f in partidas_hijas:
+				f.visible = true
+			return
+		for f in partidas_hijas:
+			if f is Button:
+				var fecha_text = f.text
+				if fecha_text.to_lower().contains(new_text.to_lower()):
+					f.visible = true
+					#print("Coincidencia encontrada: ", fecha_text)
+				else:
+					f.visible = false

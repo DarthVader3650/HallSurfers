@@ -64,10 +64,10 @@ script = ExtResource("9_ek5yf")
 [node name="ControlTiempo" parent="." unique_id=1369788868 instance=ExtResource("3_u2x6e")]
 
 [node name="Player" parent="." unique_id=651563679 instance=ExtResource("2_u2x6e")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.357, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2978381, 0)
 
 [node name="Camera3D" type="Camera3D" parent="Player" unique_id=890704836]
-transform = Transform3D(1, 0, 0, 0, 0.9396927, 0.34202012, 0, -0.34202012, 0.9396927, 0, 1.71, 1.9)
+transform = Transform3D(1, 0, 0, 0, 0.9396927, 0.34202012, 0, -0.34202012, 0.9396927, 0, 2.57, 2.51)
 
 [node name="AreaChoque" type="Area3D" parent="Player" unique_id=1627559442]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.088624)

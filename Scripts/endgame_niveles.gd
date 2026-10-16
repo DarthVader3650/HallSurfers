@@ -23,6 +23,7 @@ const DESAFIO_100_PUNTOS = preload("uid://dlkd4j8kbydof")
 var perdio_jugador: bool
 var actualizar_puntuacion: bool
 var valor_a_restar: int
+var fecha_hoy = Time.get_date_dict_from_system()
 
 func _ready() -> void:
 	actualizar_puntuacion = false
@@ -48,6 +49,9 @@ func toggle_pause() -> void:
 	var user: Game.UserData = Game.get_current_user()
 	var puntuacion_obtenida: int
 	
+	if user.sesiones_mensuales == []:
+		user.sesiones_mensuales.resize(12)
+	
 	if actualizar_puntuacion:
 		puntuacion_obtenida = player.monedas_recolectadas*10 + (-int(player.position.z))*10 - valor_a_restar
 	else:
@@ -66,11 +70,13 @@ func toggle_pause() -> void:
 		user.add_progreso(DESAFIO_25_SALTOS.id, clamp(player.saltos, 0, DESAFIO_25_SALTOS.max_valor), DESAFIO_25_SALTOS.max_valor)
 		user.monedas += player.monedas_recolectadas
 		user.partidas_totales += 1
+		user.sesiones_mensuales[fecha_hoy.month - 1] += 1
 		Game.save_game()
 	else:
 		var monedas_recolectadas_juego_fallido: int = int(player.monedas_recolectadas/2)
 		user.monedas += monedas_recolectadas_juego_fallido
 		user.partidas_totales += 1
+		user.sesiones_mensuales[fecha_hoy.month - 1] += 1
 		Game.save_game()
 		monedas_obtenidas.text = "Monedas obtenidas: " + str(monedas_recolectadas_juego_fallido)
 		

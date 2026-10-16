@@ -1,11 +1,12 @@
 [gd_scene format=3 uid="uid://ds05a37p57ur5"]
 
 [ext_resource type="Script" uid="uid://0r3wep5qhb2b" path="res://Scripts/player.gd" id="1_v0iea"]
+[ext_resource type="PackedScene" uid="uid://dq0d53k0x4w36" path="res://Scenes/rogue.tscn" id="2_cvnsp"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_g4v7s"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_57qmd"]
-albedo_color = Color(0.1808188, 0.6713287, 0.83784914, 1)
+albedo_color = Color(0.18039216, 0.67058825, 0.8392157, 1)
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_yf5fn"]
 
@@ -19,5 +20,9 @@ shape = SubResource("CapsuleShape3D_g4v7s")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=109713564]
 transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 0, 0, 0)
+visible = false
 material_override = SubResource("StandardMaterial3D_57qmd")
 mesh = SubResource("CapsuleMesh_yf5fn")
+
+[node name="Rogue" parent="." unique_id=884353869 instance=ExtResource("2_cvnsp")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, -0.8, 0)

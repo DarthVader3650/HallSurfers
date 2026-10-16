@@ -14,7 +14,7 @@ func añadir_fila() -> void:
 	for user in usuarios_con_record:
 		var fila = filas.instantiate()
 		leaderboard.add_child(fila)
-		fila.set_data(user.id, user.name, user.mejor_puntuacion, user.monedas)
+		fila.set_data(user.id, user.name, user.mejor_puntuacion, user.partidas_totales)
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("volver"):

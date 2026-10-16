@@ -127,5 +127,5 @@ horizontal_alignment = 1
 [node name="MonedasObtenidas" type="Label" parent="MarginContainer/VBoxContainer/ScrollContainer/Leaderboard/HBoxContainer" unique_id=1905530957]
 custom_minimum_size = Vector2(150, 0)
 layout_mode = 2
-text = "Monedas"
+text = "Partidas totales"
 horizontal_alignment = 1

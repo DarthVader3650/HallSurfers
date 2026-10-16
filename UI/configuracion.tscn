@@ -252,7 +252,7 @@ layout_mode = 2
 [node name="Label" type="Label" parent="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer/ObstaculosContainer" unique_id=1838978314]
 layout_mode = 2
 size_flags_horizontal = 3
-text = "Cantidad de obstáculos aleatorizados: "
+text = "Cantidad obstáculos aleatorizados: "
 
 [node name="Cantidad" type="SpinBox" parent="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer/ObstaculosContainer" unique_id=205677150]
 unique_name_in_owner = true
@@ -297,7 +297,7 @@ layout_mode = 2
 [node name="Label" type="Label" parent="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer/TiempoContainer" unique_id=514051997]
 layout_mode = 2
 size_flags_horizontal = 3
-text = "Tiempo de la sesión (en segundos): "
+text = "Tiempo sesión infinita (en segundos): "
 
 [node name="TiempoTotal" type="SpinBox" parent="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer/TiempoContainer" unique_id=1630811697]
 unique_name_in_owner = true
@@ -313,7 +313,7 @@ layout_mode = 2
 [node name="Label" type="Label" parent="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer/IntentosContainer" unique_id=117124584]
 layout_mode = 2
 size_flags_horizontal = 3
-text = "Choques permitidos: "
+text = "N° choques permitidos: "
 
 [node name="Choques" type="SpinBox" parent="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer/IntentosContainer" unique_id=223557020]
 unique_name_in_owner = true

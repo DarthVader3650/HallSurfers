@@ -4,7 +4,6 @@
 [ext_resource type="FontFile" uid="uid://8o3atitilpiu" path="res://Fonts/Lexend_deca_font/static/LexendDeca-Bold.ttf" id="1_5p224"]
 [ext_resource type="FontFile" uid="uid://7pbfwphor6x7" path="res://Fonts/Lexend_deca_font/static/LexendDeca-Medium.ttf" id="2_1tha1"]
 [ext_resource type="Texture2D" uid="uid://cx0w4472ysket" path="res://Iconos/iconos_tutorial/calibracion_image_sin_fondo.png" id="3_p2c7b"]
-[ext_resource type="Script" uid="uid://cfjk20q0olly2" path="res://Scripts/start_button.gd" id="5_p2c7b"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lh0qu"]
 bg_color = Color(0.6826774, 0.7114155, 0.8275769, 1)
@@ -245,7 +244,6 @@ theme_override_styles/pressed = SubResource("StyleBoxFlat_5p224")
 theme_override_styles/hover = SubResource("StyleBoxFlat_1tha1")
 theme_override_styles/focus = SubResource("StyleBoxFlat_p2c7b")
 text = "Comenzar"
-script = ExtResource("5_p2c7b")
 
 [node name="Timer" type="Timer" parent="." unique_id=1306665413]
 wait_time = 4.0

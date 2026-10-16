@@ -1,5 +1,7 @@
 extends CharacterBody3D
 
+@onready var rogue: CharacterModel = $Rogue
+
 const jump_velocity = 4.5
 const dash_distance = 3
 const dash_speed = 15.0
@@ -10,6 +12,7 @@ var advertencias_brazo: int
 var se_advirtio: bool
 var advertencias_codo: int
 var se_advirtio_codo: bool
+var esquivando: bool = false
 
 @export var ventana_sincronizacion: float = 0.15  # tolerancia en segundos entre ambos giroscopios (important!!)
 @export var umbral_giro_individual: float = 1.0
@@ -41,6 +44,7 @@ var monedas_recolectadas: int
 var cold_down_time: float = 0.5
 var cold_down_delta:float = 0
 var salto: bool = false
+var en_salto: bool = false
 
 var carril_jugador: int = 1 # 0 izquierda, 1 centro y 2 derecha.
 
@@ -55,6 +59,7 @@ var puede_moverse: bool = false
 var se_actualizo_posicion: bool = false
 
 func _ready() -> void:
+	rogue.play(&"Idle")
 	advertencias_brazo = 0
 	advertencias_codo = 0
 	monedas_recolectadas = 0
@@ -63,6 +68,7 @@ func _ready() -> void:
 	posicion_antigua = global_position
 	if grid_map:
 		ultimo_z_limpiado = grid_map.local_to_map(global_position).z
+	rogue.dodge_finished.connect(func(): esquivando = false)
 	GlobalSignal.cuenta_regresiva_terminada.connect(func(): puede_moverse = true)
 	GlobalSignal.reiniciar_en_checkpoint.connect(actualizar_posicion)
 	GlobalSignal.llego_a_checkpoint.connect(limpiar_bloques_hasta_checkpoint)
@@ -122,6 +128,7 @@ func _process(delta):
 				#print("No se está flexionando un brazo!!!")
 			velocity.y = jump_velocity
 			salto = true
+			en_salto = true
 			saltos += 1
 		elif Game.grado_de_flexion + 10.0 < prom_grado_joy_cons and not se_advirtio:
 				advertencias_brazo += 1
@@ -157,6 +164,12 @@ func _process(delta):
 					cold_down_delta = 0
 					carril_jugador += sign(prom_velocidad_y)
 					esquives += 1
+					if sign(prom_velocidad_y) == 1 and not esquivando:
+						esquivando = true
+						rogue.play(&"Esquivar_der")
+					elif sign(prom_velocidad_y) == -1 and not esquivando:
+						esquivando = true
+						rogue.play(&"Esquivar_izq")
 					# evita que el mismo gesto se cuente dos veces seguidas
 					tiempo_desde_giro_izq = 999.0
 					tiempo_desde_giro_der = 999.0
@@ -185,6 +198,22 @@ func _process(delta):
 		if tiempo_sin_avanzar >= tiempo_maximo_atascado:
 			GlobalSignal.nivel_fallido.emit()
 		posicion_antigua = global_position
+		update_animaciones()
+
+func update_animaciones() -> void:
+	if is_on_floor():
+		en_salto = false
+	if esquivando:
+		return
+	if not is_on_floor():
+		if en_salto:
+			rogue.play(&"Jump")
+		else:
+			rogue.play(&"Aterrizaje")
+	elif tiempo_sin_avanzar > 0.0:
+		rogue.play(&"Idle")
+	else:
+		rogue.play(&"Running")
 
 func limpiar_bloques_pasados() -> void:
 	if not grid_map:

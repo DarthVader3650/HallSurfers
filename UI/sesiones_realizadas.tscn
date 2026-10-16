@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://dpuagplh4odu" path="res://UI/boton_fechas.tscn" id="2_lmopx"]
 [ext_resource type="FontFile" uid="uid://8o3atitilpiu" path="res://Fonts/Lexend_deca_font/static/LexendDeca-Bold.ttf" id="3_lmopx"]
 [ext_resource type="PackedScene" uid="uid://b32aif0djysk3" path="res://UI/boton_sesiones.tscn" id="3_vu6sh"]
+[ext_resource type="Texture2D" uid="uid://by3o1mfa3vusw" path="res://Iconos/Magnifying Glass White 64px.png" id="7_e2wac"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_vu6sh"]
 shader = ExtResource("1_6q2ye")
@@ -19,6 +20,28 @@ corner_radius_top_left = 20
 corner_radius_top_right = 20
 corner_radius_bottom_right = 20
 corner_radius_bottom_left = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_y121g"]
+bg_color = Color(0.16943878, 0.21267197, 0.38757315, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+expand_margin_left = 10.0
+expand_margin_right = 10.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_djuh4"]
+bg_color = Color(0.16943878, 0.21267197, 0.38757315, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+expand_margin_left = 10.0
+expand_margin_right = 10.0
 
 [node name="SesionesRealizadas" type="Control" unique_id=266110799]
 layout_mode = 3
@@ -81,12 +104,27 @@ grow_horizontal = 2
 grow_vertical = 0
 theme_override_styles/panel = SubResource("StyleBoxFlat_e2wac")
 
+[node name="Control" type="Control" parent="MarginContainer/VBoxContainer" unique_id=1815028531]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+
+[node name="Buscador" type="LineEdit" parent="MarginContainer/VBoxContainer" unique_id=1803262697]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_y121g")
+theme_override_styles/focus = SubResource("StyleBoxFlat_djuh4")
+placeholder_text = "Escribe una fecha"
+alignment = 1
+max_length = 30
+right_icon = ExtResource("7_e2wac")
+icon_expand_mode = 1
+
 [node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer" unique_id=274942512]
 layout_mode = 2
 size_flags_vertical = 3
-theme_override_constants/margin_left = 20
+theme_override_constants/margin_left = 30
 theme_override_constants/margin_top = 10
-theme_override_constants/margin_right = 20
+theme_override_constants/margin_right = 30
 theme_override_constants/margin_bottom = 10
 
 [node name="ScrollContainer2" type="ScrollContainer" parent="MarginContainer/VBoxContainer/MarginContainer" unique_id=873435553]
@@ -107,3 +145,5 @@ follow_focus = true
 unique_name_in_owner = true
 layout_mode = 2
 columns = 3
+
+[connection signal="text_changed" from="MarginContainer/VBoxContainer/Buscador" to="." method="_on_buscador_text_changed"]

@@ -14,6 +14,7 @@ var nivel_escogido = Game.nivel_escogido
 var tiempo_en_curso: int = 0
 
 func _ready() -> void:
+	comenzar.grab_focus()
 	var tween_2 = self.create_tween()
 	tween_2.tween_property(self, "modulate:a", 1.0, 1.0)\
 			.set_ease(Tween.EASE_OUT)\
