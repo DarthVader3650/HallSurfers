@@ -86,12 +86,16 @@ theme_override_constants/margin_top = 40
 theme_override_constants/margin_right = 40
 theme_override_constants/margin_bottom = 40
 
-[node name="ContainerGrafico" type="CenterContainer" parent="MarginContainer" unique_id=1069721294]
+[node name="ContainerGrafico" type="ScrollContainer" parent="MarginContainer" unique_id=1930516684]
+custom_minimum_size = Vector2(900, 0)
 layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+vertical_scroll_mode = 0
 script = ExtResource("2_4ptfr")
 
 [node name="EstadisticasPlot" type="PanelContainer" parent="MarginContainer/ContainerGrafico" unique_id=808199690]
-custom_minimum_size = Vector2(900, 578)
+custom_minimum_size = Vector2(2000, 578)
 layout_mode = 2
 theme_type_variation = &"TauPlot"
 script = ExtResource("3_smx4n")
@@ -99,7 +103,7 @@ metadata/_custom_type_script = "uid://dnhvsf2wip771"
 
 [node name="EstadisticasGrados" type="PanelContainer" parent="MarginContainer/ContainerGrafico" unique_id=1724095408]
 visible = false
-custom_minimum_size = Vector2(900, 578)
+custom_minimum_size = Vector2(2000, 578)
 layout_mode = 2
 theme_type_variation = &"TauPlot"
 script = ExtResource("3_smx4n")
@@ -107,7 +111,7 @@ metadata/_custom_type_script = "uid://dnhvsf2wip771"
 
 [node name="EstadisticasRotaciones" type="PanelContainer" parent="MarginContainer/ContainerGrafico" unique_id=1156522899]
 visible = false
-custom_minimum_size = Vector2(900, 578)
+custom_minimum_size = Vector2(2000, 578)
 layout_mode = 2
 theme_type_variation = &"TauPlot"
 script = ExtResource("3_smx4n")

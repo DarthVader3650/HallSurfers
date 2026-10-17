@@ -258,6 +258,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_8cxyx")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="WarningControles" unique_id=520622421]
@@ -306,6 +307,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_8cxyx")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="WarningSensores" unique_id=72797245]

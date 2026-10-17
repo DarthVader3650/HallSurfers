@@ -1,4 +1,4 @@
-extends CenterContainer
+extends ScrollContainer
 
 # Son arreglos con 168 elementos
 var arreglo_grados: Array = Game.arreglo_de_grados

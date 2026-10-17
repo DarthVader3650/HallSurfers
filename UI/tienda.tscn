@@ -245,6 +245,7 @@ theme_override_constants/margin_bottom = 10
 
 [node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/VBoxContainer/MainContent/MarginContainer2" unique_id=1214712496]
 layout_mode = 2
+mouse_filter = 2
 follow_focus = true
 
 [node name="SkinsContainer" type="GridContainer" parent="MarginContainer/VBoxContainer/MainContent/MarginContainer2/ScrollContainer" unique_id=1893480372]
@@ -254,6 +255,7 @@ columns = 4
 
 [node name="ScrollContainer2" type="ScrollContainer" parent="MarginContainer/VBoxContainer/MainContent/MarginContainer2" unique_id=755927351]
 layout_mode = 2
+mouse_filter = 2
 follow_focus = true
 
 [node name="BannersContainer" type="GridContainer" parent="MarginContainer/VBoxContainer/MainContent/MarginContainer2/ScrollContainer2" unique_id=280988193]

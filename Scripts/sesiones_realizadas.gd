@@ -47,6 +47,9 @@ func _ready() -> void:
 	scroll_container.get_v_scroll_bar().value = 0
 	GlobalSignal.boton_sesion_click.connect(_on_boton_seleccionado)
 	GlobalSignal.boton_partida_click.connect(_on_boton_partida_seleccionado)
+	if Game.boton_ruta:
+		_on_boton_seleccionado(Game.boton_ruta)
+		Game.boton_ruta = ""
 
 func listar_archivos_sesiones(id_usuario: int) -> Array[Array]:
 	var carpeta = "user://users_sessions/%d" % id_usuario
@@ -79,6 +82,7 @@ func _unhandled_input(event: InputEvent) -> void:
 				ultimo_boton_fechas.grab_focus()
 
 func _on_boton_seleccionado(ruta_boton: String) -> void:
+	Game.boton_ruta = ruta_boton
 	estado_escena += 1
 	ultimo_boton_fechas = get_viewport().gui_get_focus_owner()
 	scroll_container.hide()
@@ -89,7 +93,9 @@ func _on_boton_seleccionado(ruta_boton: String) -> void:
 	var sesiones = Game.cargar_json(ruta_boton)
 	for i in range(sesiones.size()):
 		var sesion = sesiones[i]
-		var fecha_boton_actual = Time.get_datetime_string_from_unix_time(sesion.fecha, true)
+		var tz := Time.get_time_zone_from_system()
+		var local_time = sesion.fecha + tz.bias * 60
+		var fecha_boton_actual = Time.get_datetime_string_from_unix_time(local_time, true)
 		var nuevo_boton = boton_partida.instantiate()
 		sesiones_container.add_child(nuevo_boton)
 		nuevo_boton.text = "Partida %d \n %s" % [(i+1), fecha_boton_actual]

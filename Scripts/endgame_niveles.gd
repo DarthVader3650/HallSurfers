@@ -100,6 +100,9 @@ func toggle_pause() -> void:
 	sesion.rotaciones_brazo = Game.arreglo_de_rotaciones.duplicate()
 	Game.guardar_datos_usuario(user.id, sesion.to_dicc())
 	
+	player.grados_totales_obtenidos.clear()
+	player.rotaciones_totales_obtenidas.clear()
+	
 	if Game.cantidad_de_choques == Game.numero_intentos:
 		print("No se puede volver a un checkpoint, lo siento")
 		volver_checkpoint.visible = false

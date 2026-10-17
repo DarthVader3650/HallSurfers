@@ -1,4 +1,4 @@
-extends CenterContainer
+extends ScrollContainer
 
 var user: Game.UserData = Game.get_current_user()
 var fecha = Time.get_date_string_from_system()
