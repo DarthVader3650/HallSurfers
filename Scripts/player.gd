@@ -105,7 +105,7 @@ func _process(delta):
 			tiempo_desde_giro_der = 0.0
 		
 		#var velocidad_y = -gyro.y
-		var prom_velocidad_y = -(gyro_1.y + gyro.y)/2
+		var prom_velocidad_y = -(gyro_1.y + gyro.y)/2 #radianes por segundo
 		
 		var prom_grado_joy_cons = (inclinacion_difference_left + inclinacion_difference_right)/2
 		#var movimiento_puro: Vector3 = accel - gravity_joy

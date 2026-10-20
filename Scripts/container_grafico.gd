@@ -13,9 +13,24 @@ var grados_generado := false
 var rotaciones_generado := false
 
 func _ready() -> void:
+	adaptar_tamaño_grafico(arreglo_grados, arreglo_rotaciones, estadisticas_grados)
+	adaptar_tamaño_grafico(arreglo_grados, arreglo_rotaciones, estadisticas_plot)
+	adaptar_tamaño_grafico(arreglo_grados, arreglo_rotaciones, estadisticas_rotaciones)
+	await get_tree().process_frame
 	grafico_actual = 0
 	_setup_test_7()
-	
+
+func adaptar_tamaño_grafico(arreglo_1: Array, arreglo_2: Array, plot: TauPlot) -> void:
+	var arreglo_mas_grande: Array
+	if arreglo_1.size() > arreglo_2.size():
+		arreglo_mas_grande.assign(arreglo_1)
+	else:
+		arreglo_mas_grande.assign(arreglo_2)
+	var minimo_x: float = 900.0
+	if arreglo_mas_grande.size()*10 > minimo_x:
+		minimo_x = arreglo_mas_grande.size()*9
+	plot.custom_minimum_size = Vector2(minimo_x, 578.0)
+
 func time_array(arreglo: Array, intervalo_tiempo: float) -> Array:
 	var nuevo_arreglo: Array
 	for i in range(arreglo.size()):

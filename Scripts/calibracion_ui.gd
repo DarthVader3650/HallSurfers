@@ -55,6 +55,8 @@ func _on_comenzar_pressed() -> void:
 		get_tree().change_scene_to_file("res://Scenes/nivel_uno.tscn")
 	elif nivel_escogido == 2:
 		get_tree().change_scene_to_file("res://Scenes/nivel_dos.tscn")
+	elif nivel_escogido == 0:
+		get_tree().change_scene_to_file("res://Scenes/world.tscn")
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("volver"):

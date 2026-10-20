@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://1w1kuyq6vy5f" path="res://UI/hud.tscn" id="5_fo5ed"]
 [ext_resource type="Script" uid="uid://bd4puimwncbjd" path="res://Scripts/hud.gd" id="7_k7acu"]
 [ext_resource type="PackedScene" uid="uid://8oelyjraayyw" path="res://UI/endgame.tscn" id="9_5v1tr"]
+[ext_resource type="PackedScene" uid="uid://7625jb71d3xf" path="res://UI/timer_inicio_nivel.tscn" id="10_0fj1v"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_a02cp"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -46,7 +47,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -48)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3569915, 0)
 
 [node name="Camera3D" type="Camera3D" parent="Player" unique_id=252763924]
-transform = Transform3D(1, 0, 0, 0, 0.9396927, 0.34202015, 0, -0.34202015, 0.9396927, 0, 1.5, 1.8837578)
+transform = Transform3D(1, 0, 0, 0, 0.9396927, 0.34202015, 0, -0.34202015, 0.9396927, 0, 2.57, 2.51)
 
 [node name="AreaChoque" type="Area3D" parent="Player" unique_id=1897765729]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.088624)
@@ -73,5 +74,7 @@ one_shot = true
 
 [node name="Endgame" parent="." unique_id=50540981 instance=ExtResource("9_5v1tr")]
 process_mode = 3
+
+[node name="Control" parent="." unique_id=1369788868 instance=ExtResource("10_0fj1v")]
 
 [connection signal="body_entered" from="Player/AreaChoque" to="." method="_on_area_choque_body_entered"]

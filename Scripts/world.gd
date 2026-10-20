@@ -23,8 +23,13 @@ var posicion_monedas_inicial: int = -4
 var posicion_monedas_final: int = -70
 
 func _ready() -> void:
+	Game.cantidad_de_choques = 0
+	Game.arreglo_de_grados.assign([])
+	Game.arreglo_de_rotaciones.assign([])
+	Game.carriles_juego.assign(carriles)
+	GlobalSignal.nivel_fallido.connect(recibir_nivel_fallido)
 	timer.wait_time = Game.tiempo_sesion
-	await get_tree().create_timer(3.0).timeout
+	await GlobalSignal.cuenta_regresiva_terminada
 	timer.start()
 	for i in Game.cantidad_obstaculos:
 		var cell := Vector3i(carriles.pick_random(), 0, randi_range(-5, -70))
@@ -37,6 +42,10 @@ func _physics_process(delta: float) -> void:
 		spawn_suelo()
 		spawn_obstaculos()
 		spawn_monedas()
+	
+func recibir_nivel_fallido() -> void:
+	set_physics_process(false)
+	endgame.finalizar_partida(true)
 
 func spawn_suelo() -> void:
 	var nuevo_suelo = suelos.instantiate()

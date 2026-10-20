@@ -106,6 +106,12 @@ layout_mode = 2
 size_flags_horizontal = 4
 text = "Configuración"
 
+[node name="Credits" type="Button" parent="Panel/VBoxContainer" unique_id=375679376]
+custom_minimum_size = Vector2(250, 60)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Créditos"
+
 [node name="Quit" type="Button" parent="Panel/VBoxContainer" unique_id=406865281]
 custom_minimum_size = Vector2(250, 60)
 layout_mode = 2
@@ -224,4 +230,5 @@ theme_override_fonts/font = ExtResource("7_ev3b6")
 
 [connection signal="pressed" from="Panel/VBoxContainer/Start" to="." method="_on_start_pressed"]
 [connection signal="pressed" from="Panel/VBoxContainer/Options" to="." method="_on_options_pressed"]
+[connection signal="pressed" from="Panel/VBoxContainer/Credits" to="." method="_on_credits_pressed"]
 [connection signal="pressed" from="Panel/VBoxContainer/Quit" to="." method="_on_quit_pressed"]

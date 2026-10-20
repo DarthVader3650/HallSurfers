@@ -282,7 +282,7 @@ layout_mode = 2
 [node name="Label" type="Label" parent="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer/RotacionContainer" unique_id=420987168]
 layout_mode = 2
 size_flags_horizontal = 3
-text = "Velocidad de rotación: "
+text = "Velocidad de rotación (rad/s): "
 
 [node name="rotacionSpeed" type="SpinBox" parent="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer/RotacionContainer" unique_id=1919749698]
 unique_name_in_owner = true

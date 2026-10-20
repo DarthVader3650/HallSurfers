@@ -35,7 +35,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_tree().change_scene_to_file("res://UI/new_menu.tscn")
 
 func _on_correr_sin_parar_pressed() -> void:
-	get_tree().change_scene_to_file("res://Scenes/world.tscn")
+	Game.nivel_escogido = 0
+	get_tree().change_scene_to_file("res://UI/calibracion_ui.tscn")
 
 func _on_niveles_pressed() -> void:
 	if not niveles_presionado:

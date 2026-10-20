@@ -59,3 +59,6 @@ func popUp_message() -> void:
 				.set_trans(Tween.TRANS_QUINT)
 		await tween_2.finished
 		pop_up_en_pantalla = false
+
+func _on_credits_pressed() -> void:
+	print("Vienen los créditos")
