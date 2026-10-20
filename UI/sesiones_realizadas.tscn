@@ -14,6 +14,16 @@ shader_parameter/color_izquierda = Color(0, 0.2901961, 0.6784314, 1)
 shader_parameter/color_derecha = Color(0.79607844, 0.42352942, 0.9019608, 1)
 shader_parameter/punto_inicio = 0.3
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0mymv"]
+bg_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_x81fy"]
+bg_color = Color(0.19680884, 0.4769612, 0.92654896, 1)
+corner_radius_top_left = 1000
+corner_radius_top_right = 1000
+corner_radius_bottom_right = 1000
+corner_radius_bottom_left = 1000
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_e2wac"]
 bg_color = Color(0.5377662, 0.5941488, 0.76813096, 0.78431374)
 corner_radius_top_left = 20
@@ -66,6 +76,67 @@ color = Color(0.5568628, 0.8666667, 0.85490197, 1)
 
 [node name="Barra_controles" parent="." unique_id=487849450 instance=ExtResource("2_iaocc")]
 layout_mode = 1
+offset_left = -341.0
+offset_right = -75.0
+
+[node name="Panel" type="Panel" parent="Barra_controles" unique_id=257824795]
+custom_minimum_size = Vector2(80, 35)
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -5.0
+offset_top = -17.5
+offset_right = 75.0
+offset_bottom = 17.5
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_0mymv")
+
+[node name="Panel2" type="Panel" parent="Barra_controles/Panel" unique_id=456542338]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -41.0
+offset_top = -13.5
+offset_right = -16.0
+offset_bottom = 11.5
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_x81fy")
+
+[node name="X" type="Label" parent="Barra_controles/Panel/Panel2" unique_id=2112161911]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -5.5
+offset_top = -11.5
+offset_right = 7.5
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "X"
+
+[node name="Label" type="Label" parent="Barra_controles/Panel/Panel2" unique_id=60847324]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = 3.0
+offset_top = -10.5
+offset_right = 82.0
+offset_bottom = 12.5
+grow_horizontal = 0
+grow_vertical = 2
+text = "Asistencia"
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=1074181863]
 layout_mode = 1

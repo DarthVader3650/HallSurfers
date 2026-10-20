@@ -52,10 +52,6 @@ corner_radius_bottom_left = 16
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0mymv"]
 draw_center = false
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
 corner_radius_top_left = 5
 corner_radius_top_right = 5
 corner_radius_bottom_right = 5
@@ -270,31 +266,18 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_0mymv")
 text = " Día en sesión: "
 horizontal_alignment = 1
 
-[node name="Sesiones" type="Button" parent="MainContainer/VBoxContainer/HeaderContainer/HBoxContainer/VBoxContainer2" unique_id=7797538]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(176, 40)
-layout_mode = 2
-size_flags_horizontal = 8
-theme_override_fonts/font = ExtResource("4_mi14j")
-theme_override_font_sizes/font_size = 20
-theme_override_styles/normal = SubResource("StyleBoxFlat_8cxyx")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_mi14j")
-theme_override_styles/hover = SubResource("StyleBoxFlat_kdrmh")
-theme_override_styles/focus = SubResource("StyleBoxFlat_kdrmh")
-text = "Sesiones Totales"
-
 [node name="SesionesTotales" type="Button" parent="MainContainer/VBoxContainer/HeaderContainer/HBoxContainer/VBoxContainer2" unique_id=973431898]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(210, 40)
+custom_minimum_size = Vector2(150, 40)
 layout_mode = 2
 size_flags_horizontal = 8
 theme_override_fonts/font = ExtResource("4_mi14j")
-theme_override_font_sizes/font_size = 20
+theme_override_font_sizes/font_size = 24
 theme_override_styles/normal = SubResource("StyleBoxFlat_8cxyx")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_mi14j")
 theme_override_styles/hover = SubResource("StyleBoxFlat_kdrmh")
 theme_override_styles/focus = SubResource("StyleBoxFlat_kdrmh")
-text = "Sesiones Realizadas"
+text = "Sesiones"
 
 [node name="ConfigButton" type="Button" parent="MainContainer/VBoxContainer/HeaderContainer/HBoxContainer" unique_id=1504816600]
 unique_name_in_owner = true
@@ -487,6 +470,5 @@ text = "Partidas totales: "
 [node name="Barra_controles" parent="." unique_id=487849450 instance=ExtResource("5_5pwcb")]
 layout_mode = 1
 
-[connection signal="pressed" from="MainContainer/VBoxContainer/HeaderContainer/HBoxContainer/VBoxContainer2/Sesiones" to="." method="_on_sesiones_pressed"]
 [connection signal="pressed" from="MainContainer/VBoxContainer/HeaderContainer/HBoxContainer/VBoxContainer2/SesionesTotales" to="." method="_on_sesiones_totales_pressed"]
 [connection signal="pressed" from="MainContainer/VBoxContainer/HeaderContainer/HBoxContainer/ConfigButton" to="." method="_on_config_button_pressed"]

@@ -19,6 +19,7 @@
 [ext_resource type="Resource" uid="uid://cwqx8isdbyuy6" path="res://Resources/Skins/skin_11.tres" id="13_bt622"]
 [ext_resource type="Resource" uid="uid://dpc8n1jdma27c" path="res://Resources/Skins/skin_12.tres" id="14_vi3et"]
 [ext_resource type="PackedScene" uid="uid://ckw06x6js1fm0" path="res://UI/barra_controles.tscn" id="18_rt7dj"]
+[ext_resource type="FontFile" uid="uid://8o3atitilpiu" path="res://Fonts/Lexend_deca_font/static/LexendDeca-Bold.ttf" id="19_85kbp"]
 [ext_resource type="FontFile" uid="uid://deab1evts1e1a" path="res://Fonts/Space_Grotesk_font/static/SpaceGrotesk-Bold.ttf" id="20_02kfo"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_44hbh"]
@@ -33,6 +34,60 @@ corner_radius_top_left = 20
 corner_radius_top_right = 20
 corner_radius_bottom_right = 20
 corner_radius_bottom_left = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_658jc"]
+bg_color = Color(0.1599187, 0.22790214, 0.36270973, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_02kfo"]
+bg_color = Color(0.1599187, 0.22790214, 0.36270973, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jfhai"]
+bg_color = Color(0.8080722, 0.5237844, 0.32447615, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vwlia"]
+bg_color = Color(0.5189722, 0.31369385, 0.1636338, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fgt74"]
+bg_color = Color(0.8786367, 0.6040073, 0.4141938, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mwy7b"]
+bg_color = Color(0.8786367, 0.6040073, 0.4141938, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0mymv"]
 bg_color = Color(0.6509804, 0.5568628, 0.7294118, 0.5647059)
@@ -155,6 +210,38 @@ unique_name_in_owner = true
 layout_mode = 2
 columns = 5
 
+[node name="HBoxContainer2" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=322312794]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer2" unique_id=1427238774]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_y5ck0")
+theme_override_font_sizes/font_size = 24
+text = "Cambiar nombre de usuario: "
+
+[node name="NuevoNombre" type="LineEdit" parent="MarginContainer/VBoxContainer/HBoxContainer2" unique_id=331430755]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_658jc")
+theme_override_styles/focus = SubResource("StyleBoxFlat_02kfo")
+placeholder_text = "Escribe un nombre"
+alignment = 1
+max_length = 50
+clear_button_enabled = true
+
+[node name="CambiarButton" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer2" unique_id=1054213579]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(90, 0)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("19_85kbp")
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_jfhai")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_vwlia")
+theme_override_styles/hover = SubResource("StyleBoxFlat_fgt74")
+theme_override_styles/focus = SubResource("StyleBoxFlat_mwy7b")
+text = "Cambiar"
+
 [node name="Barra_controles" parent="." unique_id=487849450 instance=ExtResource("18_rt7dj")]
 layout_mode = 1
 
@@ -241,5 +328,6 @@ text = "¡Ícono cambiado!"
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[connection signal="pressed" from="MarginContainer/VBoxContainer/HBoxContainer2/CambiarButton" to="." method="_on_cambiar_button_pressed"]
 [connection signal="pressed" from="FondoConfirmacion/ConfirmacionContainer/HBoxContainer/SiButton" to="." method="_on_si_button_pressed"]
 [connection signal="pressed" from="FondoConfirmacion/ConfirmacionContainer/HBoxContainer/NoButton" to="." method="_on_no_button_pressed"]

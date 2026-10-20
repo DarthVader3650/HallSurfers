@@ -24,6 +24,8 @@ var cantidad_de_niveles: int = 2
 var posicion_checkpoint: Vector3
 var cantidad_de_choques: int
 var boton_ruta: String
+var asistencia: Array = []
+var año_asistencia: String
 const DESAFIO_DIAMANTE = preload("uid://cksmcctf3418l")
 const ICON = preload("uid://bh1byf0odu58h")
 

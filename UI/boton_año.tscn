@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://dvcjpfvoucrgt"]
+
+[ext_resource type="FontFile" uid="uid://7pbfwphor6x7" path="res://Fonts/Lexend_deca_font/static/LexendDeca-Medium.ttf" id="1_t0o5v"]
+[ext_resource type="Script" uid="uid://bpv6ivjgivgar" path="res://Scripts/boton_año.gd" id="2_csuq3"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0mymv"]
+bg_color = Color(0.47321814, 0.6655401, 0.34458688, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_csuq3"]
+bg_color = Color(0.18629578, 0.28010303, 0.12185771, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pn2q0"]
+bg_color = Color(0.47321814, 0.6655401, 0.34458688, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.23334318, 0.3123237, 0.19046918, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+
+[node name="BotonAño" type="Button" unique_id=993489492]
+custom_minimum_size = Vector2(320, 100)
+offset_right = 8.0
+offset_bottom = 8.0
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = ExtResource("1_t0o5v")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_0mymv")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_csuq3")
+theme_override_styles/hover = SubResource("StyleBoxFlat_pn2q0")
+theme_override_styles/focus = SubResource("StyleBoxFlat_pn2q0")
+script = ExtResource("2_csuq3")
+
+[connection signal="pressed" from="." to="." method="_on_pressed"]

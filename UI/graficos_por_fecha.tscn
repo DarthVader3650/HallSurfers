@@ -91,6 +91,7 @@ custom_minimum_size = Vector2(900, 0)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
+follow_focus = true
 vertical_scroll_mode = 0
 script = ExtResource("2_4ptfr")
 

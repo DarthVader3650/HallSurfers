@@ -6,6 +6,7 @@ extends Control
 @onready var sesiones_container: GridContainer = %SesionesContainer
 @onready var scroll_container: ScrollContainer = $MarginContainer/VBoxContainer/MarginContainer/ScrollContainer
 @onready var scroll_container_2: ScrollContainer = $MarginContainer/VBoxContainer/MarginContainer/ScrollContainer2
+@onready var buscador: LineEdit = %Buscador
 var user: Game.UserData = Game.get_current_user()
 var fecha = Time.get_date_string_from_system()
 var estado_escena: int
@@ -13,43 +14,29 @@ var partidas_mostradas: bool
 var ultimo_boton_fechas: Control
 var fechas_hijas: Array[Node]
 var partidas_hijas: Array[Node]
-var meses = [
-	"Enero", 
-	"Febrero", 
-	"Marzo", 
-	"Abril", 
-	"Mayo", 
-	"Junio", 
-	"Julio", 
-	"Agosto", 
-	"Septiembre", 
-	"Octubre",
-	"Noviembre",
-	"Diciembre"
-]
 
 func _ready() -> void:
 	estado_escena = 0
 	var json_sesiones = listar_archivos_sesiones(user.id)
-	#print(json_sesiones)
-	for ruta in json_sesiones:
-		var sesiones = Game.cargar_json(ruta[0])
-		if sesiones != null:
-			var nuevo_boton = boton_fecha.instantiate()
-			fechas_container.add_child(nuevo_boton)
-			nuevo_boton.ruta_sesion = ruta[0]
-			if sesiones.size() == 1:
-				nuevo_boton.text = ruta[1] + "\n" + str(sesiones.size()) + " partida"
-			else:
-				nuevo_boton.text = ruta[1] + "\n" + str(sesiones.size()) + " partidas"
-			#print(ruta[1], " -> ", sesiones.size(), " sesiones")
-	fechas_hijas = fechas_container.get_children()
-	scroll_container.get_v_scroll_bar().value = 0
-	GlobalSignal.boton_sesion_click.connect(_on_boton_seleccionado)
-	GlobalSignal.boton_partida_click.connect(_on_boton_partida_seleccionado)
-	if Game.boton_ruta:
-		_on_boton_seleccionado(Game.boton_ruta)
-		Game.boton_ruta = ""
+	if not json_sesiones.is_empty():
+		for ruta in json_sesiones:
+			var sesiones = Game.cargar_json(ruta[0])
+			if sesiones != null:
+				var nuevo_boton = boton_fecha.instantiate()
+				fechas_container.add_child(nuevo_boton)
+				nuevo_boton.ruta_sesion = ruta[0]
+				if sesiones.size() == 1:
+					nuevo_boton.text = ruta[1] + "\n" + str(sesiones.size()) + " partida"
+				else:
+					nuevo_boton.text = ruta[1] + "\n" + str(sesiones.size()) + " partidas"
+				#print(ruta[1], " -> ", sesiones.size(), " sesiones")
+		fechas_hijas = fechas_container.get_children()
+		scroll_container.get_v_scroll_bar().value = 0
+		GlobalSignal.boton_sesion_click.connect(_on_boton_seleccionado)
+		GlobalSignal.boton_partida_click.connect(_on_boton_partida_seleccionado)
+		if Game.boton_ruta:
+			_on_boton_seleccionado(Game.boton_ruta)
+			Game.boton_ruta = ""
 
 func listar_archivos_sesiones(id_usuario: int) -> Array[Array]:
 	var carpeta = "user://users_sessions/%d" % id_usuario
@@ -80,6 +67,9 @@ func _unhandled_input(event: InputEvent) -> void:
 			estado_escena -= 1
 			if ultimo_boton_fechas:
 				ultimo_boton_fechas.grab_focus()
+	elif event.is_action_pressed("asistencia"):
+		
+		get_tree().change_scene_to_file("res://UI/asistencia.tscn")
 
 func _on_boton_seleccionado(ruta_boton: String) -> void:
 	Game.boton_ruta = ruta_boton
@@ -113,29 +103,32 @@ func primer_boton_de(grid: GridContainer) -> Control:
 	return grid.get_child(0)
 
 func _on_buscador_text_changed(new_text: String) -> void:
-	if estado_escena == 0:
-		if new_text == "":
+	if not fechas_hijas.is_empty():
+		if estado_escena == 0:
+			if new_text == "":
+				for f in fechas_hijas:
+					f.visible = true
+				return
 			for f in fechas_hijas:
-				f.visible = true
-			return
-		for f in fechas_hijas:
-			if f is Button:
-				var fecha_text = f.text
-				if fecha_text.to_lower().contains(new_text.to_lower()):
+				if f is Button:
+					var fecha_text = f.text
+					if fecha_text.to_lower().contains(new_text.to_lower()):
+						f.visible = true
+						#print("Coincidencia encontrada: ", fecha_text)
+					else:
+						f.visible = false
+		elif estado_escena == 1:
+			if new_text == "":
+				for f in partidas_hijas:
 					f.visible = true
-					#print("Coincidencia encontrada: ", fecha_text)
-				else:
-					f.visible = false
-	elif estado_escena == 1:
-		if new_text == "":
+				return
 			for f in partidas_hijas:
-				f.visible = true
-			return
-		for f in partidas_hijas:
-			if f is Button:
-				var fecha_text = f.text
-				if fecha_text.to_lower().contains(new_text.to_lower()):
-					f.visible = true
-					#print("Coincidencia encontrada: ", fecha_text)
-				else:
-					f.visible = false
+				if f is Button:
+					var fecha_text = f.text
+					if fecha_text.to_lower().contains(new_text.to_lower()):
+						f.visible = true
+						#print("Coincidencia encontrada: ", fecha_text)
+					else:
+						f.visible = false
+	else:
+		buscador.placeholder_text = "No hay sesiones para buscar"
