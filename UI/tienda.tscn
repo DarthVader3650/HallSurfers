@@ -268,20 +268,20 @@ layout_mode = 1
 
 [node name="MensajePopUp" type="Label" parent="." unique_id=1821440366]
 unique_name_in_owner = true
-modulate = Color(1, 1, 1, 0)
+custom_minimum_size = Vector2(400, 0)
+custom_maximum_size = Vector2(400, -1)
 layout_mode = 1
-anchors_preset = 7
-anchor_left = 0.5
+anchors_preset = 12
 anchor_top = 1.0
-anchor_right = 0.5
+anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -20.0
-offset_top = -23.0
-offset_right = 20.0
+offset_top = -20.0
 grow_horizontal = 2
 grow_vertical = 0
 theme_override_fonts/font = ExtResource("10_1g84r")
 theme_override_styles/normal = SubResource("StyleBoxFlat_0mymv")
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [connection signal="pressed" from="MarginContainer/VBoxContainer/MainContent/MarginContainer/VBoxContainer/Skins" to="." method="_on_skins_pressed"]
 [connection signal="pressed" from="MarginContainer/VBoxContainer/MainContent/MarginContainer/VBoxContainer/Banners" to="." method="_on_banners_pressed"]

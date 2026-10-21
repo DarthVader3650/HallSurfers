@@ -1,0 +1,200 @@
+[gd_scene format=3 uid="uid://cd6084outguho"]
+
+[ext_resource type="Script" uid="uid://c2pf1x6hyl66m" path="res://Scripts/creditos.gd" id="1_fs4ss"]
+[ext_resource type="Shader" uid="uid://c07dcmaurjfu5" path="res://Material/main_menu.gdshader" id="2_inlyx"]
+[ext_resource type="FontFile" uid="uid://7pbfwphor6x7" path="res://Fonts/Lexend_deca_font/static/LexendDeca-Medium.ttf" id="3_kf2ic"]
+[ext_resource type="FontFile" uid="uid://q2u6f7rwtf3w" path="res://Fonts/Lexend_deca_font/static/LexendDeca-ExtraBold.ttf" id="4_yr4mx"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_3rtis"]
+shader = ExtResource("2_inlyx")
+shader_parameter/color_izquierda = Color(0, 0.2901961, 0.6784314, 1)
+shader_parameter/color_derecha = Color(0.79607844, 0.42352942, 0.9019608, 1)
+shader_parameter/punto_inicio = 0.3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cysqe"]
+bg_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 16
+corner_radius_bottom_left = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3rbuu"]
+bg_color = Color(0.9209748, 0.7934194, 0, 1)
+corner_radius_top_left = 100
+corner_radius_top_right = 100
+corner_radius_bottom_right = 100
+corner_radius_bottom_left = 100
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fb38b"]
+bg_color = Color(0, 0, 0, 0.6666667)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[node name="Creditos" type="Control" unique_id=397884366]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_fs4ss")
+
+[node name="Fondo" type="ColorRect" parent="." unique_id=1195212569]
+material = SubResource("ShaderMaterial_3rtis")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.5568628, 0.8666667, 0.85490197, 1)
+
+[node name="Barra_controles" type="ColorRect" parent="." unique_id=1531885897]
+custom_minimum_size = Vector2(150, 35)
+custom_maximum_size = Vector2(140, 35)
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -140.0
+offset_top = -35.0
+grow_horizontal = 0
+grow_vertical = 0
+color = Color(0, 0, 0, 1)
+
+[node name="Panel" type="Panel" parent="Barra_controles" unique_id=1314636324]
+custom_maximum_size = Vector2(30, 40)
+layout_mode = 0
+offset_left = -29.0
+offset_right = 1.0
+offset_bottom = 35.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_cysqe")
+
+[node name="Volver" type="Label" parent="Barra_controles" unique_id=1904133905]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -103.0
+offset_top = -11.5
+offset_right = -14.0
+offset_bottom = 11.5
+grow_horizontal = 0
+grow_vertical = 2
+text = "Volver al menú"
+
+[node name="B-button" type="Panel" parent="Barra_controles/Volver" unique_id=705697940]
+layout_mode = 0
+offset_left = -29.0
+offset_top = -2.0
+offset_right = -4.0
+offset_bottom = 23.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_3rbuu")
+
+[node name="B" type="Label" parent="Barra_controles/Volver" unique_id=2067156074]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -138.0
+offset_top = -13.5
+offset_right = -126.0
+offset_bottom = 9.5
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "B"
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=672634267]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 80
+theme_override_constants/margin_top = 60
+theme_override_constants/margin_right = 80
+theme_override_constants/margin_bottom = 60
+
+[node name="Texto" type="RichTextLabel" parent="MarginContainer" unique_id=313793044]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_fonts/normal_font = ExtResource("3_kf2ic")
+theme_override_fonts/bold_font = ExtResource("4_yr4mx")
+theme_override_font_sizes/normal_font_size = 20
+theme_override_font_sizes/bold_font_size = 34
+theme_override_styles/normal = SubResource("StyleBoxFlat_fb38b")
+bbcode_enabled = true
+text = "
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[center]
+[b]
+Programmer/Game Designer
+[/b]DarthVader3560
+
+[b]
+Used Fonts
+[/b]Lexend Deca, by The Lexend Proyect (Bonnie Shaver-Troup, Thomas Jockin, Santiago Orozco, Héctor Gómez, Superunion). SIL OFL 1.1 License.
+Anton, by Vernon Adams. SIL OFL 1.1 License.
+Space Grotesk, by Florian Karsten. SIL OFL 1.1 License.
+
+[b]
+World Assets
+[/b]KayKit - Forest Nature Pack, KayKit - Platformer Pack and KayKit : Block Bits, by Kay Lousberg (kaylousberg.itch.io). CC0 1.0 License.
+
+[b]
+Used character and animations
+[/b]KayKit - Character Pack : Adventurers and KayKit - Character Animations, by Kay Lousberg (kaylousberg.itch.io). CC0 1.0 License.
+
+[b]
+Store, magnifying glass, settings and user profile icons
+[/b]Free Icon Pack, by gvesster (gvesster.itch.io/free-icon-pack).
+
+[b]
+Music
+[/b]Music Loop Bundle, by Abstraction (Tallbeard Studios): tallbeard.itch.io/music-loop-bundle. CC0 License.
+
+[b]
+UI Sounds
+[/b]Universal UI/Menu Soundpack, by Nathan Gibson (Cyrex Studios): cyrex-studios.itch.io/universal-ui-soundpack. CC BY 4.0 License.
+
+[b]
+Plots Add-On
+[/b]TauPlot, by ze2j (github.com/ze2j/tau-plot). BSD 3-Clause License. Copyright 2026 Matthieu Lapeyre
+
+Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:
+
+1. Redistributions of source code must retain the above copyright notice, this list of conditions and the following disclaimer.
+
+2. Redistributions in binary form must reproduce the above copyright notice, this list of conditions and the following disclaimer in the documentation and/or other materials provided with the distribution.
+
+3. Neither the name of the copyright holder nor the names of its contributors may be used to endorse or promote products derived from this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS “AS IS” AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+[/center]"
+scroll_active = false

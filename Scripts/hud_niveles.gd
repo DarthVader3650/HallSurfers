@@ -63,13 +63,13 @@ func actualizar_valores_hud(posicion_player_z: float) -> void:
 func mostrar_checkpoints() -> void:
 	await get_tree().process_frame
 	var z_actual: int = int(Game.posicion_checkpoint.z)
-	print("El z_actual: ", z_actual)
+	#print("El z_actual: ", z_actual)
 	if z_actual in checkpoints_mostrados:
-		print("Lista de checkpoints en el return: ", checkpoints_mostrados)
+		#print("Lista de checkpoints en el return: ", checkpoints_mostrados)
 		return
 	checkpoints_mostrados.append(z_actual)
 	mostrar_flag()
-	print("Lista de checkpoints tras mostrar la flag: ", checkpoints_mostrados)
+	#print("Lista de checkpoints tras mostrar la flag: ", checkpoints_mostrados)
 
 func mostrar_flag() -> void:
 	var tween = create_tween()

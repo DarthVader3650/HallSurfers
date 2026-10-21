@@ -23,7 +23,6 @@ const DESAFIO_100_PUNTOS = preload("uid://dlkd4j8kbydof")
 var perdio_jugador: bool
 var actualizar_puntuacion: bool
 var valor_a_restar: int
-var fecha_hoy = Time.get_date_dict_from_system()
 
 func _ready() -> void:
 	actualizar_puntuacion = false
@@ -49,9 +48,6 @@ func toggle_pause() -> void:
 	var user: Game.UserData = Game.get_current_user()
 	var puntuacion_obtenida: int
 	
-	if user.sesiones_mensuales == []:
-		user.sesiones_mensuales.resize(12)
-	
 	if actualizar_puntuacion:
 		puntuacion_obtenida = player.monedas_recolectadas*10 + (-int(player.position.z))*10 - valor_a_restar
 	else:
@@ -70,28 +66,26 @@ func toggle_pause() -> void:
 		user.add_progreso(DESAFIO_25_SALTOS.id, clamp(player.saltos, 0, DESAFIO_25_SALTOS.max_valor), DESAFIO_25_SALTOS.max_valor)
 		user.monedas += player.monedas_recolectadas
 		user.partidas_totales += 1
-		user.sesiones_mensuales[fecha_hoy.month - 1] += 1
 		Game.save_game()
 	else:
 		var monedas_recolectadas_juego_fallido: int = int(player.monedas_recolectadas/2)
 		user.monedas += monedas_recolectadas_juego_fallido
 		user.partidas_totales += 1
-		user.sesiones_mensuales[fecha_hoy.month - 1] += 1
 		Game.save_game()
 		monedas_obtenidas.text = "Monedas obtenidas: " + str(monedas_recolectadas_juego_fallido)
 		
 	intentos_realizados.text = "Intentos realizados: " + str(Game.reintentos_jugador)
 	
-	print("Puntuación obtenida en este recorrido: ", puntuacion_obtenida)
-	print("Saltos totales: ", player.saltos)
-	print("Dashes totales: ", player.esquives)
+	#print("Puntuación obtenida en este recorrido: ", puntuacion_obtenida)
+	#print("Saltos totales: ", player.saltos)
+	#print("Dashes totales: ", player.esquives)
 	var suma_grados = sumar_arreglo(player.grados_totales_obtenidos)
-	print("Grado promedio: ", snapped(suma_grados/player.grados_totales_obtenidos.size(), 0.01))
+	#print("Grado promedio: ", snapped(suma_grados/player.grados_totales_obtenidos.size(), 0.01))
 	Game.arreglo_de_grados.assign(player.grados_totales_obtenidos)
 	Game.arreglo_de_rotaciones.assign(player.rotaciones_totales_obtenidas)
-	print("Grados obtenidos: ", Game.arreglo_de_grados)
-	print("Rotaciones obtenidas: ", Game.arreglo_de_rotaciones)
-	print("Partidas hasta ahora: ", user.partidas_totales)
+	#print("Grados obtenidos: ", Game.arreglo_de_grados)
+	#print("Rotaciones obtenidas: ", Game.arreglo_de_rotaciones)
+	#print("Partidas hasta ahora: ", user.partidas_totales)
 	
 	var sesion := Game.SesionData.new()
 	sesion.fecha = int(Time.get_unix_time_from_system())
@@ -104,7 +98,7 @@ func toggle_pause() -> void:
 	player.rotaciones_totales_obtenidas.clear()
 	
 	if Game.cantidad_de_choques == Game.numero_intentos:
-		print("No se puede volver a un checkpoint, lo siento")
+		#print("No se puede volver a un checkpoint, lo siento")
 		volver_checkpoint.visible = false
 		volver_checkpoint.disabled = true
 		reiniciar_nivel.grab_focus()
@@ -137,9 +131,9 @@ func _on_estadísticas_pressed() -> void:
 	get_tree().change_scene_to_file("res://UI/graficos_estadisticas.tscn")
 
 func _on_volver_checkpoint_pressed() -> void:
-	print("Puntuación en ese punto: ", (-int(player.position.z))*10)
-	print("Puntuación del checkpoint en ese punto: ", (-int(Game.posicion_checkpoint.z))*10)
-	print("Puntuación que se restará: ", clamp(valor_a_restar, (-int(Game.posicion_checkpoint.z))*10, (-int(player.position.z))*10 - (-int(Game.posicion_checkpoint.z))*10))
+	#print("Puntuación en ese punto: ", (-int(player.position.z))*10)
+	#print("Puntuación del checkpoint en ese punto: ", (-int(Game.posicion_checkpoint.z))*10)
+	#print("Puntuación que se restará: ", clamp(valor_a_restar, (-int(Game.posicion_checkpoint.z))*10, (-int(player.position.z))*10 - (-int(Game.posicion_checkpoint.z))*10))
 	
 	actualizar_puntuacion = true
 	valor_a_restar = clamp(valor_a_restar, (-int(Game.posicion_checkpoint.z))*10, (-int(player.position.z))*10 - (-int(Game.posicion_checkpoint.z))*10)

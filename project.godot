@@ -15,11 +15,17 @@ run/main_scene="uid://yawjn77snwrw"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 
+[audio]
+
+buses/default_bus_layout="uid://bhbypm657mvtp"
+
 [autoload]
 
 Game="*uid://cnid4svg64up5"
 GlobalSignal="*uid://betc6h4ubhopy"
 GestorControles="*uid://gmrothxvgeor"
+MenuMusic="*uid://busj3diry1txo"
+UiSound="*uid://cm44t0y3r4csi"
 
 [display]
 

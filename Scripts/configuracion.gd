@@ -9,6 +9,9 @@ extends Control
 @onready var rotacion_speed: SpinBox = %rotacionSpeed
 @onready var usuarios_button: Button = %UsuariosButton
 
+var indice_musica := AudioServer.get_bus_index("Music")
+const aceptar_sound = preload("res://Audio/SoundEffects/UI/Modern15.ogg")
+
 func _ready() -> void:
 	velocidad.value = Game.player_speed
 	cantidad.value = Game.cantidad_obstaculos
@@ -17,13 +20,14 @@ func _ready() -> void:
 	choques.value = Game.numero_intentos
 	rotacion_speed.value = Game.velocidad_rotacion
 	volumen_slider.grab_focus.call_deferred()
+	volumen_slider.value = db_to_linear(AudioServer.get_bus_volume_db(1))
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("volver"):
 		get_tree().change_scene_to_file("res://UI/main_menu.tscn")
 
 func _on_volumen_slider_value_changed(value: float) -> void:
-	AudioServer.set_bus_volume_db(0, value)
+	AudioServer.set_bus_volume_db(indice_musica, linear_to_db(value))
 
 func _on_velocidad_value_changed(value: int) -> void:
 	Game.player_speed = value
@@ -44,4 +48,5 @@ func _on_rotacion_speed_value_changed(value: int) -> void:
 	Game.velocidad_rotacion = value
 
 func _on_usuarios_button_pressed() -> void:
+	UiSound.reproducir(aceptar_sound)
 	get_tree().change_scene_to_file("res://UI/selector_usuarios.tscn")

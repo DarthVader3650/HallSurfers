@@ -48,7 +48,7 @@ func años_sesiones(sesiones: Array[Array]) -> Array[Dictionary]:
 			arreglo_años.append(new_año)
 		var año_sesion = arreglo_años.filter(func(a): return a["año"] == año)
 		año_sesion[0]["asistencia"][mes-1] += 1
-	print(arreglo_años)
+	#print(arreglo_años)
 	return arreglo_años
 
 func _unhandled_input(event: InputEvent) -> void:

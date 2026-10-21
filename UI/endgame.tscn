@@ -2,9 +2,100 @@
 
 [ext_resource type="Script" uid="uid://djky0w88w13ni" path="res://Scripts/endgame.gd" id="1_wbben"]
 [ext_resource type="FontFile" uid="uid://ccxl8pj7fqm6" path="res://Fonts/Anton_font/Anton-Regular.ttf" id="1_ywqqs"]
+[ext_resource type="FontFile" uid="uid://8o3atitilpiu" path="res://Fonts/Lexend_deca_font/static/LexendDeca-Bold.ttf" id="3_67ob3"]
+[ext_resource type="Texture2D" uid="uid://cuu5wrj0l2crv" path="res://Iconos/Clock 2nd 256px.png" id="4_bwbog"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wbben"]
-bg_color = Color(0, 0, 0, 0.5176471)
+bg_color = Color(0, 0, 0, 0.8627451)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0mymv"]
+bg_color = Color(0.41499805, 0.3016801, 0.2225849, 1)
+draw_center = false
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.8668521, 0.78147155, 0.7320269, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2o5uh"]
+bg_color = Color(0.82841307, 0.51006144, 0.321375, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bwbog"]
+bg_color = Color(0.618401, 0.35415515, 0.1927265, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xd5ax"]
+bg_color = Color(0.82841307, 0.51006144, 0.321375, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.97155935, 0.7380786, 0.665681, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_la3l8"]
+bg_color = Color(0.82841307, 0.51006144, 0.321375, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.97155935, 0.7380786, 0.665681, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7pciy"]
+bg_color = Color(0.82841307, 0.51006144, 0.321375, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_l8nru"]
+bg_color = Color(0.618401, 0.35415515, 0.1927265, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vdij6"]
+bg_color = Color(0.82841307, 0.51006144, 0.321375, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.97155935, 0.7380786, 0.665681, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_abgb2"]
+bg_color = Color(0.82841307, 0.51006144, 0.321375, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.97155935, 0.7380786, 0.665681, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
 
 [node name="Endgame" type="CanvasLayer" unique_id=50540981]
 script = ExtResource("1_wbben")
@@ -16,23 +107,6 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_wbben")
-
-[node name="TituloFin" type="Label" parent="." unique_id=1970198272]
-unique_name_in_owner = true
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -20.0
-offset_top = -128.5
-offset_right = 20.0
-offset_bottom = -105.5
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_fonts/font = ExtResource("1_ywqqs")
-theme_override_font_sizes/font_size = 70
-text = "¡Terminó el tiempo!"
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1037738585]
 custom_minimum_size = Vector2(300, 0)
@@ -47,14 +121,75 @@ offset_right = 20.0
 offset_bottom = 20.0
 grow_horizontal = 2
 grow_vertical = 2
+alignment = 1
+
+[node name="TituloFin" type="Label" parent="VBoxContainer" unique_id=1970198272]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_ywqqs")
+theme_override_font_sizes/font_size = 70
+text = "¡Terminó el tiempo!"
+
+[node name="Datos" type="Label" parent="VBoxContainer" unique_id=969068864]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 0)
+custom_maximum_size = Vector2(500, -1)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("3_67ob3")
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxFlat_0mymv")
+text = "Monedas Obtenidas:
+Puntuación obtenida:"
+horizontal_alignment = 1
 
 [node name="Reiniciar" type="Button" parent="VBoxContainer" unique_id=459854473]
+custom_minimum_size = Vector2(300, 0)
 layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_fonts/font = ExtResource("3_67ob3")
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("StyleBoxFlat_2o5uh")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_bwbog")
+theme_override_styles/hover = SubResource("StyleBoxFlat_xd5ax")
+theme_override_styles/focus = SubResource("StyleBoxFlat_la3l8")
 text = "Reiniciar"
 
-[node name="Volver" type="Button" parent="VBoxContainer" unique_id=1188194025]
+[node name="Estadísticas" type="Button" parent="VBoxContainer" unique_id=270123767]
+custom_minimum_size = Vector2(300, 0)
 layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_fonts/font = ExtResource("3_67ob3")
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("StyleBoxFlat_2o5uh")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_bwbog")
+theme_override_styles/hover = SubResource("StyleBoxFlat_xd5ax")
+theme_override_styles/focus = SubResource("StyleBoxFlat_la3l8")
+text = "Estadísticas"
+
+[node name="Volver" type="Button" parent="VBoxContainer" unique_id=1188194025]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_fonts/font = ExtResource("3_67ob3")
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("StyleBoxFlat_7pciy")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_l8nru")
+theme_override_styles/hover = SubResource("StyleBoxFlat_vdij6")
+theme_override_styles/focus = SubResource("StyleBoxFlat_abgb2")
 text = "Volver al Menú"
 
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer" unique_id=1142374469]
+custom_maximum_size = Vector2(150, 150)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("4_bwbog")
+stretch_mode = 5
+
 [connection signal="pressed" from="VBoxContainer/Reiniciar" to="." method="_on_reiniciar_pressed"]
+[connection signal="pressed" from="VBoxContainer/Estadísticas" to="." method="_on_estadísticas_pressed"]
 [connection signal="pressed" from="VBoxContainer/Volver" to="." method="_on_volver_pressed"]

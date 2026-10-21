@@ -7,6 +7,7 @@ extends Control
 @onready var nivel_2: Button = %Nivel2
 
 var niveles_presionado: bool = false
+const aceptar_sound = preload("res://Audio/SoundEffects/UI/Modern15.ogg")
 
 func _ready() -> void:
 	Game.nivel_escogido = 0
@@ -36,9 +37,11 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _on_correr_sin_parar_pressed() -> void:
 	Game.nivel_escogido = 0
+	UiSound.reproducir(aceptar_sound)
 	get_tree().change_scene_to_file("res://UI/calibracion_ui.tscn")
 
 func _on_niveles_pressed() -> void:
+	UiSound.reproducir(aceptar_sound)
 	if not niveles_presionado:
 		correr_sin_parar.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		correr_sin_parar.focus_mode = Control.FOCUS_NONE
@@ -63,9 +66,11 @@ func _on_niveles_pressed() -> void:
 		pass
 
 func _on_nivel_1_pressed() -> void:
+	UiSound.reproducir(aceptar_sound)
 	Game.nivel_escogido = 1
 	get_tree().change_scene_to_file("res://UI/calibracion_ui.tscn")
 
 func _on_nivel_2_pressed() -> void:
+	UiSound.reproducir(aceptar_sound)
 	Game.nivel_escogido = 2
 	get_tree().change_scene_to_file("res://UI/calibracion_ui.tscn")

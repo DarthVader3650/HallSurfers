@@ -5,6 +5,8 @@ extends CanvasLayer
 @onready var timer: Timer = $"../Timer"
 @onready var titulo_fin: Label = %TituloFin
 @onready var player: CharacterBody3D = $"../Player"
+@onready var datos: Label = %Datos
+@onready var pause_menu: CanvasLayer = $"../PauseMenu"
 
 const DESAFIO_PUNTAJE = preload("uid://1ryeuubk3sm3")
 const DESAFIO_25_SALTOS = preload("uid://b0qenc2ui211j")
@@ -27,12 +29,14 @@ func finalizar_partida(es_derrota: bool = false) -> void:
 	if es_derrota:
 		titulo_fin.text = "Fin del juego"
 	else:
-		titulo_fin.text = "¡Nivel completado!"
+		titulo_fin.text = "Se acabó el tiempo, ¡muy bien!"
+	pause_menu.set_process_input(false)
 	toggle_pause()
 
 func toggle_pause() -> void:
 	var user: Game.UserData = Game.get_current_user()
 	var puntuacion_obtenida: int = player.monedas_recolectadas*10 + (-int(player.position.z))*10
+	
 	if not perdio_jugador:
 		user.add_progreso(DESAFIO_PUNTAJE.id, puntuacion_obtenida, DESAFIO_PUNTAJE.max_valor)
 		user.add_progreso(DESAFIO_100_PUNTOS.id, puntuacion_obtenida, DESAFIO_100_PUNTOS.max_valor)
@@ -43,7 +47,22 @@ func toggle_pause() -> void:
 		user.add_progreso(DESAFIO_25_SALTOS.id, clamp(player.saltos, 0, DESAFIO_25_SALTOS.max_valor), DESAFIO_25_SALTOS.max_valor)
 		user.monedas += player.monedas_recolectadas
 		Game.save_game()
-	await get_tree().create_timer(0.1).timeout
+	
+	datos.text = "Monedas obtenidas: %d \n Puntuación obtenida: %d" % [player.monedas_recolectadas, puntuacion_obtenida]
+	user.partidas_totales += 1
+	Game.save_game()
+	Game.arreglo_de_grados.assign(player.grados_totales_obtenidos)
+	Game.arreglo_de_rotaciones.assign(player.rotaciones_totales_obtenidas)
+	var sesion := Game.SesionData.new()
+	sesion.fecha = int(Time.get_unix_time_from_system())
+	sesion.nivel = Game.nivel_escogido
+	sesion.grados_brazo = Game.arreglo_de_grados.duplicate()
+	sesion.rotaciones_brazo = Game.arreglo_de_rotaciones.duplicate()
+	Game.guardar_datos_usuario(user.id, sesion.to_dicc())
+	player.grados_totales_obtenidos.clear()
+	player.rotaciones_totales_obtenidas.clear()
+	
+	await get_tree().process_frame
 	var pausar = not get_tree().paused
 	get_tree().paused = pausar
 	visible = pausar
@@ -51,9 +70,17 @@ func toggle_pause() -> void:
 		reiniciar.grab_focus()
 
 func _on_reiniciar_pressed() -> void:
+	Game.reintentos_jugador += 1
+	pause_menu.set_process_input(true)
 	get_tree().paused = false
 	get_tree().change_scene_to_file("res://Scenes/world.tscn")
 
 func _on_volver_pressed() -> void:
+	pause_menu.set_process_input(true)
 	get_tree().paused = false
 	get_tree().change_scene_to_file("res://UI/new_menu.tscn")
+
+func _on_estadísticas_pressed() -> void:
+	pause_menu.set_process_input(true)
+	get_tree().paused = false
+	get_tree().change_scene_to_file("res://UI/graficos_estadisticas.tscn")

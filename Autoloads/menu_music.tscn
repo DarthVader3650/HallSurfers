@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://busj3diry1txo"]
+
+[ext_resource type="AudioStream" uid="uid://dbkhu02qlsobf" path="res://Audio/Music/Sketchbook 2025-12-11_INTRO.ogg" id="1_w77er"]
+[ext_resource type="Script" uid="uid://duj70s7xf7s5g" path="res://Autoloads/menu_music.gd" id="2_dfs8g"]
+
+[node name="MenuMusic" type="AudioStreamPlayer" unique_id=1550163797]
+stream = ExtResource("1_w77er")
+autoplay = true
+bus = &"Music"
+script = ExtResource("2_dfs8g")

@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://chb53y7dy0e68"
+path="res://.godot/imported/Wood Block1.ogg-22c01da02373313966ba8870e14c0eac.oggvorbisstr"
+
+[deps]
+
+source_file="res://Audio/SoundEffects/UI/Wood Block1.ogg"
+dest_files=["res://.godot/imported/Wood Block1.ogg-22c01da02373313966ba8870e14c0eac.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

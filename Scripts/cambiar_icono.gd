@@ -14,6 +14,7 @@ extends Control
 var iconos_id: Array
 var grupo_iconos_jugador = ButtonGroup.new()
 var nombre_archivo_icono: String
+const aceptar_sound = preload("res://Audio/SoundEffects/UI/Modern15.ogg")
 
 var user: Game.UserData = Game.get_current_user()
 
@@ -39,6 +40,7 @@ func get_id_iconos(icono: SkinData) -> int:
 	return icono.id
 
 func _on_icono_user_seleccionado(nombre_archivo: String) -> void:
+	UiSound.reproducir(aceptar_sound)
 	var lista_botones := grupo_iconos_jugador.get_buttons()
 	for b in lista_botones:
 		b.focus_mode = Control.FOCUS_NONE
@@ -54,6 +56,7 @@ func _on_icono_user_seleccionado(nombre_archivo: String) -> void:
 	si_button.grab_focus()
 
 func _on_si_button_pressed() -> void:
+	UiSound.reproducir(aceptar_sound)
 	var posicion_normal_mensaje = icono_cambiado.position
 	var posicion_nueva = Vector2(posicion_normal_mensaje.x, posicion_normal_mensaje.y - 100)
 	if user.icono == nombre_archivo_icono:
@@ -99,6 +102,7 @@ func _on_si_button_pressed() -> void:
 	await tween_3.finished
 
 func _on_no_button_pressed() -> void:
+	UiSound.reproducir(aceptar_sound)
 	var tween = create_tween()
 	tween.tween_property(confirmacion_container, "modulate:a", 0.0, 0.5)\
 			.set_ease(Tween.EASE_OUT)\
@@ -113,6 +117,7 @@ func _on_no_button_pressed() -> void:
 	lista_botones[0].grab_focus()
 
 func _on_cambiar_button_pressed() -> void:
+	UiSound.reproducir(aceptar_sound)
 	var posicion_normal_mensaje = icono_cambiado.position
 	var posicion_nueva = Vector2(posicion_normal_mensaje.x, posicion_normal_mensaje.y - 100)
 	if nuevo_nombre.text != "":

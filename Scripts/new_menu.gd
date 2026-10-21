@@ -9,8 +9,10 @@ var user: Game.UserData = Game.get_current_user()
 @onready var perfil: Button = %Perfil
 
 const ICON = preload("uid://bh1byf0odu58h")
+const aceptar_sound = preload("res://Audio/SoundEffects/UI/Modern15.ogg")
 
 func _ready() -> void:
+	MenuMusic.reproducir(preload("res://Audio/Music/Sketchbook 2025-12-11_INTRO.ogg"))
 	if user.icono == "":
 		foto_perfil.texture = ICON
 	else:
@@ -29,16 +31,21 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_tree().change_scene_to_file("res://UI/main_menu.tscn")
 
 func _on_start_pressed() -> void:
+	UiSound.reproducir(aceptar_sound)
 	get_tree().change_scene_to_file("res://UI/tutorial_controles.tscn")
 
 func _on_marcadores_pressed() -> void:
+	UiSound.reproducir(aceptar_sound)
 	get_tree().change_scene_to_file("res://UI/marcadores.tscn")
 
 func _on_tienda_pressed() -> void:
+	UiSound.reproducir(aceptar_sound)
 	get_tree().change_scene_to_file("res://UI/tienda.tscn")
 
 func _on_desafios_pressed() -> void:
+	UiSound.reproducir(aceptar_sound)
 	get_tree().change_scene_to_file("res://UI/desafíos.tscn")
 
 func _on_perfil_pressed() -> void:
+	UiSound.reproducir(aceptar_sound)
 	get_tree().change_scene_to_file("res://UI/vista_perfil.tscn")

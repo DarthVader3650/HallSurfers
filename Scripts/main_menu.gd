@@ -6,25 +6,30 @@ extends Control
 @onready var warning_label: Label = %WarningLabel
 @onready var bienvenida: Label = %Bienvenida
 var pop_up_en_pantalla: bool
+const aceptar_sound = preload("res://Audio/SoundEffects/UI/Modern15.ogg")
 
 func _ready() -> void:
+	MenuMusic.reproducir(preload("res://Audio/Music/Sketchbook 2025-12-11_INTRO.ogg"))
 	pop_up_en_pantalla = false
 	var user = Game.get_current_user()
 	if user.id == 0:
-		print("No se ha seleccionado un usuario")
+		pass
+		#print("No se ha seleccionado un usuario")
 	elif user.id != 0 and not Game.mensaje_bienvenida_mostrado:
 		Game.mensaje_bienvenida_mostrado = true
-		print(Game.mensaje_bienvenida_mostrado)
+		#print(Game.mensaje_bienvenida_mostrado)
 		warning_label.text = "¡Perfil seleccionado! Hola " + user.name
 		popUp_message()
-		print("Se seleccionó un usuario: ", user.name)
+		#print("Se seleccionó un usuario: ", user.name)
 	elif Game.mensaje_bienvenida_mostrado:
 		bienvenida.text = " ¡Hola " + user.name + "!"
 
 func _on_quit_pressed() -> void:
+	UiSound.reproducir(aceptar_sound)
 	get_tree().quit()
 
 func _on_start_pressed() -> void:
+	UiSound.reproducir(aceptar_sound)
 	var user = Game.get_current_user()
 	if user.id == 0:
 		popUp_message()
@@ -32,6 +37,7 @@ func _on_start_pressed() -> void:
 		get_tree().change_scene_to_file("res://UI/new_menu.tscn")
 
 func _on_options_pressed() -> void:
+	UiSound.reproducir(aceptar_sound)
 	get_tree().change_scene_to_file("res://UI/configuracion.tscn")
 
 func popUp_message() -> void:
@@ -61,4 +67,5 @@ func popUp_message() -> void:
 		pop_up_en_pantalla = false
 
 func _on_credits_pressed() -> void:
-	print("Vienen los créditos")
+	UiSound.reproducir(aceptar_sound)
+	get_tree().change_scene_to_file("res://UI/creditos.tscn")

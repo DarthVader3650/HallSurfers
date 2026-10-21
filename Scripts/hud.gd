@@ -6,12 +6,34 @@ extends CanvasLayer
 @onready var puntuación: Label = %Puntuación
 @onready var tiempo: Label = %Tiempo
 @onready var timer: Timer = $"../Timer"
+@onready var warning_2: TextureRect = %Warning_2
+@onready var warning: TextureRect = %Warning
 
 var user: Game.UserData = Game.get_current_user()
+
+func _ready() -> void:
+	GlobalSignal.warning_brazo.connect(mostrar_advertencia.bind(warning))
+	GlobalSignal.warning_codo.connect(mostrar_advertencia.bind(warning_2))
 
 func _physics_process(delta: float) -> void:
 	monedas.text = "Monedas: " + str(player.monedas_recolectadas)
 	distancia.text = "Distancia: " + str(-int(player.position.z)) + " m"
 	puntuación.text = "Puntuación: " + str(player.monedas_recolectadas*10 + (-int(player.position.z))*10)
 	tiempo.text = "Tiempo restante: " + str(ceil(timer.time_left))
-	
+
+func mostrar_advertencia(imagen: TextureRect) -> void:
+	Input.start_joy_vibration(0, 0.4, 0.4, 1.0)
+	Input.start_joy_vibration(1, 0.4, 0.4, 1.0)
+	var tween = create_tween()
+	tween.tween_property(imagen, "modulate:a", 1.0, 0.5)\
+			.set_ease(Tween.EASE_OUT)\
+			.set_trans(Tween.TRANS_QUINT)
+	tween.set_loops()
+	tween.tween_property(imagen, "scale", Vector2(1.5, 1.5), 1.0).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUINT)
+	tween.tween_property(imagen, "scale", Vector2(1.0, 1.0), 1.0).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUINT)
+	await get_tree().create_timer(5.5).timeout
+	tween.kill()
+	var tween_2 = create_tween()
+	tween_2.tween_property(imagen, "modulate:a", 0.0, 0.5)\
+			.set_ease(Tween.EASE_OUT)\
+			.set_trans(Tween.TRANS_QUINT)

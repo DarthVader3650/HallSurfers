@@ -49,7 +49,7 @@ func destacar_valores(arreglo: Array, valor: float) -> Array:
 
 func grafico_linea_con_puntos(p_plot: TauPlot, p_title: String, p_interpolation: TauLineConfig.InterpolationMode, arreglo_valores: Array, valor_destacado: float, nombre_serie: String) -> void:
 	var series_names := PackedStringArray([nombre_serie, nombre_serie + " destacado"])
-	var arreglo_tiempo = time_array(arreglo_valores, 0.5)
+	var arreglo_tiempo = time_array(arreglo_valores, Game.tiempo_obtencion_valores)
 	var x := PackedFloat64Array(arreglo_tiempo)
 	var y_a := PackedFloat64Array(arreglo_valores)
 	
@@ -116,7 +116,7 @@ func grafico_linea_con_puntos(p_plot: TauPlot, p_title: String, p_interpolation:
 
 func make_shared_x_continuous_plot(p_plot: TauPlot, p_title: String, p_interpolation: TauLineConfig.InterpolationMode, p_series_a_dash_px: int) -> void:
 	var series_names := PackedStringArray(["Grado", "Velocidad rotación"])
-	var arreglo_tiempo = time_array(arreglo_grados, 0.5)
+	var arreglo_tiempo = time_array(arreglo_grados, Game.tiempo_obtencion_valores)
 	var x := PackedFloat64Array(arreglo_tiempo)
 	var y_a := PackedFloat64Array(arreglo_grados)
 	var y_b := PackedFloat64Array(arreglo_rotaciones)
