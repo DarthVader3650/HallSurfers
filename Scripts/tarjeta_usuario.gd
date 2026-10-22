@@ -6,6 +6,7 @@ extends Button
 
 var actual_user_id: int
 const ICON = preload("uid://bh1byf0odu58h")
+const aceptar_sound = preload("res://Audio/SoundEffects/UI/Modern15.ogg")
 
 func setup_elementos(user: Game.UserData) -> void:
 	if user.icono == "":
@@ -22,6 +23,7 @@ func _ready() -> void:
 		grab_focus()
 
 func _on_pressed() -> void:
+	UiSound.reproducir(aceptar_sound)
 	Game.mensaje_bienvenida_mostrado = false
 	Game.current_user_id = actual_user_id
 	get_tree().change_scene_to_file("res://UI/main_menu.tscn")

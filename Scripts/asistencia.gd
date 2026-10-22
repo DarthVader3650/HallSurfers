@@ -8,7 +8,11 @@ extends Control
 var user: Game.UserData = Game.get_current_user()
 var años_hijos: Array[Node]
 
+const aceptar_sound = preload("res://Audio/SoundEffects/UI/Modern15.ogg")
+const back_sound = preload("res://Audio/SoundEffects/UI/Modern14.ogg")
+
 func _ready() -> void:
+	MenuMusic.reproducir(preload("res://Audio/Music/Sketchbook 2025-11-26.ogg"))
 	var json_sesiones = listar_archivos_sesiones(user.id)
 	if not json_sesiones.is_empty():
 		var sesiones_años_mes = años_sesiones(json_sesiones)
@@ -53,9 +57,11 @@ func años_sesiones(sesiones: Array[Array]) -> Array[Dictionary]:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("volver"):
+		UiSound.reproducir(back_sound)
 		get_tree().change_scene_to_file("res://UI/sesiones_realizadas.tscn")
 
 func _on_boton_año_seleccionado(asistencia_mensual: Array, año: String) -> void:
+	UiSound.reproducir(aceptar_sound)
 	Game.asistencia.assign(asistencia_mensual)
 	Game.año_asistencia = año
 	get_tree().change_scene_to_file("res://UI/grafico_asistencia.tscn")

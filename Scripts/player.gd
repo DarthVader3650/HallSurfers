@@ -58,6 +58,10 @@ var puede_moverse: bool = false
 
 var se_actualizo_posicion: bool = false
 
+const salto_sound = preload("res://Audio/SoundEffects/Gameplay/jump_short.wav")
+const esquivar_sound = preload("res://Audio/SoundEffects/Gameplay/swipe.wav")
+const sonido_choque = preload("res://Audio/SoundEffects/Gameplay/kick.wav")
+
 func _ready() -> void:
 	rogue.play(&"Idle")
 	advertencias_brazo = 0
@@ -130,6 +134,7 @@ func _process(delta):
 			salto = true
 			en_salto = true
 			saltos += 1
+			UiSound.reproducir(salto_sound)
 		elif Game.grado_de_flexion + 10.0 < prom_grado_joy_cons and not se_advirtio:
 				advertencias_brazo += 1
 				se_advirtio = true
@@ -164,6 +169,7 @@ func _process(delta):
 					cold_down_delta = 0
 					carril_jugador += sign(prom_velocidad_y)
 					esquives += 1
+					UiSound.reproducir(esquivar_sound)
 					if sign(prom_velocidad_y) == 1 and not esquivando:
 						esquivando = true
 						rogue.play(&"Esquivar_der")
@@ -240,3 +246,11 @@ func limpiar_bloques_hasta_checkpoint() -> void:
 	for celda in grid_map.get_used_cells():
 		if celda.z > z_checkpoint:
 			grid_map.set_cell_item(celda, -1)
+
+func _on_area_choque_body_entered(body: Node3D) -> void:
+	if body is GridMap or body is VehicleBody3D or body is StaticBody3D:
+		Game.cantidad_de_choques += 1
+		UiSound.reproducir(sonido_choque)
+		if Game.cantidad_de_choques == Game.numero_intentos:
+			GlobalSignal.nivel_fallido.emit()
+		print(Game.cantidad_de_choques)

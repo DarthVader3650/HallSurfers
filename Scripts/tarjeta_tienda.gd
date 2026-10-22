@@ -7,6 +7,7 @@ const ICON = preload("uid://bh1byf0odu58h")
 
 var user: Game.UserData = Game.get_current_user()
 var id_elemento: int
+const aceptar_sound = preload("res://Audio/SoundEffects/UI/Modern15.ogg")
 
 signal sin_plata(mensaje: String)
 
@@ -39,6 +40,7 @@ func setup_precio() -> void:
 	precio.text = "Comprado"
 
 func _on_pressed() -> void:
+	UiSound.reproducir(aceptar_sound)
 	var dinero_user: int = user.monedas
 	var precio_limpio: int = precio.text.trim_prefix("$").to_int()
 	if id_elemento in user.skins_id:

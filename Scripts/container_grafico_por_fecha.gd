@@ -14,7 +14,11 @@ var grafico_actual: int
 var grados_generado := false
 var rotaciones_generado := false
 
+const aceptar_sound = preload("res://Audio/SoundEffects/UI/Modern15.ogg")
+const back_sound = preload("res://Audio/SoundEffects/UI/Modern14.ogg")
+
 func _ready() -> void:
+	MenuMusic.stop()
 	adaptar_tamaño_grafico(arreglo_grados, arreglo_rotaciones, estadisticas_grados)
 	adaptar_tamaño_grafico(arreglo_grados, arreglo_rotaciones, estadisticas_plot)
 	adaptar_tamaño_grafico(arreglo_grados, arreglo_rotaciones, estadisticas_rotaciones)
@@ -183,6 +187,7 @@ func _setup_test_7() -> void:
 	make_shared_x_continuous_plot(estadisticas_plot, "Estadísticas Partida", TauLineConfig.InterpolationMode.SMOOTH_MONOTONE, 2)
 
 func _on_atras_pressed() -> void:
+	UiSound.reproducir(aceptar_sound)
 	grafico_actual -= 1
 	if grafico_actual == 1:
 		siguiente.visible = true
@@ -196,6 +201,7 @@ func _on_atras_pressed() -> void:
 		siguiente.grab_focus()
 
 func _on_siguiente_pressed() -> void:
+	UiSound.reproducir(aceptar_sound)
 	grafico_actual += 1
 	if grafico_actual == 1:
 		estadisticas_plot.visible = false
@@ -218,4 +224,5 @@ func _on_siguiente_pressed() -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("volver"):
+		UiSound.reproducir(back_sound)
 		get_tree().change_scene_to_file("res://UI/sesiones_realizadas.tscn")

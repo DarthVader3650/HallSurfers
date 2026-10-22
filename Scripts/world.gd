@@ -10,7 +10,6 @@ extends Node3D
 @export var monedas: PackedScene
 
 var carriles: Array[int] = [-3, 0, 3]
-var cantidad_choques: int = 0
 
 var spawn_distance: float = 70.0
 var final_suelo: float = 0.0
@@ -22,7 +21,11 @@ var posicion_obstaculo_final: int = -140
 var posicion_monedas_inicial: int = -4
 var posicion_monedas_final: int = -70
 
+const perder_sound = preload("res://Audio/SoundEffects/Gameplay/steel_drums_defeated.wav")
+const ganar_sound = preload("res://Audio/SoundEffects/Gameplay/steel_drums_level_complete.wav")
+
 func _ready() -> void:
+	MenuMusic.reproducir(preload("res://Audio/Music/Week 21 - Freefall WHAT A VIEW.ogg"))
 	Game.cantidad_de_choques = 0
 	Game.arreglo_de_grados.assign([])
 	Game.arreglo_de_rotaciones.assign([])
@@ -44,6 +47,7 @@ func _physics_process(delta: float) -> void:
 		spawn_monedas()
 	
 func recibir_nivel_fallido() -> void:
+	UiSound.reproducir(perder_sound)
 	set_physics_process(false)
 	endgame.finalizar_partida(true)
 
@@ -82,11 +86,3 @@ func spawn_monedas() -> void:
 		add_child(moneda)
 	posicion_monedas_inicial = posicion_monedas_final
 	posicion_monedas_final += -70
-	
-func _on_area_choque_body_entered(body: Node3D) -> void:
-	if body is GridMap:
-		cantidad_choques += 1
-		if cantidad_choques == Game.numero_intentos:
-			timer.stop()
-			endgame.finalizar_partida(true)
-	print(cantidad_choques)

@@ -28,6 +28,9 @@ var colores_arcoiris = [
 	Color("#8B00FF")  # Violeta
 ]
 
+const back_sound = preload("res://Audio/SoundEffects/UI/Modern14.ogg")
+const aceptar_sound = preload("res://Audio/SoundEffects/UI/Modern15.ogg")
+
 func _ready() -> void:
 	nombre_usuario.placeholder_text = "Nombre"
 	nombre_usuario.add_theme_color_override("font_placeholder_color", Color("dfdfdf99"))
@@ -37,6 +40,7 @@ func _ready() -> void:
 	generar_lista_colores()
 
 func _on_aceptar_pressed() -> void:
+	UiSound.reproducir(aceptar_sound)
 	if not nombre_usuario.text.is_empty():
 		aceptar_button.text = "Guardando..."
 		var new_user: Game.UserData = Game.UserData.new()
@@ -59,6 +63,7 @@ func _on_aceptar_pressed() -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("volver"):
+		UiSound.reproducir(back_sound)
 		get_tree().change_scene_to_file("res://UI/selector_usuarios.tscn")
 
 func generar_lista_iconos() -> void:
@@ -78,9 +83,11 @@ func generar_lista_colores() -> void:
 		nueva_tarjeta.color_seleccionado.connect(_on_color_seleccionado)
 
 func _on_icono_seleccionado(nombre_archivo: String) -> void:
+	UiSound.reproducir(aceptar_sound)
 	print("Ícono elegido: ", nombre_archivo)
 	nombre_archivo_icono = nombre_archivo
 
 func _on_color_seleccionado(new_color: Color) -> void:
+	UiSound.reproducir(aceptar_sound)
 	print("Color elegido: ", new_color)
 	color_escogido = new_color

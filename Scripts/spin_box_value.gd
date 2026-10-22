@@ -17,7 +17,7 @@ func _blank_texture() -> ImageTexture:
 func _on_line_edit_gui_input(event: InputEvent) -> void:
 	if not (event.is_action("ui_left") or event.is_action("ui_right")):
 		return
-	get_line_edit().accept_event()   # blocks caret move AND navigation
+	get_line_edit().accept_event()
 	if event.is_action_pressed("ui_right"):
 		value += step
 	elif event.is_action_pressed("ui_left"):

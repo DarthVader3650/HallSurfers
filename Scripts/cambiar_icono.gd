@@ -15,6 +15,7 @@ var iconos_id: Array
 var grupo_iconos_jugador = ButtonGroup.new()
 var nombre_archivo_icono: String
 const aceptar_sound = preload("res://Audio/SoundEffects/UI/Modern15.ogg")
+const back_sound = preload("res://Audio/SoundEffects/UI/Modern14.ogg")
 
 var user: Game.UserData = Game.get_current_user()
 
@@ -25,6 +26,7 @@ func _ready() -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("volver"):
+		UiSound.reproducir(back_sound)
 		get_tree().change_scene_to_file("res://UI/vista_perfil.tscn")
 
 func get_iconos_user() -> void:
@@ -102,7 +104,7 @@ func _on_si_button_pressed() -> void:
 	await tween_3.finished
 
 func _on_no_button_pressed() -> void:
-	UiSound.reproducir(aceptar_sound)
+	UiSound.reproducir(back_sound)
 	var tween = create_tween()
 	tween.tween_property(confirmacion_container, "modulate:a", 0.0, 0.5)\
 			.set_ease(Tween.EASE_OUT)\

@@ -19,6 +19,7 @@ const DESAFIO_OBTEN_TODAS_MONEDAS = preload("uid://dwyaca4hrasm5")
 const DESAFIO_SIN_POTENCIADORES = preload("uid://8j0s82mix5h4")
 const DESAFIO_TODOS_NIVELES = preload("uid://y14mj1xj2s8j")
 const DESAFIO_100_PUNTOS = preload("uid://dlkd4j8kbydof")
+const aceptar_sound = preload("res://Audio/SoundEffects/UI/Modern15.ogg")
 
 var perdio_jugador: bool
 var actualizar_puntuacion: bool
@@ -115,22 +116,26 @@ func toggle_pause() -> void:
 	#print("Reintentos hasta pasar el nivel: " + str(Game.reintentos_jugador))
 
 func _on_reiniciar_nivel_pressed() -> void:
+	UiSound.reproducir(aceptar_sound)
 	Game.reintentos_jugador += 1
 	pause_menu.set_process_input(true)
 	get_tree().paused = false
 	get_tree().reload_current_scene()
 	
 func _on_volver_nivel_pressed() -> void:
+	UiSound.reproducir(aceptar_sound)
 	pause_menu.set_process_input(true)
 	get_tree().paused = false
 	get_tree().change_scene_to_file("res://UI/selector_jugabilidad.tscn")
 
 func _on_estadísticas_pressed() -> void:
+	UiSound.reproducir(aceptar_sound)
 	pause_menu.set_process_input(true)
 	get_tree().paused = false
 	get_tree().change_scene_to_file("res://UI/graficos_estadisticas.tscn")
 
 func _on_volver_checkpoint_pressed() -> void:
+	UiSound.reproducir(aceptar_sound)
 	#print("Puntuación en ese punto: ", (-int(player.position.z))*10)
 	#print("Puntuación del checkpoint en ese punto: ", (-int(Game.posicion_checkpoint.z))*10)
 	#print("Puntuación que se restará: ", clamp(valor_a_restar, (-int(Game.posicion_checkpoint.z))*10, (-int(player.position.z))*10 - (-int(Game.posicion_checkpoint.z))*10))

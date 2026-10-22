@@ -10,6 +10,7 @@ extends CanvasLayer
 @onready var warning: TextureRect = %Warning
 
 var user: Game.UserData = Game.get_current_user()
+const warning_sound = preload("res://Audio/SoundEffects/Gameplay/sci_fi_error.wav")
 
 func _ready() -> void:
 	GlobalSignal.warning_brazo.connect(mostrar_advertencia.bind(warning))
@@ -22,6 +23,7 @@ func _physics_process(delta: float) -> void:
 	tiempo.text = "Tiempo restante: " + str(ceil(timer.time_left))
 
 func mostrar_advertencia(imagen: TextureRect) -> void:
+	UiSound.reproducir(warning_sound, "Warnings")
 	Input.start_joy_vibration(0, 0.4, 0.4, 1.0)
 	Input.start_joy_vibration(1, 0.4, 0.4, 1.0)
 	var tween = create_tween()

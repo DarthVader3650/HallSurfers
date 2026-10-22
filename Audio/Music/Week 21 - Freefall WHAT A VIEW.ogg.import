@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://dr0mybxqrl75b"
+path="res://.godot/imported/Week 21 - Freefall WHAT A VIEW.ogg-3e0307b5bf513be81d65042220077def.oggvorbisstr"
+
+[deps]
+
+source_file="res://Audio/Music/Week 21 - Freefall WHAT A VIEW.ogg"
+dest_files=["res://.godot/imported/Week 21 - Freefall WHAT A VIEW.ogg-3e0307b5bf513be81d65042220077def.oggvorbisstr"]
+
+[params]
+
+loop=true
+loop_offset=0.0
+bpm=0.0
+beat_count=0
+bar_beats=4

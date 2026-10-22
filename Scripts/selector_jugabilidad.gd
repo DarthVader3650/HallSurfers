@@ -8,14 +8,17 @@ extends Control
 
 var niveles_presionado: bool = false
 const aceptar_sound = preload("res://Audio/SoundEffects/UI/Modern15.ogg")
+const back_sound = preload("res://Audio/SoundEffects/UI/Modern14.ogg")
 
 func _ready() -> void:
+	MenuMusic.reproducir(preload("res://Audio/Music/Sketchbook 2024-11-20.ogg"))
 	Game.nivel_escogido = 0
 	Game.reintentos_jugador = 1
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("volver") and niveles_presionado:
 		if niveles_presionado:
+			UiSound.reproducir(back_sound)
 			correr_sin_parar.show()
 			var tween = get_tree().create_tween()
 			tween.set_parallel(true)
@@ -33,6 +36,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			nivel_1.release_focus()
 			nivel_2.release_focus()
 	elif event.is_action_pressed("volver") and not niveles_presionado:
+		UiSound.reproducir(back_sound)
 		get_tree().change_scene_to_file("res://UI/new_menu.tscn")
 
 func _on_correr_sin_parar_pressed() -> void:

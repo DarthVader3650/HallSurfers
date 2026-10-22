@@ -20,6 +20,10 @@ const DESAFIO_100_PUNTOS = preload("uid://dlkd4j8kbydof")
 
 var perdio_jugador: bool
 
+const aceptar_sound = preload("res://Audio/SoundEffects/UI/Modern15.ogg")
+const perder_sound = preload("res://Audio/SoundEffects/Gameplay/steel_drums_defeated.wav")
+const ganar_sound = preload("res://Audio/SoundEffects/Gameplay/steel_drums_level_complete.wav")
+
 func _ready() -> void:
 	hide()
 	timer.timeout.connect(finalizar_partida.bind(false))
@@ -46,9 +50,13 @@ func toggle_pause() -> void:
 		user.add_progreso(DESAFIO_COMPLETAR_NIVEL.id)
 		user.add_progreso(DESAFIO_25_SALTOS.id, clamp(player.saltos, 0, DESAFIO_25_SALTOS.max_valor), DESAFIO_25_SALTOS.max_valor)
 		user.monedas += player.monedas_recolectadas
+		datos.text = "Monedas obtenidas: %d \n Puntuación obtenida: %d" % [player.monedas_recolectadas, puntuacion_obtenida]
+		Game.save_game()
+	else:
+		user.monedas += (player.monedas_recolectadas)/2
+		datos.text = "Monedas obtenidas: %d \n Puntuación obtenida: %d" % [(player.monedas_recolectadas)/2, 0]
 		Game.save_game()
 	
-	datos.text = "Monedas obtenidas: %d \n Puntuación obtenida: %d" % [player.monedas_recolectadas, puntuacion_obtenida]
 	user.partidas_totales += 1
 	Game.save_game()
 	Game.arreglo_de_grados.assign(player.grados_totales_obtenidos)
@@ -70,17 +78,20 @@ func toggle_pause() -> void:
 		reiniciar.grab_focus()
 
 func _on_reiniciar_pressed() -> void:
+	UiSound.reproducir(aceptar_sound)
 	Game.reintentos_jugador += 1
 	pause_menu.set_process_input(true)
 	get_tree().paused = false
 	get_tree().change_scene_to_file("res://Scenes/world.tscn")
 
 func _on_volver_pressed() -> void:
+	UiSound.reproducir(aceptar_sound)
 	pause_menu.set_process_input(true)
 	get_tree().paused = false
 	get_tree().change_scene_to_file("res://UI/new_menu.tscn")
 
 func _on_estadísticas_pressed() -> void:
+	UiSound.reproducir(aceptar_sound)
 	pause_menu.set_process_input(true)
 	get_tree().paused = false
 	get_tree().change_scene_to_file("res://UI/graficos_estadisticas.tscn")

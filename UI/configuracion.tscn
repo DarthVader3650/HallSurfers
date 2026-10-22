@@ -211,6 +211,7 @@ theme_override_constants/margin_bottom = 60
 
 [node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/VBoxContainer/MainContainer" unique_id=181286711]
 layout_mode = 2
+follow_focus = true
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/MainContainer/ScrollContainer" unique_id=1492188015]
 layout_mode = 2
@@ -223,10 +224,44 @@ layout_mode = 2
 [node name="Label" type="Label" parent="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer/VolumenContainer" unique_id=2091698985]
 layout_mode = 2
 size_flags_horizontal = 3
-text = "Volumen: "
+text = "Volumen Música: "
 
 [node name="VolumenSlider" type="HSlider" parent="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer/VolumenContainer" unique_id=1876835507]
 custom_maximum_size = Vector2(-1, 500)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 1.0
+step = 0.01
+value = 1.0
+
+[node name="EfectosContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer" unique_id=1297287126]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer/EfectosContainer" unique_id=895928100]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Volumen Efectos:"
+
+[node name="VolumenEfectos" type="HSlider" parent="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer/EfectosContainer" unique_id=221764972]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 1.0
+step = 0.01
+value = 1.0
+
+[node name="WarningsContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer" unique_id=1888551477]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer/WarningsContainer" unique_id=1365521467]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Volumen Advertencias:"
+
+[node name="VolumenWarnings" type="HSlider" parent="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer/WarningsContainer" unique_id=2013865417]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
@@ -347,6 +382,8 @@ theme_override_styles/focus = SubResource("StyleBoxFlat_jtylf")
 text = "Usuarios"
 
 [connection signal="value_changed" from="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer/VolumenContainer/VolumenSlider" to="." method="_on_volumen_slider_value_changed"]
+[connection signal="value_changed" from="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer/EfectosContainer/VolumenEfectos" to="." method="_on_volumen_efectos_value_changed"]
+[connection signal="value_changed" from="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer/WarningsContainer/VolumenWarnings" to="." method="_on_volumen_warnings_value_changed"]
 [connection signal="value_changed" from="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer/VelocidadContainer/Velocidad" to="." method="_on_velocidad_value_changed"]
 [connection signal="value_changed" from="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer/ObstaculosContainer/Cantidad" to="." method="_on_cantidad_value_changed"]
 [connection signal="value_changed" from="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer/GradoContainer/Grado" to="." method="_on_grado_value_changed"]

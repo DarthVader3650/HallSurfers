@@ -11,6 +11,9 @@ var game_users: Array[Game.UserData] = Game.users_data
 
 var tarjetas_hijas: Array[Node]
 
+const aceptar_sound = preload("res://Audio/SoundEffects/UI/Modern15.ogg")
+const back_sound = preload("res://Audio/SoundEffects/UI/Modern14.ogg")
+
 func _ready() -> void:
 	mostrar_usuarios_disponibles()
 	tarjetas_hijas = tarjetas_big_container.get_children()
@@ -26,9 +29,11 @@ func mostrar_usuarios_disponibles() -> void:
 	
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("volver"):
+		UiSound.reproducir(back_sound)
 		get_tree().change_scene_to_file("res://UI/configuracion.tscn")
 
 func _on_nuevo_perfil_pressed() -> void:
+	UiSound.reproducir(aceptar_sound)
 	get_tree().change_scene_to_file("res://UI/creador_perfil.tscn")
 
 func _on_line_edit_text_changed(new_text: String) -> void:

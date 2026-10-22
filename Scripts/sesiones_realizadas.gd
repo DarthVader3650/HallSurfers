@@ -15,7 +15,11 @@ var ultimo_boton_fechas: Control
 var fechas_hijas: Array[Node]
 var partidas_hijas: Array[Node]
 
+const aceptar_sound = preload("res://Audio/SoundEffects/UI/Modern15.ogg")
+const back_sound = preload("res://Audio/SoundEffects/UI/Modern14.ogg")
+
 func _ready() -> void:
+	MenuMusic.reproducir(preload("res://Audio/Music/Sketchbook 2025-11-26.ogg"))
 	estado_escena = 0
 	var json_sesiones = listar_archivos_sesiones(user.id)
 	if not json_sesiones.is_empty():
@@ -60,18 +64,21 @@ func obtener_fechas_rutas(arreglo_rutas: Array[String]) -> Array:
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("volver"):
 		if estado_escena == 0:
+			UiSound.reproducir(back_sound)
 			get_tree().change_scene_to_file("res://UI/vista_perfil.tscn")
 		elif estado_escena == 1:
+			UiSound.reproducir(back_sound)
 			scroll_container_2.hide()
 			scroll_container.visible = true
 			estado_escena -= 1
 			if ultimo_boton_fechas:
 				ultimo_boton_fechas.grab_focus()
 	elif event.is_action_pressed("asistencia"):
-		
+		UiSound.reproducir(aceptar_sound)
 		get_tree().change_scene_to_file("res://UI/asistencia.tscn")
 
 func _on_boton_seleccionado(ruta_boton: String) -> void:
+	UiSound.reproducir(aceptar_sound)
 	Game.boton_ruta = ruta_boton
 	estado_escena += 1
 	ultimo_boton_fechas = get_viewport().gui_get_focus_owner()
@@ -95,6 +102,7 @@ func _on_boton_seleccionado(ruta_boton: String) -> void:
 	primer_boton_de(sesiones_container).grab_focus()
 
 func _on_boton_partida_seleccionado(datos_partida: Game.SesionData) -> void:
+	UiSound.reproducir(aceptar_sound)
 	Game.arreglo_grados_partida.assign(datos_partida.grados_brazo)
 	Game.arreglo_rotaciones_partida.assign(datos_partida.rotaciones_brazo)
 	get_tree().change_scene_to_file("res://UI/graficos_por_fecha.tscn")

@@ -30,7 +30,11 @@ var posicion_monedas_final: int = -70
 var cantidad_secciones: int = 0
 var fin_del_nivel: bool = false
 
+const perder_sound = preload("res://Audio/SoundEffects/Gameplay/steel_drums_defeated.wav")
+const ganar_sound = preload("res://Audio/SoundEffects/Gameplay/steel_drums_level_complete.wav")
+
 func _ready() -> void:
+	MenuMusic.reproducir(preload("res://Audio/Music/Sketchbook 2024-12-26.ogg"))
 	Game.cantidad_de_choques = 0
 	Game.posicion_checkpoint = Vector3(0.0, 1.35, 0.0)
 	Game.arreglo_de_grados.assign([])
@@ -60,10 +64,12 @@ func _physics_process(delta: float) -> void:
 			fin_del_nivel = true
 
 func recibir_nivel_completado() -> void:
+	UiSound.reproducir(ganar_sound)
 	set_physics_process(false)
 	endgame_niveles.finalizar_partida(false)
 	
 func recibir_nivel_fallido() -> void:
+	UiSound.reproducir(perder_sound)
 	set_physics_process(false)
 	endgame_niveles.finalizar_partida(true)
 
@@ -109,13 +115,6 @@ func spawn_monedas() -> void:
 		add_child(moneda)
 	posicion_monedas_inicial = posicion_monedas_final
 	posicion_monedas_final += -70
-
-func _on_area_choque_body_entered(body: Node3D) -> void:
-	if body is GridMap or body is StaticBody3D:
-		Game.cantidad_de_choques += 1
-		if Game.cantidad_de_choques == Game.numero_intentos:
-			endgame_niveles.finalizar_partida(true)
-		print(Game.cantidad_de_choques)
 
 func actualizar_posicion_reinicio() -> void:
 	Game.posicion_checkpoint = player.position

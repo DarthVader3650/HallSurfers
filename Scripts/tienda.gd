@@ -11,6 +11,7 @@ extends Control
 
 var banners_mostrados: bool = false
 var pop_up_en_pantalla: bool = false
+const back_sound = preload("res://Audio/SoundEffects/UI/Modern14.ogg")
 
 func _ready() -> void:
 	var user: Game.UserData = Game.get_current_user()
@@ -20,6 +21,7 @@ func _ready() -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("volver"):
+		UiSound.reproducir(back_sound)
 		get_tree().change_scene_to_file("res://UI/new_menu.tscn")
 	
 func generar_lista_skins() -> void:

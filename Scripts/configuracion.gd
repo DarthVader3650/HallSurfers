@@ -8,9 +8,14 @@ extends Control
 @onready var volumen_slider: HSlider = $MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer/VolumenContainer/VolumenSlider
 @onready var rotacion_speed: SpinBox = %rotacionSpeed
 @onready var usuarios_button: Button = %UsuariosButton
+@onready var volumen_efectos: HSlider = %VolumenEfectos
+@onready var volumen_warnings: HSlider = %VolumenWarnings
 
 var indice_musica := AudioServer.get_bus_index("Music")
+var indice_efectos := AudioServer.get_bus_index("SFX")
+var indice_warnings := AudioServer.get_bus_index("Warnings")
 const aceptar_sound = preload("res://Audio/SoundEffects/UI/Modern15.ogg")
+const back_sound = preload("res://Audio/SoundEffects/UI/Modern14.ogg")
 
 func _ready() -> void:
 	velocidad.value = Game.player_speed
@@ -20,10 +25,15 @@ func _ready() -> void:
 	choques.value = Game.numero_intentos
 	rotacion_speed.value = Game.velocidad_rotacion
 	volumen_slider.grab_focus.call_deferred()
+	volumen_efectos.grab_focus.call_deferred()
+	volumen_warnings.grab_focus.call_deferred()
 	volumen_slider.value = db_to_linear(AudioServer.get_bus_volume_db(1))
+	volumen_efectos.value = db_to_linear(AudioServer.get_bus_volume_db(2))
+	volumen_warnings.value  =db_to_linear(AudioServer.get_bus_volume_db(3))
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("volver"):
+		UiSound.reproducir(back_sound)
 		get_tree().change_scene_to_file("res://UI/main_menu.tscn")
 
 func _on_volumen_slider_value_changed(value: float) -> void:
@@ -50,3 +60,9 @@ func _on_rotacion_speed_value_changed(value: int) -> void:
 func _on_usuarios_button_pressed() -> void:
 	UiSound.reproducir(aceptar_sound)
 	get_tree().change_scene_to_file("res://UI/selector_usuarios.tscn")
+
+func _on_volumen_efectos_value_changed(value: float) -> void:
+	AudioServer.set_bus_volume_db(indice_efectos, linear_to_db(value))
+
+func _on_volumen_warnings_value_changed(value: float) -> void:
+	AudioServer.set_bus_volume_db(indice_warnings, linear_to_db(value))

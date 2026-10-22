@@ -17,6 +17,9 @@ var actualizar_valores: bool
 var valor_a_restar: int
 var checkpoints_mostrados: Array[int] = []
 
+const warning_sound = preload("res://Audio/SoundEffects/Gameplay/sci_fi_error.wav")
+const checkpoint_sound = preload("res://Audio/SoundEffects/Gameplay/match_synth_2.wav")
+
 func _ready() -> void:
 	actualizar_valores = false
 	valor_a_restar = 0
@@ -40,6 +43,7 @@ func _physics_process(delta: float) -> void:
 		tiempo_partida.text = "Tiempo: " + str(int(game_time)) + " s"
 
 func mostrar_advertencia(imagen: TextureRect) -> void:
+	UiSound.reproducir(warning_sound, "Warnings")
 	Input.start_joy_vibration(0, 0.4, 0.4, 1.0)
 	Input.start_joy_vibration(1, 0.4, 0.4, 1.0)
 	var tween = create_tween()
@@ -72,6 +76,7 @@ func mostrar_checkpoints() -> void:
 	#print("Lista de checkpoints tras mostrar la flag: ", checkpoints_mostrados)
 
 func mostrar_flag() -> void:
+	UiSound.reproducir(checkpoint_sound, "Warnings")
 	var tween = create_tween()
 	tween.tween_property(checkpoint_flag, "modulate:a", 1.0, 0.5)\
 			.set_ease(Tween.EASE_OUT)\

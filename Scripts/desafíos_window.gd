@@ -11,6 +11,7 @@ extends Control
 @onready var desafios_container: GridContainer = %DesafiosContainer
 
 const DESAFIO_DIAMANTE = preload("uid://cksmcctf3418l")
+const back_sound = preload("res://Audio/SoundEffects/UI/Modern14.ogg")
 var user: Game.UserData = Game.get_current_user()
 
 func _ready() -> void:
@@ -20,6 +21,7 @@ func _ready() -> void:
 	
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("volver"):
+		UiSound.reproducir(back_sound)
 		get_tree().change_scene_to_file("res://UI/new_menu.tscn")
 
 func generar_lista_ui() -> void:
