@@ -34,6 +34,7 @@ func finalizar_partida(es_derrota: bool = false) -> void:
 		titulo_fin.text = "Fin del juego"
 	else:
 		titulo_fin.text = "Se acabó el tiempo, ¡muy bien!"
+		UiSound.reproducir(ganar_sound)
 	pause_menu.set_process_input(false)
 	toggle_pause()
 

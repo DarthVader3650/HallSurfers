@@ -251,6 +251,7 @@ one_shot = true
 
 [node name="WarningControles" type="Panel" parent="." unique_id=484689518]
 unique_name_in_owner = true
+visible = false
 modulate = Color(1, 1, 1, 0)
 layout_mode = 1
 anchors_preset = 15
@@ -300,6 +301,7 @@ text = "Cerrar"
 
 [node name="WarningSensores" type="Panel" parent="." unique_id=656740762]
 unique_name_in_owner = true
+visible = false
 modulate = Color(1, 1, 1, 0)
 layout_mode = 1
 anchors_preset = 15

@@ -5,11 +5,31 @@ extends Control
 @onready var quit: Button = $Panel/VBoxContainer/Quit
 @onready var warning_label: Label = %WarningLabel
 @onready var bienvenida: Label = %Bienvenida
+@onready var intro_controles: Panel = %IntroControles
+@onready var main_container: MarginContainer = %MainContainer
 var pop_up_en_pantalla: bool
 const aceptar_sound = preload("res://Audio/SoundEffects/UI/Modern15.ogg")
 
 func _ready() -> void:
 	MenuMusic.reproducir(preload("res://Audio/Music/Sketchbook 2025-12-11_INTRO.ogg"))
+	if not Game.intro_juego_vista:
+		var tween = create_tween()
+		tween.tween_property(main_container, "modulate:a", 1.0, 3.0)\
+					.set_ease(Tween.EASE_OUT)\
+					.set_trans(Tween.TRANS_QUINT)
+		await tween.finished
+		await get_tree().create_timer(2.0).timeout
+		var tween_2 = create_tween()
+		tween_2.tween_property(intro_controles, "modulate:a", 0.0, 1.0)\
+					.set_ease(Tween.EASE_OUT)\
+					.set_trans(Tween.TRANS_QUINT)
+		await tween_2.finished
+		intro_controles.visible = false
+		main_container.visible = false
+		Game.intro_juego_vista = true
+	else:
+		intro_controles.visible = false
+		main_container.visible = false
 	pop_up_en_pantalla = false
 	var user = Game.get_current_user()
 	if user.id == 0:

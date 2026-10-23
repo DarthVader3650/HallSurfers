@@ -26,6 +26,7 @@ var cantidad_de_choques: int
 var boton_ruta: String
 var asistencia: Array = []
 var año_asistencia: String
+var intro_juego_vista: bool = false
 const DESAFIO_DIAMANTE = preload("uid://cksmcctf3418l")
 const ICON = preload("uid://bh1byf0odu58h")
 

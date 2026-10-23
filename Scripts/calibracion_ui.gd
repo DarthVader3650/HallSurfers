@@ -25,7 +25,7 @@ func _ready() -> void:
 			.set_trans(Tween.TRANS_QUINT)
 	GlobalSignal.controles_no_conectados.connect(advertencia_controles)
 	GlobalSignal.sin_sensor_de_movimiento.connect(advertencia_sensores)
-	
+
 func _process(delta: float) -> void:
 	contador.text = str(int(timer.time_left))
 
@@ -70,7 +70,9 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_tree().change_scene_to_file("res://UI/selector_jugabilidad.tscn")
 
 func advertencia_controles() -> void:
+	warning_controles.visible = true
 	UiSound.reproducir(alert_sound)
+	cerrar_controles.disabled = false
 	cerrar_controles.grab_focus()
 	comenzar.disabled = true
 	ritorno.disabled = true
@@ -80,7 +82,9 @@ func advertencia_controles() -> void:
 			.set_trans(Tween.TRANS_QUINT)
 
 func advertencia_sensores() -> void:
+	warning_sensores.visible = true
 	UiSound.reproducir(alert_sound)
+	cerrar_sensores.disabled = false
 	cerrar_sensores.grab_focus()
 	comenzar.disabled = true
 	ritorno.disabled = true
@@ -92,17 +96,21 @@ func advertencia_sensores() -> void:
 func _on_cerrar_controles_pressed() -> void:
 	UiSound.reproducir(aceptar_sound)
 	var tween = self.create_tween()
-	tween.tween_property(self, "modulate:a", 0.0, 1.0)\
+	tween.tween_property(warning_controles, "modulate:a", 0.0, 1.0)\
 			.set_ease(Tween.EASE_OUT)\
 			.set_trans(Tween.TRANS_QUINT)
 	await tween.finished
-	get_tree().reload_current_scene()
+	comenzar.disabled = false
+	ritorno.disabled = false
+	warning_controles.visible = true
 
 func _on_cerrar_sensores_pressed() -> void:
 	UiSound.reproducir(aceptar_sound)
 	var tween = self.create_tween()
-	tween.tween_property(self, "modulate:a", 0.0, 1.0)\
+	tween.tween_property(warning_sensores, "modulate:a", 0.0, 1.0)\
 			.set_ease(Tween.EASE_OUT)\
 			.set_trans(Tween.TRANS_QUINT)
 	await tween.finished
-	get_tree().reload_current_scene()
+	comenzar.disabled = false
+	ritorno.disabled = false
+	warning_sensores.visible = true

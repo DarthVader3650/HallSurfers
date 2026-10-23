@@ -21,9 +21,9 @@
 [ext_resource type="Animation" uid="uid://3ureqvqqr6aq" path="res://Animations_Source/Animations/Hit_B.res" id="13_7ublk"]
 [ext_resource type="Animation" uid="uid://b464ixwm6aoxb" path="res://Animations_Source/Animations/Running_A.res" id="13_rb23s"]
 [ext_resource type="Animation" uid="uid://cu4kw3ekb0vmp" path="res://Animations_Source/Animations/Running_B.res" id="14_8uibk"]
-[ext_resource type="Animation" uid="uid://bsggigmjds1wt" path="res://Animations_Source/Animations/Idle_A.res" id="14_gyog6"]
+[ext_resource type="Animation" uid="uid://djej7hwi6ao8t" path="res://Animations_Source/Animations/Idle_A.res" id="14_gyog6"]
 [ext_resource type="Animation" uid="uid://cu6i1pqpmyijf" path="res://Animations_Source/Animations/Running_HoldingBow.res" id="15_mic37"]
-[ext_resource type="Animation" uid="uid://de6iilgg1xamo" path="res://Animations_Source/Animations/Idle_B.res" id="15_y33jc"]
+[ext_resource type="Animation" uid="uid://dnyeld0a5eejs" path="res://Animations_Source/Animations/Idle_B.res" id="15_y33jc"]
 [ext_resource type="Animation" uid="uid://cfgaeyqb0ptd2" path="res://Animations_Source/Animations/Interact.res" id="16_u4fws"]
 [ext_resource type="Animation" uid="uid://bqln2y4xq5d2t" path="res://Animations_Source/Animations/Running_HoldingRifle.res" id="16_xgham"]
 [ext_resource type="Animation" uid="uid://pau7qjtlkr5w" path="res://Animations_Source/Animations/Running_Strafe_Left.res" id="17_8rpt0"]
@@ -223,6 +223,12 @@ xfade_time = 0.2
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_5mhet"]
 xfade_time = 0.2
 
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_irmmh"]
+xfade_time = 0.1
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_pevb8"]
+xfade_time = 0.1
+
 [sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_dg8cy"]
 states/Aterrizaje/node = SubResource("AnimationNodeAnimation_xgham")
 states/Aterrizaje/position = Vector2(770, 529)
@@ -236,15 +242,15 @@ states/Idle/position = Vector2(406, 134)
 states/Jump/node = SubResource("AnimationNodeAnimation_0o6gt")
 states/Jump/position = Vector2(406, 320)
 states/Running/node = SubResource("AnimationNodeAnimation_olx5x")
-states/Running/position = Vector2(651, 24)
+states/Running/position = Vector2(645, 24)
 states/Start/position = Vector2(198, 100)
 states/Walk/node = SubResource("AnimationNodeAnimation_xmd5t")
 states/Walk/position = Vector2(940, 134)
-transitions = ["Start", "Idle", SubResource("AnimationNodeStateMachineTransition_56xmi"), "Idle", "Walk", SubResource("AnimationNodeStateMachineTransition_mjcjj"), "Walk", "Idle", SubResource("AnimationNodeStateMachineTransition_cgliw"), "Walk", "Running", SubResource("AnimationNodeStateMachineTransition_omnqg"), "Running", "Idle", SubResource("AnimationNodeStateMachineTransition_propg"), "Running", "Walk", SubResource("AnimationNodeStateMachineTransition_p17b5"), "Idle", "Jump", SubResource("AnimationNodeStateMachineTransition_ik7gx"), "Jump", "Idle", SubResource("AnimationNodeStateMachineTransition_ykofy"), "Running", "Jump", SubResource("AnimationNodeStateMachineTransition_4u0ge"), "Jump", "Running", SubResource("AnimationNodeStateMachineTransition_j3knh"), "Running", "Esquivar_izq", SubResource("AnimationNodeStateMachineTransition_4odbo"), "Running", "Esquivar_der", SubResource("AnimationNodeStateMachineTransition_bf3xb"), "Esquivar_izq", "Running", SubResource("AnimationNodeStateMachineTransition_j0mo4"), "Esquivar_der", "Running", SubResource("AnimationNodeStateMachineTransition_luujq"), "Idle", "Esquivar_izq", SubResource("AnimationNodeStateMachineTransition_mj860"), "Idle", "Esquivar_der", SubResource("AnimationNodeStateMachineTransition_1vb3f"), "Esquivar_izq", "Idle", SubResource("AnimationNodeStateMachineTransition_xw8eo"), "Esquivar_der", "Idle", SubResource("AnimationNodeStateMachineTransition_frdh1"), "Jump", "Esquivar_izq", SubResource("AnimationNodeStateMachineTransition_qdd1s"), "Jump", "Esquivar_der", SubResource("AnimationNodeStateMachineTransition_svmvc"), "Esquivar_der", "Jump", SubResource("AnimationNodeStateMachineTransition_dai7v"), "Esquivar_izq", "Jump", SubResource("AnimationNodeStateMachineTransition_lo4mw"), "Esquivar_izq", "Walk", SubResource("AnimationNodeStateMachineTransition_exk7s"), "Esquivar_der", "Walk", SubResource("AnimationNodeStateMachineTransition_v8iin"), "Walk", "Esquivar_der", SubResource("AnimationNodeStateMachineTransition_wi2f6"), "Walk", "Esquivar_izq", SubResource("AnimationNodeStateMachineTransition_elagc"), "Idle", "Running", SubResource("AnimationNodeStateMachineTransition_xgham"), "Running", "Aterrizaje", SubResource("AnimationNodeStateMachineTransition_8rpt0"), "Aterrizaje", "Running", SubResource("AnimationNodeStateMachineTransition_lknnp"), "Esquivar_der", "Aterrizaje", SubResource("AnimationNodeStateMachineTransition_f4qsu"), "Aterrizaje", "Esquivar_der", SubResource("AnimationNodeStateMachineTransition_7ublk"), "Esquivar_izq", "Aterrizaje", SubResource("AnimationNodeStateMachineTransition_gyog6"), "Aterrizaje", "Esquivar_izq", SubResource("AnimationNodeStateMachineTransition_y33jc"), "Idle", "Aterrizaje", SubResource("AnimationNodeStateMachineTransition_u4fws"), "Aterrizaje", "Idle", SubResource("AnimationNodeStateMachineTransition_75e8d"), "Jump", "Aterrizaje", SubResource("AnimationNodeStateMachineTransition_3i5of"), "Aterrizaje", "Jump", SubResource("AnimationNodeStateMachineTransition_5mhet")]
-graph_offset = Vector2(18, 79.38422)
+transitions = ["Start", "Idle", SubResource("AnimationNodeStateMachineTransition_56xmi"), "Idle", "Walk", SubResource("AnimationNodeStateMachineTransition_mjcjj"), "Walk", "Idle", SubResource("AnimationNodeStateMachineTransition_cgliw"), "Walk", "Running", SubResource("AnimationNodeStateMachineTransition_omnqg"), "Running", "Idle", SubResource("AnimationNodeStateMachineTransition_propg"), "Running", "Walk", SubResource("AnimationNodeStateMachineTransition_p17b5"), "Idle", "Jump", SubResource("AnimationNodeStateMachineTransition_ik7gx"), "Jump", "Idle", SubResource("AnimationNodeStateMachineTransition_ykofy"), "Running", "Jump", SubResource("AnimationNodeStateMachineTransition_4u0ge"), "Jump", "Running", SubResource("AnimationNodeStateMachineTransition_j3knh"), "Running", "Esquivar_izq", SubResource("AnimationNodeStateMachineTransition_4odbo"), "Running", "Esquivar_der", SubResource("AnimationNodeStateMachineTransition_bf3xb"), "Esquivar_izq", "Running", SubResource("AnimationNodeStateMachineTransition_j0mo4"), "Esquivar_der", "Running", SubResource("AnimationNodeStateMachineTransition_luujq"), "Idle", "Esquivar_izq", SubResource("AnimationNodeStateMachineTransition_mj860"), "Idle", "Esquivar_der", SubResource("AnimationNodeStateMachineTransition_1vb3f"), "Esquivar_izq", "Idle", SubResource("AnimationNodeStateMachineTransition_xw8eo"), "Esquivar_der", "Idle", SubResource("AnimationNodeStateMachineTransition_frdh1"), "Jump", "Esquivar_izq", SubResource("AnimationNodeStateMachineTransition_qdd1s"), "Jump", "Esquivar_der", SubResource("AnimationNodeStateMachineTransition_svmvc"), "Esquivar_der", "Jump", SubResource("AnimationNodeStateMachineTransition_dai7v"), "Esquivar_izq", "Jump", SubResource("AnimationNodeStateMachineTransition_lo4mw"), "Esquivar_izq", "Walk", SubResource("AnimationNodeStateMachineTransition_exk7s"), "Esquivar_der", "Walk", SubResource("AnimationNodeStateMachineTransition_v8iin"), "Walk", "Esquivar_der", SubResource("AnimationNodeStateMachineTransition_wi2f6"), "Walk", "Esquivar_izq", SubResource("AnimationNodeStateMachineTransition_elagc"), "Idle", "Running", SubResource("AnimationNodeStateMachineTransition_xgham"), "Running", "Aterrizaje", SubResource("AnimationNodeStateMachineTransition_8rpt0"), "Aterrizaje", "Running", SubResource("AnimationNodeStateMachineTransition_lknnp"), "Esquivar_der", "Aterrizaje", SubResource("AnimationNodeStateMachineTransition_f4qsu"), "Aterrizaje", "Esquivar_der", SubResource("AnimationNodeStateMachineTransition_7ublk"), "Esquivar_izq", "Aterrizaje", SubResource("AnimationNodeStateMachineTransition_gyog6"), "Aterrizaje", "Esquivar_izq", SubResource("AnimationNodeStateMachineTransition_y33jc"), "Idle", "Aterrizaje", SubResource("AnimationNodeStateMachineTransition_u4fws"), "Aterrizaje", "Idle", SubResource("AnimationNodeStateMachineTransition_75e8d"), "Jump", "Aterrizaje", SubResource("AnimationNodeStateMachineTransition_3i5of"), "Aterrizaje", "Jump", SubResource("AnimationNodeStateMachineTransition_5mhet"), "Esquivar_izq", "Esquivar_der", SubResource("AnimationNodeStateMachineTransition_irmmh"), "Esquivar_der", "Esquivar_izq", SubResource("AnimationNodeStateMachineTransition_pevb8")]
+graph_offset = Vector2(-2, 12.384216)
 
 [sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_8cxyx"]
-graph_offset = Vector2(-158.48529, 77.55295)
+graph_offset = Vector2(-305.90295, 32.440018)
 nodes/StateMachine/node = SubResource("AnimationNodeStateMachine_dg8cy")
 nodes/StateMachine/position = Vector2(0, 120)
 node_connections = [&"output", 0, &"StateMachine"]
@@ -253,28 +259,31 @@ node_connections = [&"output", 0, &"StateMachine"]
 script = ExtResource("2_xgham")
 
 [node name="Skeleton3D" parent="Rig_Medium" parent_id_path=PackedInt32Array(1301194265) index="0" unique_id=1194379331]
-bones/1/position = Vector3(0, 0.492048, 0)
-bones/1/rotation = Quaternion(-1.0257029e-09, 0.027346557, 7.791004e-09, 0.99962604)
-bones/2/position = Vector3(0.17094505, 0.1135872, 1.7855621e-08)
-bones/2/rotation = Quaternion(0.9504083, 0.015724707, 0.050671067, 0.30644643)
-bones/3/rotation = Quaternion(0.57228136, 5.451771e-08, -3.9323544e-07, 0.8200574)
-bones/4/rotation = Quaternion(-0.3236351, -0.04704759, 0.015215395, 0.94488907)
-bones/5/rotation = Quaternion(2.6600152e-05, 0.9204544, -0.39085022, -5.9030026e-06)
-bones/6/position = Vector3(-0.17094505, 0.1135872, 1.7855621e-08)
-bones/6/rotation = Quaternion(0.9062004, -0.041733548, -0.01634238, 0.4204665)
-bones/7/rotation = Quaternion(0.8309518, -3.676099e-08, 5.7674447e-07, 0.55634433)
-bones/8/rotation = Quaternion(-0.62590075, 0.04809146, -0.046983823, 0.77699935)
-bones/9/rotation = Quaternion(6.790784e-05, 0.92017806, -0.39150006, -1.5292379e-05)
-bones/10/rotation = Quaternion(0.012040428, -0.027308434, 0.0015851508, 0.9995533)
-bones/11/rotation = Quaternion(-0.018441604, -3.4095226e-13, -5.8219464e-11, 0.99983)
-bones/12/rotation = Quaternion(-0.64187825, 0.36319205, 0.39068824, 0.55086)
-bones/13/rotation = Quaternion(1.6303426e-08, 4.9682093e-08, 0.51285136, 0.8584774)
-bones/15/rotation = Quaternion(-0.005176201, -0.08518502, -0.4539265, 0.88694286)
-bones/16/rotation = Quaternion(-2.2706748e-09, 7.539029e-09, 0.7071068, 0.7071067)
-bones/18/rotation = Quaternion(-0.6572635, -0.33549634, -0.369281, 0.5648705)
-bones/19/rotation = Quaternion(1.2425213e-08, -4.9830266e-08, -0.56512827, 0.825003)
-bones/21/rotation = Quaternion(-0.070697285, 0.04211679, 0.48184264, 0.87238514)
-bones/22/rotation = Quaternion(1.6806126e-09, 1.6806124e-09, -0.7071068, 0.7071067)
+bones/1/position = Vector3(-4.9939416e-18, 0.36842695, -1.1906483e-24)
+bones/1/rotation = Quaternion(0.12969364, -1.1820245e-07, 1.5460687e-08, 0.99155414)
+bones/2/position = Vector3(0.1709451, 0.11358728, 0.054221675)
+bones/2/rotation = Quaternion(0.71115, -2.7319868e-07, 7.271319e-08, 0.7030404)
+bones/3/rotation = Quaternion(0.6813184, 5.0538446e-08, -4.73152e-07, 0.7319872)
+bones/4/rotation = Quaternion(-0.47606337, 2.8164848e-09, 2.0097806e-07, 0.879411)
+bones/5/rotation = Quaternion(8.367563e-09, 0.92020226, -0.39144316, 6.247956e-08)
+bones/6/position = Vector3(-0.17094503, 0.11358728, -0.05422163)
+bones/6/rotation = Quaternion(0.9180857, -1.8154601e-08, -1.3469853e-08, -0.39638206)
+bones/7/rotation = Quaternion(0.0019695312, -6.904273e-08, 1.3678014e-09, 0.9999981)
+bones/8/rotation = Quaternion(-0.557294, 1.288471e-07, -2.811878e-08, 0.8303153)
+bones/9/rotation = Quaternion(1.9861158e-08, 0.8954503, -0.44516155, 6.256344e-08)
+bones/10/rotation = Quaternion(0.030133134, 7.0979794e-15, 2.677928e-16, 0.99954593)
+bones/11/rotation = Quaternion(-0.003427378, 0.002657329, 0.010974388, 0.99993044)
+bones/12/position = Vector3(-0.19224386, 0.1146969, -0.043742772)
+bones/12/rotation = Quaternion(-0.65130675, 0.26710075, 0.579253, 0.4110021)
+bones/13/rotation = Quaternion(8.752159e-09, 6.678107e-08, 0.62990123, 0.7766753)
+bones/15/rotation = Quaternion(-0.04558457, 0.4268229, -0.04266155, 0.9021776)
+bones/16/rotation = Quaternion(-0.054505423, -0.054505408, 0.5391622, 0.838667)
+bones/17/rotation = Quaternion(-0.106011465, 0.002888196, -0.00063704466, 0.99436057)
+bones/18/position = Vector3(0.20614086, 0.12165473, -0.047496606)
+bones/18/rotation = Quaternion(-0.65318215, -0.00041329855, -0.5155444, 0.5545872)
+bones/19/rotation = Quaternion(1.6390773e-08, -2.795151e-08, -0.5680733, 0.822978)
+bones/21/rotation = Quaternion(-0.11017338, -0.3872557, -0.3285866, 0.8543568)
+bones/22/rotation = Quaternion(-0.054505434, 0.054505393, -0.5391622, 0.838667)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." index="1" unique_id=1579595029]
 libraries/Player = SubResource("AnimationLibrary_3i5of")
