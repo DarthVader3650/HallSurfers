@@ -51,6 +51,10 @@ func adaptar_tamaño_grafico(arreglo_1: Array, arreglo_2: Array, plot: TauPlot) 
 		minimo_x = arreglo_mas_grande.size()*9
 	plot.custom_minimum_size = Vector2(minimo_x, 578.0)
 
+func adaptar_cantidad_marcas_eje_x(arreglo_eje_x: Array) -> int:
+	var cantidad_marcas: int = int(arreglo_eje_x.size()/10)
+	return cantidad_marcas
+
 func time_array(arreglo: Array, intervalo_tiempo: float) -> Array:
 	var nuevo_arreglo: Array
 	for i in range(arreglo.size()):
@@ -84,6 +88,10 @@ func grafico_linea_con_puntos(p_plot: TauPlot, p_title: String, p_interpolation:
 	x_axis.title = "Tiempo (s)"
 	x_axis.type = TauAxisConfig.Type.CONTINUOUS
 	x_axis.scale = TauAxisConfig.Scale.LINEAR
+	x_axis.tick_count_preferred = adaptar_cantidad_marcas_eje_x(arreglo_valores)
+	x_axis.domain_padding_mode = TauAxisConfig.DomainPaddingMode.DATA_UNITS
+	x_axis.domain_padding_min = 0.0
+	x_axis.domain_padding_max = 0.0
 
 	var y_axis := TauAxisConfig.new()
 	y_axis.title = nombre_serie
@@ -149,6 +157,10 @@ func make_shared_x_continuous_plot(p_plot: TauPlot, p_title: String, p_interpola
 	x_axis.title = "Tiempo (s)"
 	x_axis.type = TauAxisConfig.Type.CONTINUOUS
 	x_axis.scale = TauAxisConfig.Scale.LINEAR
+	x_axis.tick_count_preferred = adaptar_cantidad_marcas_eje_x(arreglo_grados)
+	x_axis.domain_padding_mode = TauAxisConfig.DomainPaddingMode.DATA_UNITS
+	x_axis.domain_padding_min = 0.0
+	x_axis.domain_padding_max = 0.0
 
 	var y_axis := TauAxisConfig.new()
 	y_axis.type = TauAxisConfig.Type.CONTINUOUS

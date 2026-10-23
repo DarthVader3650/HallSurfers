@@ -381,6 +381,27 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_jtylf")
 theme_override_styles/focus = SubResource("StyleBoxFlat_jtylf")
 text = "Usuarios"
 
+[node name="ContraseñaContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer" unique_id=605901446]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer/ContraseñaContainer" unique_id=1401816523]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Cambiar contraseña:"
+
+[node name="ContraButton" type="Button" parent="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer/ContraseñaContainer" unique_id=494083347]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(100, 0)
+custom_maximum_size = Vector2(100, -1)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_uk8ga")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_0mymv")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_eoruc")
+theme_override_styles/hover = SubResource("StyleBoxFlat_jtylf")
+theme_override_styles/focus = SubResource("StyleBoxFlat_jtylf")
+text = "Cambiar"
+
 [connection signal="value_changed" from="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer/VolumenContainer/VolumenSlider" to="." method="_on_volumen_slider_value_changed"]
 [connection signal="value_changed" from="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer/EfectosContainer/VolumenEfectos" to="." method="_on_volumen_efectos_value_changed"]
 [connection signal="value_changed" from="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer/WarningsContainer/VolumenWarnings" to="." method="_on_volumen_warnings_value_changed"]
@@ -391,3 +412,4 @@ text = "Usuarios"
 [connection signal="value_changed" from="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer/TiempoContainer/TiempoTotal" to="." method="_on_tiempo_sesion_value_changed"]
 [connection signal="value_changed" from="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer/IntentosContainer/Choques" to="." method="_on_choques_value_changed"]
 [connection signal="pressed" from="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer/PerfilesContainer/UsuariosButton" to="." method="_on_usuarios_button_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer/ContraseñaContainer/ContraButton" to="." method="_on_contra_button_pressed"]

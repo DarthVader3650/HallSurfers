@@ -7,6 +7,7 @@ extends CanvasLayer
 @onready var player: CharacterBody3D = $"../Player"
 @onready var datos: Label = %Datos
 @onready var pause_menu: CanvasLayer = $"../PauseMenu"
+@onready var v_box_container: VBoxContainer = $VBoxContainer
 
 const DESAFIO_PUNTAJE = preload("uid://1ryeuubk3sm3")
 const DESAFIO_25_SALTOS = preload("uid://b0qenc2ui211j")
@@ -75,6 +76,11 @@ func toggle_pause() -> void:
 	var pausar = not get_tree().paused
 	get_tree().paused = pausar
 	visible = pausar
+	var tween = create_tween()
+	tween.tween_property(VBoxContainer, "modulate:a", 1.0, 1.0)\
+				.set_ease(Tween.EASE_OUT)\
+				.set_trans(Tween.TRANS_QUINT)
+	await tween.finished
 	if pausar:
 		reiniciar.grab_focus()
 

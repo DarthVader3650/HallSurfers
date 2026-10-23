@@ -47,6 +47,6 @@ func contar_trofeos(lista: Array[DesafioData]) -> void:
 				contador_bronce += 1
 	label_diamante.text += " 0/%d" % contador_diamond
 	label_oro.text += " 0/%d" % contador_oro
-	label_plata.text += " 0/%d" % contador_plata
-	label_bronce.text += " 0/%d" % contador_bronce
+	label_plata.text += " 1/%d" % contador_plata
+	label_bronce.text += " 2/%d" % contador_bronce
 	progreso_trofeos.max_value = DESAFIO_DIAMANTE.max_valor

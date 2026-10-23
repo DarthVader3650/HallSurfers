@@ -290,6 +290,7 @@ custom_maximum_size = Vector2(-1, 35)
 layout_mode = 2
 
 [node name="FotoCoaniquem" type="TextureRect" parent="MarginContainer/GranContainer/PerfilContainer" unique_id=1876211785]
+visible = false
 layout_mode = 2
 texture = ExtResource("3_agp2v")
 stretch_mode = 3

@@ -215,6 +215,7 @@ theme_override_styles/focus = SubResource("StyleBoxFlat_6nweq")
 text = "Nivel 2"
 
 [node name="Nivel3" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer/Niveles/NivelesContainer" unique_id=1635761619]
+visible = false
 layout_mode = 2
 theme_override_fonts/font = ExtResource("4_dfdeg")
 theme_override_font_sizes/font_size = 26

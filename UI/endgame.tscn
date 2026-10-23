@@ -3,7 +3,6 @@
 [ext_resource type="Script" uid="uid://djky0w88w13ni" path="res://Scripts/endgame.gd" id="1_wbben"]
 [ext_resource type="FontFile" uid="uid://ccxl8pj7fqm6" path="res://Fonts/Anton_font/Anton-Regular.ttf" id="1_ywqqs"]
 [ext_resource type="FontFile" uid="uid://8o3atitilpiu" path="res://Fonts/Lexend_deca_font/static/LexendDeca-Bold.ttf" id="3_67ob3"]
-[ext_resource type="Texture2D" uid="uid://cuu5wrj0l2crv" path="res://Iconos/Clock 2nd 256px.png" id="4_bwbog"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wbben"]
 bg_color = Color(0, 0, 0, 0.8627451)
@@ -109,6 +108,7 @@ grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_wbben")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1037738585]
+modulate = Color(1, 1, 1, 0)
 custom_minimum_size = Vector2(300, 0)
 anchors_preset = 8
 anchor_left = 0.5
@@ -181,14 +181,6 @@ theme_override_styles/pressed = SubResource("StyleBoxFlat_l8nru")
 theme_override_styles/hover = SubResource("StyleBoxFlat_vdij6")
 theme_override_styles/focus = SubResource("StyleBoxFlat_abgb2")
 text = "Volver al Menú"
-
-[node name="TextureRect" type="TextureRect" parent="VBoxContainer" unique_id=1142374469]
-custom_maximum_size = Vector2(150, 150)
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 4
-texture = ExtResource("4_bwbog")
-stretch_mode = 5
 
 [connection signal="pressed" from="VBoxContainer/Reiniciar" to="." method="_on_reiniciar_pressed"]
 [connection signal="pressed" from="VBoxContainer/Estadísticas" to="." method="_on_estadísticas_pressed"]

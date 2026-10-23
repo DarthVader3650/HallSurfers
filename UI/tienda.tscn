@@ -210,6 +210,7 @@ text = "Íconos"
 script = ExtResource("4_8y1kv")
 
 [node name="Banners" type="Button" parent="MarginContainer/VBoxContainer/MainContent/MarginContainer/VBoxContainer" unique_id=877195831]
+visible = false
 custom_minimum_size = Vector2(0, 75)
 layout_mode = 2
 theme_override_font_sizes/font_size = 26
@@ -268,6 +269,7 @@ layout_mode = 1
 
 [node name="MensajePopUp" type="Label" parent="." unique_id=1821440366]
 unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0)
 custom_minimum_size = Vector2(400, 0)
 custom_maximum_size = Vector2(400, -1)
 layout_mode = 1

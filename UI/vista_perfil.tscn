@@ -367,7 +367,7 @@ layout_mode = 2
 
 [node name="Label" type="Label" parent="MainContainer/VBoxContainer/BottomContainer/HBoxContainer/ColeccionablesContainer/VBoxContainer/MarginContainer3/SkinsColeccion" unique_id=1876055547]
 layout_mode = 2
-text = "👤 Skins obtenidas:"
+text = "👤 Íconos obtenidos:"
 
 [node name="CantidadSkins" type="Label" parent="MainContainer/VBoxContainer/BottomContainer/HBoxContainer/ColeccionablesContainer/VBoxContainer/MarginContainer3/SkinsColeccion" unique_id=215151951]
 unique_name_in_owner = true
@@ -381,6 +381,7 @@ theme_override_styles/background = SubResource("StyleBoxFlat_d0u6y")
 theme_override_styles/fill = SubResource("StyleBoxFlat_5pwcb")
 
 [node name="MarginContainer4" type="MarginContainer" parent="MainContainer/VBoxContainer/BottomContainer/HBoxContainer/ColeccionablesContainer/VBoxContainer" unique_id=1820268577]
+visible = false
 layout_mode = 2
 theme_override_constants/margin_left = 10
 theme_override_constants/margin_right = 10

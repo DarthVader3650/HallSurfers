@@ -7,8 +7,11 @@ extends Control
 @onready var bienvenida: Label = %Bienvenida
 @onready var intro_controles: Panel = %IntroControles
 @onready var main_container: MarginContainer = %MainContainer
+@onready var password_text: LineEdit = %PasswordText
 var pop_up_en_pantalla: bool
+var ruta_archivo: String = "user://contra.txt"
 const aceptar_sound = preload("res://Audio/SoundEffects/UI/Modern15.ogg")
+const back_sound = preload("res://Audio/SoundEffects/UI/Modern14.ogg")
 
 func _ready() -> void:
 	MenuMusic.reproducir(preload("res://Audio/Music/Sketchbook 2025-12-11_INTRO.ogg"))
@@ -58,8 +61,12 @@ func _on_start_pressed() -> void:
 
 func _on_options_pressed() -> void:
 	UiSound.reproducir(aceptar_sound)
-	get_tree().change_scene_to_file("res://UI/configuracion.tscn")
-
+	if not FileAccess.file_exists(ruta_archivo):
+		get_tree().change_scene_to_file("res://UI/word_creation.tscn")
+	else:
+		options.modulate.a = 0.0
+		password_text.visible = true
+	
 func popUp_message() -> void:
 	var posicion_inicial = warning_label.position
 	var posicion_visible = Vector2(posicion_inicial.x, posicion_inicial.y - 60)  # sube 200px
@@ -89,3 +96,20 @@ func popUp_message() -> void:
 func _on_credits_pressed() -> void:
 	UiSound.reproducir(aceptar_sound)
 	get_tree().change_scene_to_file("res://UI/creditos.tscn")
+
+func _on_password_text_submitted(new_text: String) -> void:
+	var archivo = FileAccess.open(ruta_archivo, FileAccess.READ)
+	var data_archivo = archivo.get_as_text()
+	archivo.close()
+	if new_text == data_archivo:
+		UiSound.reproducir(aceptar_sound)
+		get_tree().change_scene_to_file("res://UI/configuracion.tscn")
+	else:
+		UiSound.reproducir(back_sound)
+		password_text.text = "Contraseña incorrecta"
+		await get_tree().create_timer(1.0).timeout
+		password_text.text = ""
+
+func _on_tutorial_pressed() -> void:
+	UiSound.reproducir(aceptar_sound)
+	get_tree().change_scene_to_file("res://UI/tutorial.tscn")

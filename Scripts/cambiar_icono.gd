@@ -10,6 +10,7 @@ extends Control
 @onready var si_button: Button = %SiButton
 @onready var no_button: Button = %NoButton
 @export var iconos: Array[SkinData]
+@onready var label_cambiar_icono: Label = %LabelCambiarIcono
 
 var iconos_id: Array
 var grupo_iconos_jugador = ButtonGroup.new()
@@ -23,6 +24,8 @@ func _ready() -> void:
 	iconos_id = iconos.map(get_id_iconos)
 	nuevo_nombre.grab_focus()
 	get_iconos_user()
+	if iconos_user_container.get_children().size() == 0:
+		label_cambiar_icono.text += "No hay íconos en el inventario"
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("volver"):

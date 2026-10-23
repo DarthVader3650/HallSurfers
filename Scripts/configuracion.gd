@@ -66,3 +66,7 @@ func _on_volumen_efectos_value_changed(value: float) -> void:
 
 func _on_volumen_warnings_value_changed(value: float) -> void:
 	AudioServer.set_bus_volume_db(indice_warnings, linear_to_db(value))
+
+func _on_contra_button_pressed() -> void:
+	UiSound.reproducir(aceptar_sound)
+	get_tree().change_scene_to_file("res://UI/word_creation.tscn")
