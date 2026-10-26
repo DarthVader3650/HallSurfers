@@ -1,14 +1,41 @@
 [gd_scene format=3 uid="uid://bufqie7iahlkq"]
 
-[ext_resource type="Shader" uid="uid://c07dcmaurjfu5" path="res://Material/main_menu.gdshader" id="1_50hb1"]
 [ext_resource type="Script" uid="uid://dvdc3wgokll25" path="res://Scripts/tutorial.gd" id="1_lse7j"]
+[ext_resource type="Texture2D" uid="uid://cbcnxxtgbidkj" path="res://Iconos/tutorial_juego/hall_surfers_new_menu_inicial.png" id="2_3ap68"]
+[ext_resource type="Texture2D" uid="uid://cnexnjraok0ru" path="res://Iconos/tutorial_juego/hall_surfers_menu.png" id="2_nsmic"]
 [ext_resource type="FontFile" uid="uid://8o3atitilpiu" path="res://Fonts/Lexend_deca_font/static/LexendDeca-Bold.ttf" id="3_c6il8"]
+[ext_resource type="Texture2D" uid="uid://b13ivkeit777l" path="res://Iconos/tutorial_juego/hall_surfers_new_menu_inicial_contra.png" id="3_uxqcc"]
+[ext_resource type="Texture2D" uid="uid://dqniwnvp1v7of" path="res://Iconos/tutorial_juego/hall_surfers_contra.png" id="4_ngp70"]
+[ext_resource type="Texture2D" uid="uid://6wivhpy4r5dv" path="res://Iconos/tutorial_juego/hall_surfers_configuracion.png" id="5_o8v4v"]
+[ext_resource type="Texture2D" uid="uid://dwkvd6m8aiyrr" path="res://Iconos/tutorial_juego/hall_surfers_selector_perfil.png" id="6_vfquh"]
+[ext_resource type="Texture2D" uid="uid://dnhm4bh5my5sq" path="res://Iconos/tutorial_juego/hall_surfers_creador_perfil.png" id="7_4bah7"]
+[ext_resource type="Texture2D" uid="uid://bcf8jkwrjjde1" path="res://Iconos/tutorial_juego/hall_surfers_menu_principal.png" id="8_je4sg"]
+[ext_resource type="Texture2D" uid="uid://bpa83db4sec70" path="res://Iconos/tutorial_juego/hall_surfers_new_menu_inicial_perfil.png" id="8_wgema"]
+[ext_resource type="Texture2D" uid="uid://0aqwymudvya4" path="res://Iconos/tutorial_juego/hall_surfers_marcadores.png" id="9_srlp2"]
+[ext_resource type="Texture2D" uid="uid://4mi6rpku2u3" path="res://Iconos/tutorial_juego/hall_surfers_tienda.png" id="10_rklxx"]
+[ext_resource type="Texture2D" uid="uid://dtcaby8kckwe3" path="res://Iconos/tutorial_juego/hall_surfers_desafíos.png" id="11_a7d6n"]
+[ext_resource type="Texture2D" uid="uid://bbeu2ynftid3f" path="res://Iconos/tutorial_juego/hall_surfers_perfil_usuario.png" id="12_h7tkj"]
+[ext_resource type="Texture2D" uid="uid://b6hb0j23lbnua" path="res://Iconos/tutorial_juego/hall_surfers_sesiones.png" id="13_3ap68"]
+[ext_resource type="Texture2D" uid="uid://dj0b6wm1xew2d" path="res://Iconos/tutorial_juego/hall_surfers_conf_perfil.png" id="13_a7d6n"]
+[ext_resource type="Texture2D" uid="uid://hmfosfmvl3po" path="res://Iconos/tutorial_juego/hall_suerfers_partidas_jugadas.png" id="14_uxqcc"]
+[ext_resource type="Texture2D" uid="uid://csispflovxs6j" path="res://Iconos/tutorial_juego/hall_surfers_grafico_grado_rotacion.png" id="15_wgema"]
+[ext_resource type="Texture2D" uid="uid://dpfr4hy5opys8" path="res://Iconos/tutorial_juego/hall_surfers_asistencia.png" id="16_gpki4"]
+[ext_resource type="Texture2D" uid="uid://ddc68ygstdui0" path="res://Iconos/tutorial_juego/hall_surfers_grafico_asistencia.png" id="17_o8v4v"]
+[ext_resource type="Texture2D" uid="uid://br04ft0341pye" path="res://Iconos/tutorial_juego/hall_surfers_tutorial_controles.png" id="19_h7tkj"]
+[ext_resource type="Texture2D" uid="uid://dpptpd527ffqf" path="res://Iconos/tutorial_juego/hall_surfers_selector_jugabilidad.png" id="20_3ap68"]
+[ext_resource type="Texture2D" uid="uid://necdfqmjrcnl" path="res://Iconos/tutorial_juego/hall_surfers_calibracion.png" id="21_uxqcc"]
+[ext_resource type="Texture2D" uid="uid://bs82ydhmdwpq1" path="res://Iconos/tutorial_juego/hall_surfers_gameplay.png" id="22_wgema"]
+[ext_resource type="Texture2D" uid="uid://bfbkr6hdnfbv6" path="res://Iconos/tutorial_juego/hall_surfers_endgame.png" id="23_gpki4"]
+[ext_resource type="FontFile" uid="uid://7pbfwphor6x7" path="res://Fonts/Lexend_deca_font/static/LexendDeca-Medium.ttf" id="24_a7d6n"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_lse7j"]
-shader = ExtResource("1_50hb1")
-shader_parameter/color_izquierda = Color(0, 0.2901961, 0.6784314, 1)
-shader_parameter/color_derecha = Color(0.79607844, 0.42352942, 0.9019608, 1)
-shader_parameter/punto_inicio = 0.3
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0mymv"]
+bg_color = Color(0, 0, 0, 0.78431374)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+expand_margin_left = 5.0
+expand_margin_right = 5.0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7m0sj"]
 bg_color = Color(0.849303, 0.50025403, 0.24467275, 1)
@@ -80,16 +107,17 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_lse7j")
+imagenes_tutorial = Array[Texture2D]([ExtResource("2_3ap68"), ExtResource("3_uxqcc"), ExtResource("4_ngp70"), ExtResource("5_o8v4v"), ExtResource("6_vfquh"), ExtResource("7_4bah7"), ExtResource("8_wgema"), ExtResource("8_je4sg"), ExtResource("9_srlp2"), ExtResource("10_rklxx"), ExtResource("11_a7d6n"), ExtResource("12_h7tkj"), ExtResource("13_a7d6n"), ExtResource("13_3ap68"), ExtResource("14_uxqcc"), ExtResource("15_wgema"), ExtResource("13_3ap68"), ExtResource("16_gpki4"), ExtResource("17_o8v4v"), ExtResource("8_je4sg"), ExtResource("19_h7tkj"), ExtResource("20_3ap68"), ExtResource("21_uxqcc"), ExtResource("22_wgema"), ExtResource("23_gpki4")])
+textos_tutorial = Array[String](["¡Bienvenidos al tutorial del Exergame! La primera interfaz es el menú inicial, en él se puede iniciar el juego y entrar en las configuraciones para elegir el perfil del paciente.", "Para acceder a las configuraciones es necesario ingresar la contraseña definida por el terapeuta.", "Si es primera vez que inicia la aplicación interactiva, se le pedirá que cree una nueva contraseña.", "Tras crear una se llegará a la sección de configuraciones, donde se podrá ajustar diversos parámetros del gameplay, cambiar la contraseña y seleccionar el perfil del paciente.", "Al apretar el botón \"Usuarios\" se llegará a la sección de escoger el perfil del usuario, aquí es posible revisar cada uno o buscar por el nombre del paciente. En caso de no tener uno existe la opción de crear uno.", "Al apretar \"Nuevo Perfil\" se llegará al creador de perfil, donde el paciente puede elegir un ícono, color favorito y poner su nombre.", "Tras escoger crear un perfil se volverá al menú inicial, donde se mostrará un mensaje de bienvenida, indicando que es posible iniciar con la experiencia. ", "Tras seleccionar \"Iniciar\" se llegará al menú principal, en esta sección se puede acceder a la tienda, desafíos, marcadores, perfil de usuario (banner de la esquina superior izquierda) y los niveles.", "En los marcadores se tiene la mejor puntuación de los usuarios en una partida.", "En la tienda los usuarios pueden comprar diversos elementos con el dinero que han recolectado en los niveles.", "En los desafíos se puede ver su estado, desarrollo  y la descripción para obtenerlos.", "Si se presiona el banner se llegará al perfil de usuario, mostrando un resumen de su avance en el exergame junto con los botones para revisar las sesiones realizadas y las configuraciones del perfil.", "Si se selecciona el engranaje se llegará las configuraciones del perfil, aquí se puede cambiar el nombre y el ícono del perfil (siempre y cuando haya comprado en la tienda).", "", "", "", "", "", "", "", "", "", "", "", ""])
 
-[node name="Fondo" type="ColorRect" parent="." unique_id=1927590352]
-material = SubResource("ShaderMaterial_lse7j")
+[node name="ColorRect" type="ColorRect" parent="." unique_id=558096140]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.5568628, 0.8666667, 0.85490197, 1)
+color = Color(0, 0.19872552, 0.36686411, 1)
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=2001468585]
 layout_mode = 1
@@ -99,14 +127,38 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/margin_left = 120
-theme_override_constants/margin_top = 50
+theme_override_constants/margin_top = 0
 theme_override_constants/margin_right = 120
-theme_override_constants/margin_bottom = 50
+theme_override_constants/margin_bottom = 100
 
 [node name="ImagenActual" type="TextureRect" parent="MarginContainer" unique_id=1264678138]
+unique_name_in_owner = true
 layout_mode = 2
-expand_mode = 3
+texture = ExtResource("2_nsmic")
+expand_mode = 5
 stretch_mode = 5
+
+[node name="Mensaje" type="Label" parent="MarginContainer/ImagenActual" unique_id=188526390]
+unique_name_in_owner = true
+custom_maximum_size = Vector2(600, -1)
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 156.0
+offset_top = -11.0
+offset_right = -156.0
+offset_bottom = 89.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("24_a7d6n")
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_0mymv")
+horizontal_alignment = 3
+vertical_alignment = 1
+autowrap_mode = 3
 
 [node name="AtrasButton" type="Button" parent="." unique_id=685776689]
 unique_name_in_owner = true
@@ -211,3 +263,6 @@ grow_horizontal = 0
 grow_vertical = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 text = "B"
+
+[connection signal="pressed" from="AtrasButton" to="." method="_on_atras_button_pressed"]
+[connection signal="pressed" from="SiguienteButton" to="." method="_on_siguiente_button_pressed"]

@@ -1,15 +1,42 @@
 extends Control
 
-@export var imagenes_tutorial: Array[TextureRect]
+@export var imagenes_tutorial: Array[Texture2D]
+@export var textos_tutorial: Array[String]
 @onready var atras_button: Button = %AtrasButton
 @onready var siguiente_button: Button = %SiguienteButton
+@onready var imagen_actual: TextureRect = %ImagenActual
+@onready var mensaje: Label = %Mensaje
+var numero_imagen: int = 0
 
 const back_sound = preload("res://Audio/SoundEffects/UI/Modern14.ogg")
 
 func _ready() -> void:
-	pass
+	MenuMusic.stop()
+	siguiente_button.grab_focus()
+	imagen_actual.texture = imagenes_tutorial[0]
+	mensaje.text = textos_tutorial[0]
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("volver"):
 		UiSound.reproducir(back_sound)
 		get_tree().change_scene_to_file("res://UI/main_menu.tscn")
+
+func _on_atras_button_pressed() -> void:
+	numero_imagen -= 1
+	if numero_imagen <= 0:
+		numero_imagen = 0
+		imagen_actual.texture = imagenes_tutorial[0]
+		mensaje.text = textos_tutorial[0]
+		return
+	imagen_actual.texture = imagenes_tutorial[numero_imagen]
+	mensaje.text = textos_tutorial[numero_imagen]
+
+func _on_siguiente_button_pressed() -> void:
+	numero_imagen += 1
+	if numero_imagen >= 25:
+		numero_imagen = 24
+		imagen_actual.texture = imagenes_tutorial[24]
+		mensaje.text = textos_tutorial[24]
+		return
+	imagen_actual.texture = imagenes_tutorial[numero_imagen]
+	mensaje.text = textos_tutorial[numero_imagen]
