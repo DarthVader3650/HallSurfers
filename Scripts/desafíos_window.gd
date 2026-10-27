@@ -14,8 +14,14 @@ const DESAFIO_DIAMANTE = preload("uid://cksmcctf3418l")
 const back_sound = preload("res://Audio/SoundEffects/UI/Modern14.ogg")
 var user: Game.UserData = Game.get_current_user()
 
+var diamante_user: int = 0
+var oro_user: int = 0
+var plata_user: int = 0
+var bronce_user: int = 0
+
 func _ready() -> void:
 	generar_lista_ui()
+	contar_desafios_usuario(desafios_data, user)
 	contar_trofeos(desafios_data)
 	progreso_trofeos.value = user.desafios.filter(func (desafio: Game.Desafio) -> bool: return desafio.completado).size()
 	
@@ -29,6 +35,20 @@ func generar_lista_ui() -> void:
 		var nueva_tarjeta = tarjeta_scene.instantiate()
 		desafios_container.add_child(nueva_tarjeta)
 		nueva_tarjeta.setup_desafios(datos)
+
+func contar_desafios_usuario(lista: Array[DesafioData], actual_user: Game.UserData) -> void:
+	for desafio_user in actual_user.desafios:
+		for d in lista:
+			if d.id == desafio_user.id and desafio_user.completado == true:
+				match d.categoria:
+					0:
+						diamante_user += 1
+					1:
+						oro_user += 1
+					2:
+						plata_user += 1
+					3:
+						bronce_user += 1
 
 func contar_trofeos(lista: Array[DesafioData]) -> void:
 	var contador_diamond: int = 0
@@ -45,8 +65,8 @@ func contar_trofeos(lista: Array[DesafioData]) -> void:
 				contador_plata += 1
 			Game.Category.BRONCE:
 				contador_bronce += 1
-	label_diamante.text += " 0/%d" % contador_diamond
-	label_oro.text += " 0/%d" % contador_oro
-	label_plata.text += " 1/%d" % contador_plata
-	label_bronce.text += " 2/%d" % contador_bronce
+	label_diamante.text += " %d/%d" % [diamante_user, contador_diamond]
+	label_oro.text += " %d/%d" % [oro_user, contador_oro]
+	label_plata.text += " %d/%d" % [plata_user, contador_plata]
+	label_bronce.text += " %d/%d" % [bronce_user, contador_bronce]
 	progreso_trofeos.max_value = DESAFIO_DIAMANTE.max_valor

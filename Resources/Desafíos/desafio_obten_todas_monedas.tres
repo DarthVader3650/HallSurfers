@@ -6,6 +6,7 @@
 script = ExtResource("1_ofai7")
 id = 1
 titulo = "Coleccionista"
-descripcion = "Obtén todas las monedas de un nivel."
+descripcion = "Obtén 100 monedas en un nivel."
 categoria = 2
+max_valor = 100
 metadata/_custom_type_script = "uid://bsqeb1w70jer1"

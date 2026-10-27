@@ -8,4 +8,5 @@ id = 4
 titulo = "Corredor Elite"
 descripcion = "Completa todos los niveles."
 categoria = 1
+max_valor = 2
 metadata/_custom_type_script = "uid://bsqeb1w70jer1"

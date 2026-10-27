@@ -5,7 +5,8 @@
 [resource]
 script = ExtResource("1_swqcb")
 id = 5
-titulo = "¡Sin poderes!"
-descripcion = "Completa un nivel sin usar potenciadores."
-categoria = 2
+titulo = "¡Leyenda de Coaniquem!"
+descripcion = "Acumula un total de 300.000 puntos."
+categoria = 1
+max_valor = 300000
 metadata/_custom_type_script = "uid://bsqeb1w70jer1"

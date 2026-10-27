@@ -66,6 +66,7 @@ func _on_options_pressed() -> void:
 	else:
 		options.modulate.a = 0.0
 		password_text.visible = true
+		password_text.grab_focus()
 	
 func popUp_message() -> void:
 	var posicion_inicial = warning_label.position
@@ -106,8 +107,10 @@ func _on_password_text_submitted(new_text: String) -> void:
 		get_tree().change_scene_to_file("res://UI/configuracion.tscn")
 	else:
 		UiSound.reproducir(back_sound)
+		password_text.secret = false
 		password_text.text = "Contraseña incorrecta"
 		await get_tree().create_timer(1.0).timeout
+		password_text.secret = true
 		password_text.text = ""
 
 func _on_tutorial_pressed() -> void:

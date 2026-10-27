@@ -316,7 +316,7 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_57qmd")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_57qmd")
 theme_override_styles/hover = SubResource("StyleBoxFlat_agp2v")
 theme_override_styles/focus = SubResource("StyleBoxFlat_agp2v")
-text = "Iniciar"
+text = "Jugar"
 
 [node name="Marcadores" type="Button" parent="MarginContainer/GranContainer/BotonesContainer" unique_id=615506637]
 custom_minimum_size = Vector2(0, 70)

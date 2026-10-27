@@ -8,4 +8,5 @@ id = 2
 titulo = "Invencible"
 descripcion = "Completa un nivel en un intento."
 categoria = 2
+max_valor = 1
 metadata/_custom_type_script = "uid://bsqeb1w70jer1"

@@ -16,7 +16,7 @@ const DESAFIO_COMPLETAR_NIVEL = preload("uid://c70dw2cg7ksw3")
 const DESAFIO_COMPLETAR_UN_INTENTO = preload("uid://ma28mmja3x6l")
 const DESAFIO_DIAMANTE = preload("uid://cksmcctf3418l")
 const DESAFIO_OBTEN_TODAS_MONEDAS = preload("uid://dwyaca4hrasm5")
-const DESAFIO_SIN_POTENCIADORES = preload("uid://8j0s82mix5h4")
+const DESAFIO_LEYENDA_PUNTOS = preload("uid://8j0s82mix5h4")
 const DESAFIO_TODOS_NIVELES = preload("uid://y14mj1xj2s8j")
 const DESAFIO_100_PUNTOS = preload("uid://dlkd4j8kbydof")
 const aceptar_sound = preload("res://Audio/SoundEffects/UI/Modern15.ogg")
@@ -65,6 +65,11 @@ func toggle_pause() -> void:
 			user.mejor_puntuacion = puntuacion_obtenida
 		user.add_progreso(DESAFIO_COMPLETAR_NIVEL.id)
 		user.add_progreso(DESAFIO_25_SALTOS.id, clamp(player.saltos, 0, DESAFIO_25_SALTOS.max_valor), DESAFIO_25_SALTOS.max_valor)
+		user.add_progreso(DESAFIO_OBTEN_TODAS_MONEDAS.id, clamp(player.monedas_recolectadas, 0, DESAFIO_OBTEN_TODAS_MONEDAS.max_valor), DESAFIO_OBTEN_TODAS_MONEDAS.max_valor)
+		user.add_progreso(DESAFIO_TODOS_NIVELES.id, user.niveles_completados.size(), DESAFIO_TODOS_NIVELES.max_valor)
+		if Game.reintentos_jugador == 1:
+			user.add_progreso(DESAFIO_COMPLETAR_UN_INTENTO.id, clamp(Game.reintentos_jugador, 0, DESAFIO_COMPLETAR_UN_INTENTO.max_valor), DESAFIO_COMPLETAR_UN_INTENTO.max_valor)
+		user.add_progreso(DESAFIO_LEYENDA_PUNTOS.id, puntuacion_obtenida, DESAFIO_LEYENDA_PUNTOS.max_valor)
 		user.monedas += player.monedas_recolectadas
 		user.partidas_totales += 1
 		Game.save_game()

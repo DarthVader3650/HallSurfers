@@ -15,10 +15,10 @@ corner_radius_bottom_left = 16
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hqguy"]
 bg_color = Color(0.08627451, 0.08627451, 0.08627451, 0.8352941)
-border_width_left = 5
-border_width_top = 5
-border_width_right = 5
-border_width_bottom = 5
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
 corner_radius_top_left = 16
 corner_radius_top_right = 16
 corner_radius_bottom_right = 16
@@ -57,6 +57,7 @@ offset_right = 300.0
 offset_bottom = 100.0
 theme_override_styles/normal = SubResource("StyleBoxFlat_m83aj")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_hqguy")
+theme_override_styles/hover = SubResource("StyleBoxFlat_qmqfe")
 theme_override_styles/focus = SubResource("StyleBoxFlat_qmqfe")
 script = ExtResource("1_77olc")
 platino = ExtResource("2_5n4xy")

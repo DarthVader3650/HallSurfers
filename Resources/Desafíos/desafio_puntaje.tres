@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_sxxus")
 id = 6
-titulo = "Leyenda de Coaniquem"
+titulo = "Héroe de Coaniquem"
 descripcion = "Acumula un total de 100.000 puntos."
 categoria = 1
 max_valor = 100000
