@@ -29,6 +29,9 @@ func _ready() -> void:
 
 func listar_archivos_sesiones(id_usuario: int) -> Array[Array]:
 	var carpeta = "user://users_sessions/%d" % id_usuario
+	if not DirAccess.dir_exists_absolute(carpeta):
+		buscador_años.placeholder_text = "No hay asistencias registradas"
+		return []
 	var rutas: Array[Array] = []
 	var nombres = Array(DirAccess.get_files_at(carpeta))
 	nombres.sort()
@@ -80,4 +83,4 @@ func _on_buscador_años_text_changed(new_text: String) -> void:
 				else:
 					f.visible = false
 	else:
-		buscador_años.placeholder_text = "No hay sesiones para buscar"
+		buscador_años.placeholder_text = "No hay asistencias registradas"

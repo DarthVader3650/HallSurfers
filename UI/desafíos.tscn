@@ -239,6 +239,7 @@ theme_override_constants/margin_bottom = 10
 [node name="ScrollDesafíos" type="ScrollContainer" parent="MarginContainer/VBoxContainer/MainContent/MarginContainer2" unique_id=27725709]
 layout_mode = 2
 size_flags_horizontal = 3
+follow_focus = true
 
 [node name="DesafiosContainer" type="GridContainer" parent="MarginContainer/VBoxContainer/MainContent/MarginContainer2/ScrollDesafíos" unique_id=433565845]
 unique_name_in_owner = true

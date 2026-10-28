@@ -16,12 +16,14 @@ const back_sound = preload("res://Audio/SoundEffects/UI/Modern14.ogg")
 
 func _ready() -> void:
 	MenuMusic.stop()
+	await RenderingServer.frame_post_draw
 	adaptar_tamaño_grafico(arreglo_grados, arreglo_rotaciones, estadisticas_grados)
 	adaptar_tamaño_grafico(arreglo_grados, arreglo_rotaciones, estadisticas_plot)
 	adaptar_tamaño_grafico(arreglo_grados, arreglo_rotaciones, estadisticas_rotaciones)
 	await get_tree().process_frame
 	grafico_actual = 0
 	_setup_test_7()
+	siguiente.grab_focus()
 
 func adaptar_tamaño_grafico(arreglo_1: Array, arreglo_2: Array, plot: TauPlot) -> void:
 	var arreglo_mas_grande: Array
@@ -188,10 +190,12 @@ func _on_atras_pressed() -> void:
 		siguiente.visible = true
 		estadisticas_rotaciones.visible = false
 		estadisticas_grados.visible = true
+		siguiente.grab_focus()
 	if grafico_actual == 0:
 		atras.visible = false
 		estadisticas_plot.visible = true
 		estadisticas_grados.visible = false
+		siguiente.grab_focus()
 
 func _on_siguiente_pressed() -> void:
 	UiSound.reproducir(aceptar_sound)
@@ -200,6 +204,7 @@ func _on_siguiente_pressed() -> void:
 		estadisticas_plot.visible = false
 		estadisticas_grados.visible = true
 		atras.visible = true
+		atras.grab_focus()
 		if not grados_generado:
 			await get_tree().process_frame
 			grafico_linea_con_puntos(estadisticas_grados, "Estadísticas Grados", TauLineConfig.InterpolationMode.SMOOTH_MONOTONE, arreglo_grados, 45.0, "Grados")
@@ -208,6 +213,7 @@ func _on_siguiente_pressed() -> void:
 		estadisticas_grados.visible = false
 		estadisticas_rotaciones.visible = true
 		siguiente.visible = false
+		atras.grab_focus()
 		if not rotaciones_generado:
 			await get_tree().process_frame
 			grafico_linea_con_puntos(estadisticas_rotaciones, "Estadísticas Rotaciones", TauLineConfig.InterpolationMode.SMOOTH_MONOTONE, arreglo_rotaciones, 2.0, "Rotaciones")

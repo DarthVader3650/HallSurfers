@@ -24,10 +24,10 @@ corner_radius_bottom_left = 20
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yf5fn"]
 bg_color = Color(0.6117647, 0.59607846, 0.5921569, 0.09411765)
-border_width_left = 10
-border_width_top = 10
-border_width_right = 10
-border_width_bottom = 10
+border_width_left = 6
+border_width_top = 6
+border_width_right = 6
+border_width_bottom = 6
 border_color = Color(0.2, 0.54509807, 0.98039216, 1)
 corner_radius_top_left = 20
 corner_radius_top_right = 20

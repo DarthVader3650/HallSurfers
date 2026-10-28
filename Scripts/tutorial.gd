@@ -33,10 +33,10 @@ func _on_atras_button_pressed() -> void:
 
 func _on_siguiente_button_pressed() -> void:
 	numero_imagen += 1
-	if numero_imagen >= 25:
-		numero_imagen = 24
-		imagen_actual.texture = imagenes_tutorial[24]
-		mensaje.text = textos_tutorial[24]
+	if numero_imagen >= imagenes_tutorial.size():
+		numero_imagen = imagenes_tutorial.size()-1
+		imagen_actual.texture = imagenes_tutorial[imagenes_tutorial.size()-1]
+		mensaje.text = textos_tutorial[imagenes_tutorial.size()-1]
 		return
 	imagen_actual.texture = imagenes_tutorial[numero_imagen]
 	mensaje.text = textos_tutorial[numero_imagen]
