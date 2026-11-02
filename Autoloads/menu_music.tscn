@@ -5,6 +5,7 @@
 
 [node name="MenuMusic" type="AudioStreamPlayer" unique_id=1550163797]
 stream = ExtResource("1_w77er")
+volume_db = -8.0
 autoplay = true
 bus = &"Music"
 script = ExtResource("2_dfs8g")
