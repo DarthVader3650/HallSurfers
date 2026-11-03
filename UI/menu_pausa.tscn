@@ -2,9 +2,63 @@
 
 [ext_resource type="Script" uid="uid://bq5b66mijpjq" path="res://Scripts/menu_pausa.gd" id="1_ig77w"]
 [ext_resource type="Script" uid="uid://cfjk20q0olly2" path="res://Scripts/start_button.gd" id="2_3kej5"]
+[ext_resource type="FontFile" uid="uid://7pbfwphor6x7" path="res://Fonts/Lexend_deca_font/static/LexendDeca-Medium.ttf" id="2_uwsog"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g4v7s"]
 bg_color = Color(0, 0, 0, 0.5176471)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uwsog"]
+bg_color = Color(0, 0, 0, 0.9019608)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+expand_margin_left = 5.0
+expand_margin_top = 5.0
+expand_margin_right = 5.0
+expand_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rv0tq"]
+bg_color = Color(0, 0, 0, 0.9019608)
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+expand_margin_left = 5.0
+expand_margin_right = 5.0
+expand_margin_bottom = 5.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0mymv"]
+bg_color = Color(0.732204, 0.5097502, 0.32831848, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dqmju"]
+bg_color = Color(0.3825968, 0.24567148, 0.13877371, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1ljg4"]
+bg_color = Color(0.732204, 0.5097502, 0.32831848, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sof05"]
+bg_color = Color(0.732204, 0.5097502, 0.32831848, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
 
 [node name="CanvasLayer" type="CanvasLayer" unique_id=667281969]
 process_mode = 3
@@ -18,39 +72,97 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_g4v7s")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=706273347]
-custom_minimum_size = Vector2(300, 1)
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -4.0
-offset_top = -4.0
-offset_right = 4.0
-offset_bottom = 4.0
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1110714803]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_constants/margin_left = 25
+theme_override_constants/margin_top = 15
+theme_override_constants/margin_right = 25
+theme_override_constants/margin_bottom = 25
 
-[node name="resume" type="Button" parent="VBoxContainer" unique_id=23630474]
+[node name="VBoxContainer2" type="VBoxContainer" parent="MarginContainer" unique_id=925757322]
+layout_mode = 2
+alignment = 1
+
+[node name="RangoBrazo" type="Label" parent="MarginContainer/VBoxContainer2" unique_id=937677322]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 8
+theme_override_fonts/font = ExtResource("2_uwsog")
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_uwsog")
+text = "- Objetivo rango de extensión/flexión del brazo: "
+
+[node name="RangoCodo" type="Label" parent="MarginContainer/VBoxContainer2" unique_id=1835137915]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 8
+theme_override_fonts/font = ExtResource("2_uwsog")
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_rv0tq")
+text = "- Objetivo rango de velocidad angular de codo: "
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer2" unique_id=706273347]
+custom_minimum_size = Vector2(300, 1)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 6
+
+[node name="resume" type="Button" parent="MarginContainer/VBoxContainer2/VBoxContainer" unique_id=23630474]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 30)
 layout_mode = 2
 size_flags_vertical = 4
+theme_override_fonts/font = ExtResource("2_uwsog")
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_0mymv")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_dqmju")
+theme_override_styles/hover = SubResource("StyleBoxFlat_1ljg4")
+theme_override_styles/focus = SubResource("StyleBoxFlat_sof05")
 text = "Reanudar"
 script = ExtResource("2_3kej5")
 
-[node name="restart" type="Button" parent="VBoxContainer" unique_id=2016280488]
+[node name="restart" type="Button" parent="MarginContainer/VBoxContainer2/VBoxContainer" unique_id=2016280488]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 30)
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_uwsog")
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_0mymv")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_dqmju")
+theme_override_styles/hover = SubResource("StyleBoxFlat_1ljg4")
+theme_override_styles/focus = SubResource("StyleBoxFlat_sof05")
 text = "Reiniciar"
 
-[node name="menu" type="Button" parent="VBoxContainer" unique_id=226965600]
+[node name="menu" type="Button" parent="MarginContainer/VBoxContainer2/VBoxContainer" unique_id=226965600]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 30)
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_uwsog")
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_0mymv")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_dqmju")
+theme_override_styles/hover = SubResource("StyleBoxFlat_1ljg4")
+theme_override_styles/focus = SubResource("StyleBoxFlat_sof05")
 text = "Volver al menú"
 
-[node name="quit" type="Button" parent="VBoxContainer" unique_id=1274216099]
+[node name="quit" type="Button" parent="MarginContainer/VBoxContainer2/VBoxContainer" unique_id=1274216099]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(0, 30)
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_uwsog")
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_0mymv")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_dqmju")
+theme_override_styles/hover = SubResource("StyleBoxFlat_1ljg4")
+theme_override_styles/focus = SubResource("StyleBoxFlat_sof05")
 text = "Salir del juego"
 
-[connection signal="pressed" from="VBoxContainer/resume" to="." method="_on_resume_pressed"]
-[connection signal="pressed" from="VBoxContainer/restart" to="." method="_on_restart_pressed"]
-[connection signal="pressed" from="VBoxContainer/menu" to="." method="_on_menu_pressed"]
-[connection signal="pressed" from="VBoxContainer/quit" to="." method="_on_quit_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer2/VBoxContainer/resume" to="." method="_on_resume_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer2/VBoxContainer/restart" to="." method="_on_restart_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer2/VBoxContainer/menu" to="." method="_on_menu_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer2/VBoxContainer/quit" to="." method="_on_quit_pressed"]

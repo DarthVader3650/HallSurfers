@@ -34,7 +34,10 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _on_start_pressed() -> void:
 	UiSound.reproducir(aceptar_sound)
-	get_tree().change_scene_to_file("res://UI/tutorial_controles.tscn")
+	if Game.mostrar_tutorial_controles:
+		get_tree().change_scene_to_file("res://UI/tutorial_controles.tscn")
+	else:
+		get_tree().change_scene_to_file("res://UI/selector_jugabilidad.tscn")
 
 func _on_marcadores_pressed() -> void:
 	UiSound.reproducir(aceptar_sound)

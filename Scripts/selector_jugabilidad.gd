@@ -5,6 +5,8 @@ extends Control
 @onready var niveles_container: VBoxContainer = %NivelesContainer
 @onready var nivel_1: Button = %Nivel1
 @onready var nivel_2: Button = %Nivel2
+@onready var grado: Label = %Grado
+@onready var rotacion: Label = %Rotacion
 
 var niveles_presionado: bool = false
 const aceptar_sound = preload("res://Audio/SoundEffects/UI/Modern15.ogg")
@@ -12,6 +14,8 @@ const back_sound = preload("res://Audio/SoundEffects/UI/Modern14.ogg")
 
 func _ready() -> void:
 	MenuMusic.reproducir(preload("res://Audio/Music/Sketchbook 2024-11-20.ogg"))
+	grado.text += str(Game.grado_de_flexion) + "°"
+	rotacion.text += str(Game.velocidad_rotacion)
 	Game.nivel_escogido = 0
 	Game.reintentos_jugador = 1
 

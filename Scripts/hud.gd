@@ -8,6 +8,8 @@ extends CanvasLayer
 @onready var timer: Timer = $"../Timer"
 @onready var warning_2: TextureRect = %Warning_2
 @onready var warning: TextureRect = %Warning
+@onready var contador_choques: Label = %ContadorChoques
+@onready var imagen_contador: TextureRect = %ImagenContador
 
 var user: Game.UserData = Game.get_current_user()
 const warning_sound = preload("res://Audio/SoundEffects/Gameplay/sci_fi_error.wav")
@@ -15,6 +17,7 @@ const warning_sound = preload("res://Audio/SoundEffects/Gameplay/sci_fi_error.wa
 func _ready() -> void:
 	GlobalSignal.warning_brazo.connect(mostrar_advertencia.bind(warning))
 	GlobalSignal.warning_codo.connect(mostrar_advertencia.bind(warning_2))
+	GlobalSignal.hubo_choque.connect(efecto_contador)
 
 func _physics_process(delta: float) -> void:
 	monedas.text = "Monedas: " + str(player.monedas_recolectadas)
@@ -37,5 +40,17 @@ func mostrar_advertencia(imagen: TextureRect) -> void:
 	tween.kill()
 	var tween_2 = create_tween()
 	tween_2.tween_property(imagen, "modulate:a", 0.0, 0.5)\
+			.set_ease(Tween.EASE_OUT)\
+			.set_trans(Tween.TRANS_QUINT)
+
+func efecto_contador() -> void:
+	contador_choques.text = str(Game.cantidad_de_choques)
+	var tween = create_tween()
+	tween.tween_property(contador_choques, "modulate:a", 0.5, 0.5)\
+			.set_ease(Tween.EASE_OUT)\
+			.set_trans(Tween.TRANS_QUINT)
+	await tween.finished
+	var tween_2 = create_tween()
+	tween_2.tween_property(contador_choques, "modulate:a", 1.0, 0.5)\
 			.set_ease(Tween.EASE_OUT)\
 			.set_trans(Tween.TRANS_QUINT)

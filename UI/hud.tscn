@@ -3,6 +3,8 @@
 [ext_resource type="FontFile" uid="uid://deab1evts1e1a" path="res://Fonts/Space_Grotesk_font/static/SpaceGrotesk-Bold.ttf" id="1_ne75i"]
 [ext_resource type="Texture2D" uid="uid://cf35jfufadgbi" path="res://Iconos/Advertencia rotación codo_2.png" id="2_2o5uh"]
 [ext_resource type="Texture2D" uid="uid://0wo1ksk4dxpy" path="res://Iconos/advertencia_brazo.png" id="3_b1lf8"]
+[ext_resource type="Texture2D" uid="uid://cv0xjw7yo2dif" path="res://Iconos/iconos_tutorial/contador_choques.png" id="4_rnl6m"]
+[ext_resource type="FontFile" uid="uid://8o3atitilpiu" path="res://Fonts/Lexend_deca_font/static/LexendDeca-Bold.ttf" id="5_1ui3w"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g4v7s"]
 content_margin_left = 15.0
@@ -123,3 +125,43 @@ layout_mode = 2
 texture = ExtResource("3_b1lf8")
 expand_mode = 5
 stretch_mode = 3
+
+[node name="ImagenContador" type="TextureRect" parent="." unique_id=1158950373]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(150, 150)
+custom_maximum_size = Vector2(150, 150)
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -222.0
+offset_top = -223.0
+offset_right = -22.0
+offset_bottom = -23.0
+grow_horizontal = 0
+grow_vertical = 0
+texture = ExtResource("4_rnl6m")
+expand_mode = 4
+stretch_mode = 5
+
+[node name="ContadorChoques" type="Label" parent="ImagenContador" unique_id=575185264]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -16.0
+offset_top = -50.0
+offset_right = 33.0
+offset_bottom = 40.0
+grow_horizontal = 2
+grow_vertical = 2
+rotation = 0.17453292
+theme_override_constants/outline_size = 12
+theme_override_fonts/font = ExtResource("5_1ui3w")
+theme_override_font_sizes/font_size = 72
+text = "0"
+horizontal_alignment = 1

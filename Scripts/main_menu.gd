@@ -37,13 +37,11 @@ func _ready() -> void:
 	var user = Game.get_current_user()
 	if user.id == 0:
 		pass
-		#print("No se ha seleccionado un usuario")
 	elif user.id != 0 and not Game.mensaje_bienvenida_mostrado:
 		Game.mensaje_bienvenida_mostrado = true
-		#print(Game.mensaje_bienvenida_mostrado)
+		Game.mostrar_tutorial_controles = true
 		warning_label.text = "¡Perfil seleccionado! Hola " + user.name
 		popUp_message()
-		#print("Se seleccionó un usuario: ", user.name)
 	elif Game.mensaje_bienvenida_mostrado:
 		bienvenida.text = " ¡Hola " + user.name + "!"
 

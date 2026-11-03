@@ -1,14 +1,18 @@
 extends CanvasLayer
 
-@onready var resume: Button = $VBoxContainer/resume
-@onready var restart: Button = $VBoxContainer/restart
-@onready var menu: Button = $VBoxContainer/menu
-@onready var quit: Button = $VBoxContainer/quit
+@onready var resume: Button = %resume
+@onready var restart: Button = %restart
+@onready var menu: Button = %menu
+@onready var quit: Button = %quit
+@onready var rango_brazo: Label = %RangoBrazo
+@onready var rango_codo: Label = %RangoCodo
 
 const aceptar_sound = preload("res://Audio/SoundEffects/UI/Modern15.ogg")
 const back_sound = preload("res://Audio/SoundEffects/UI/Modern14.ogg")
 
 func _ready() -> void:
+	rango_brazo.text += str(Game.grado_de_flexion) + "°"
+	rango_codo.text += str(Game.velocidad_rotacion)
 	hide()
 
 func _input(event: InputEvent) -> void:

@@ -29,6 +29,7 @@ var año_asistencia: String
 var intro_juego_vista: bool = false
 var valor_asignado_left_joy_con: int = 0
 var valor_asignado_right_joy_con: int = 1
+var mostrar_tutorial_controles: bool = true
 const DESAFIO_DIAMANTE = preload("uid://cksmcctf3418l")
 const ICON = preload("uid://bh1byf0odu58h")
 
