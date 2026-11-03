@@ -27,6 +27,8 @@ var boton_ruta: String
 var asistencia: Array = []
 var año_asistencia: String
 var intro_juego_vista: bool = false
+var valor_asignado_left_joy_con: int = 0
+var valor_asignado_right_joy_con: int = 1
 const DESAFIO_DIAMANTE = preload("uid://cksmcctf3418l")
 const ICON = preload("uid://bh1byf0odu58h")
 
@@ -42,7 +44,7 @@ func _ready() -> void:
 	player_speed = 10
 	cantidad_obstaculos = 10
 	grado_de_flexion = 45
-	tiempo_sesion = 10.0
+	tiempo_sesion = 30.0
 	numero_intentos = 10
 	reintentos_jugador = 0
 	velocidad_rotacion = 2

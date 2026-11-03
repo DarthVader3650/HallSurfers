@@ -1,18 +1,77 @@
 extends Node
 
-var left_joy_con = 0
-var right_joy_con = 1
+var left_joy_con: int = -1
+var right_joy_con: int = -1
 
 var gravity_left_joy_con := Vector3.DOWN
 var gravity_right_joy_con := Vector3.DOWN
 var angulo_neutro_izquierdo: float = 0.0
 var angulo_neutro_derecho: float = 0.0
 
+func _ready() -> void:
+	Input.joy_connection_changed.connect(_on_joy_connection_changed)
+	for id in Input.get_connected_joypads():
+		asignar_mando(id)
+	agregar_boton_accion(JOY_BUTTON_X, "volver", right_joy_con)
+	agregar_boton_accion(JOY_BUTTON_B, "asistencia", right_joy_con)
+	agregar_boton_accion(JOY_BUTTON_A, "ui_accept", right_joy_con)
+	agregar_boton_accion(JOY_BUTTON_X, "ui_up", left_joy_con)
+	agregar_boton_accion(JOY_BUTTON_B, "ui_down", left_joy_con)
+	agregar_boton_accion(JOY_BUTTON_Y, "ui_right", left_joy_con)
+	agregar_boton_accion(JOY_BUTTON_A, "ui_left", left_joy_con)
+	agregar_stick_accion(JOY_AXIS_LEFT_X, "ui_up", right_joy_con, 1.0)
+	agregar_stick_accion(JOY_AXIS_LEFT_X, "ui_down", right_joy_con, -1.0)
+	agregar_stick_accion(JOY_AXIS_LEFT_Y, "ui_right", right_joy_con, 1.0)
+	agregar_stick_accion(JOY_AXIS_LEFT_Y, "ui_left", right_joy_con, -1.0)
+	agregar_stick_accion(JOY_AXIS_LEFT_X, "ui_up", left_joy_con, -1.0)
+	agregar_stick_accion(JOY_AXIS_LEFT_X, "ui_down", left_joy_con, 1.0)
+	agregar_stick_accion(JOY_AXIS_LEFT_Y, "ui_right", left_joy_con, -1.0)
+	agregar_stick_accion(JOY_AXIS_LEFT_Y, "ui_left", left_joy_con, 1.0)
+
+func _on_joy_connection_changed(device: int, connected: bool) -> void:
+	if connected:
+		asignar_mando(device)
+	else:
+		if device == left_joy_con:
+			left_joy_con = -1
+		if device == right_joy_con:
+			right_joy_con = -1
+
+func asignar_mando(device: int) -> void:
+	var nombre := Input.get_joy_name(device)
+	if "(L)" in nombre:
+		left_joy_con = device
+		Game.valor_asignado_left_joy_con = device
+	elif "(R)" in nombre:
+		right_joy_con = device
+		Game.valor_asignado_right_joy_con = device
+	elif left_joy_con == -1:
+		left_joy_con = device
+		Game.valor_asignado_left_joy_con = device
+	else:
+		right_joy_con = device
+		Game.valor_asignado_right_joy_con = device
+		
+func agregar_boton_accion(boton: JoyButton, accion: String, device: int) -> void:
+	var evento := InputEventJoypadButton.new()
+	evento.device = device
+	evento.button_index = boton
+	if not InputMap.action_has_event(accion, evento):
+		InputMap.action_add_event(accion, evento)
+
+func agregar_stick_accion(stick: JoyAxis, accion: String, device: int, max_value: float) -> void:
+	var evento := InputEventJoypadMotion.new()
+	evento.device = device
+	evento.axis = stick
+	evento.axis_value = max_value
+	if not InputMap.action_has_event(accion, evento):
+		InputMap.action_add_event(accion, evento)
+
 func setear_neutral(device: int) -> void:
-	if device == 0:
+	if device == left_joy_con:
 		gravity_left_joy_con = Input.get_joy_gravity(device)
 		angulo_neutro_izquierdo = atan2(-gravity_left_joy_con.y, gravity_left_joy_con.x)
-	elif device == 1:
+	elif device == right_joy_con:
 		gravity_right_joy_con = Input.get_joy_gravity(device)
 		angulo_neutro_derecho = atan2(-gravity_right_joy_con.y, -gravity_right_joy_con.x)
 

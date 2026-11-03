@@ -7,6 +7,6 @@ func _physics_process(delta):
 
 func _on_body_entered(body):
 	if body.is_in_group("Player"):
-		UiSound.reproducir(coin_sound)
+		UiSound.reproducir(coin_sound, "SFX", -8.0)
 		body.monedas_recolectadas += 1
 		queue_free()

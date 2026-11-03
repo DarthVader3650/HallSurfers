@@ -402,6 +402,28 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_jtylf")
 theme_override_styles/focus = SubResource("StyleBoxFlat_jtylf")
 text = "Cambiar"
 
+[node name="OrdenContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer" unique_id=46111758]
+visible = false
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer/OrdenContainer" unique_id=449904385]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Invertir orden de los controles: "
+
+[node name="InvertirButton" type="Button" parent="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer/OrdenContainer" unique_id=1596015468]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(100, 0)
+custom_maximum_size = Vector2(100, -1)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_uk8ga")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_0mymv")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_eoruc")
+theme_override_styles/hover = SubResource("StyleBoxFlat_jtylf")
+theme_override_styles/focus = SubResource("StyleBoxFlat_jtylf")
+text = "Invertir"
+
 [connection signal="value_changed" from="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer/VolumenContainer/VolumenSlider" to="." method="_on_volumen_slider_value_changed"]
 [connection signal="value_changed" from="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer/EfectosContainer/VolumenEfectos" to="." method="_on_volumen_efectos_value_changed"]
 [connection signal="value_changed" from="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer/WarningsContainer/VolumenWarnings" to="." method="_on_volumen_warnings_value_changed"]
@@ -413,3 +435,4 @@ text = "Cambiar"
 [connection signal="value_changed" from="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer/IntentosContainer/Choques" to="." method="_on_choques_value_changed"]
 [connection signal="pressed" from="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer/PerfilesContainer/UsuariosButton" to="." method="_on_usuarios_button_pressed"]
 [connection signal="pressed" from="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer/ContraseñaContainer/ContraButton" to="." method="_on_contra_button_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer/OrdenContainer/InvertirButton" to="." method="_on_invertir_button_pressed"]

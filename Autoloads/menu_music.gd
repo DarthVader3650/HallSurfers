@@ -12,5 +12,5 @@ func reproducir(nueva_musica: AudioStream, duracion_fade: float = 1.0) -> void:
 		tween.tween_property(self, "volume_db", -40.0, duracion_fade)
 		await tween.finished
 	stream = nueva_musica
-	volume_db = 0.0
+	volume_db = -8.0
 	play()

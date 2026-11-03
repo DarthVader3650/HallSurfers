@@ -79,7 +79,7 @@ func toggle_pause() -> void:
 	get_tree().paused = pausar
 	visible = pausar
 	var tween = create_tween()
-	tween.tween_property(VBoxContainer, "modulate:a", 1.0, 1.0)\
+	tween.tween_property(v_box_container, "modulate:a", 1.0, 1.0)\
 				.set_ease(Tween.EASE_OUT)\
 				.set_trans(Tween.TRANS_QUINT)
 	await tween.finished

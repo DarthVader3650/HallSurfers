@@ -8,6 +8,7 @@ extends CanvasLayer
 @onready var warning: TextureRect = %Warning
 @onready var warning_2: TextureRect = %Warning_2
 @onready var checkpoint_flag: TextureRect = %CheckpointFlag
+@onready var contador_choques: Label = %ContadorChoques
 
 var game_time: float = 0.0
 var game_start: bool = false
@@ -27,6 +28,7 @@ func _ready() -> void:
 	GlobalSignal.warning_codo.connect(mostrar_advertencia.bind(warning_2))
 	GlobalSignal.reiniciar_valores_hud.connect(actualizar_valores_hud)
 	GlobalSignal.llego_a_checkpoint.connect(mostrar_checkpoints)
+	GlobalSignal.hubo_choque.connect(efecto_contador)
 	await get_tree().create_timer(3.9).timeout
 	game_start = true
 
@@ -88,5 +90,17 @@ func mostrar_flag() -> void:
 	tween.kill()
 	var tween_2 = create_tween()
 	tween_2.tween_property(checkpoint_flag, "modulate:a", 0.0, 0.5)\
+			.set_ease(Tween.EASE_OUT)\
+			.set_trans(Tween.TRANS_QUINT)
+
+func efecto_contador() -> void:
+	contador_choques.text = str(Game.cantidad_de_choques)
+	var tween = create_tween()
+	tween.tween_property(contador_choques, "modulate:a", 0.5, 0.5)\
+			.set_ease(Tween.EASE_OUT)\
+			.set_trans(Tween.TRANS_QUINT)
+	await tween.finished
+	var tween_2 = create_tween()
+	tween_2.tween_property(contador_choques, "modulate:a", 1.0, 0.5)\
 			.set_ease(Tween.EASE_OUT)\
 			.set_trans(Tween.TRANS_QUINT)

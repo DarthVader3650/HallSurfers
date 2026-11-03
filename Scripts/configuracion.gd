@@ -70,3 +70,10 @@ func _on_volumen_warnings_value_changed(value: float) -> void:
 func _on_contra_button_pressed() -> void:
 	UiSound.reproducir(aceptar_sound)
 	get_tree().change_scene_to_file("res://UI/word_creation.tscn")
+
+func _on_invertir_button_pressed() -> void:
+	UiSound.reproducir(aceptar_sound)
+	var valor_left = Game.valor_asignado_left_joy_con
+	var valor_right = Game.valor_asignado_right_joy_con
+	Game.valor_asignado_right_joy_con = valor_left
+	Game.valor_asignado_left_joy_con = valor_right

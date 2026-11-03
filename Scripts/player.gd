@@ -48,8 +48,8 @@ var en_salto: bool = false
 
 var carril_jugador: int = 1 # 0 izquierda, 1 centro y 2 derecha.
 
-var left_joy_con = 0
-var right_joy_con = 1
+var left_joy_con = Game.valor_asignado_left_joy_con
+var right_joy_con = Game.valor_asignado_right_joy_con
 
 var posicion_antigua: Vector3
 var tiempo_sin_avanzar: float = 0.0
@@ -98,6 +98,8 @@ func _process(delta):
 	var gyro: Vector3 = Input.get_joy_gyroscope(left_joy_con)
 	var gravity_joy: Vector3 = Input.get_joy_gravity(left_joy_con)
 	var grados_left_joy_con = atan2(-gravity_joy.y, gravity_joy.x)
+	var grados_codo_left_joy_con = atan2(-gravity_joy.y, gravity_joy.z)
+	#print(rad_to_deg(angle_difference(90.0, grados_codo_left_joy_con)))
 	
 	var gyro_1: Vector3 = Input.get_joy_gyroscope(right_joy_con)
 	var gravity_joy_1: Vector3 = Input.get_joy_gravity(right_joy_con)
@@ -260,6 +262,6 @@ func _on_area_choque_body_entered(body: Node3D) -> void:
 	if body is GridMap or body is VehicleBody3D or body is StaticBody3D:
 		Game.cantidad_de_choques += 1
 		UiSound.reproducir(sonido_choque)
+		GlobalSignal.hubo_choque.emit()
 		if Game.cantidad_de_choques == Game.numero_intentos:
 			GlobalSignal.nivel_fallido.emit()
-		print(Game.cantidad_de_choques)

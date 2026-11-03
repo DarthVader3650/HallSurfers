@@ -8,6 +8,7 @@ extends Control
 @onready var mensaje: Label = %Mensaje
 var numero_imagen: int = 0
 
+const aceptar_sound = preload("res://Audio/SoundEffects/UI/Modern15.ogg")
 const back_sound = preload("res://Audio/SoundEffects/UI/Modern14.ogg")
 
 func _ready() -> void:
@@ -22,6 +23,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_tree().change_scene_to_file("res://UI/main_menu.tscn")
 
 func _on_atras_button_pressed() -> void:
+	UiSound.reproducir(aceptar_sound)
 	numero_imagen -= 1
 	if numero_imagen <= 0:
 		numero_imagen = 0
@@ -32,6 +34,7 @@ func _on_atras_button_pressed() -> void:
 	mensaje.text = textos_tutorial[numero_imagen]
 
 func _on_siguiente_button_pressed() -> void:
+	UiSound.reproducir(aceptar_sound)
 	numero_imagen += 1
 	if numero_imagen >= imagenes_tutorial.size():
 		numero_imagen = imagenes_tutorial.size()-1
