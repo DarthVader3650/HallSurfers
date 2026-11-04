@@ -12,21 +12,8 @@ func _ready() -> void:
 	Input.joy_connection_changed.connect(_on_joy_connection_changed)
 	for id in Input.get_connected_joypads():
 		asignar_mando(id)
-	agregar_boton_accion(JOY_BUTTON_X, "volver", right_joy_con)
-	agregar_boton_accion(JOY_BUTTON_B, "asistencia", right_joy_con)
-	agregar_boton_accion(JOY_BUTTON_A, "ui_accept", right_joy_con)
-	agregar_boton_accion(JOY_BUTTON_X, "ui_up", left_joy_con)
-	agregar_boton_accion(JOY_BUTTON_B, "ui_down", left_joy_con)
-	agregar_boton_accion(JOY_BUTTON_Y, "ui_right", left_joy_con)
-	agregar_boton_accion(JOY_BUTTON_A, "ui_left", left_joy_con)
-	agregar_stick_accion(JOY_AXIS_LEFT_X, "ui_up", right_joy_con, 1.0)
-	agregar_stick_accion(JOY_AXIS_LEFT_X, "ui_down", right_joy_con, -1.0)
-	agregar_stick_accion(JOY_AXIS_LEFT_Y, "ui_right", right_joy_con, 1.0)
-	agregar_stick_accion(JOY_AXIS_LEFT_Y, "ui_left", right_joy_con, -1.0)
-	agregar_stick_accion(JOY_AXIS_LEFT_X, "ui_up", left_joy_con, -1.0)
-	agregar_stick_accion(JOY_AXIS_LEFT_X, "ui_down", left_joy_con, 1.0)
-	agregar_stick_accion(JOY_AXIS_LEFT_Y, "ui_right", left_joy_con, -1.0)
-	agregar_stick_accion(JOY_AXIS_LEFT_Y, "ui_left", left_joy_con, 1.0)
+	if Input.get_connected_joypads().size() >= 2:
+		setup_controles()
 
 func _on_joy_connection_changed(device: int, connected: bool) -> void:
 	if connected:
@@ -36,6 +23,8 @@ func _on_joy_connection_changed(device: int, connected: bool) -> void:
 			left_joy_con = -1
 		if device == right_joy_con:
 			right_joy_con = -1
+	if Input.get_connected_joypads().size() >= 2:
+		setup_controles()
 
 func asignar_mando(device: int) -> void:
 	var nombre := Input.get_joy_name(device)
@@ -66,6 +55,23 @@ func agregar_stick_accion(stick: JoyAxis, accion: String, device: int, max_value
 	evento.axis_value = max_value
 	if not InputMap.action_has_event(accion, evento):
 		InputMap.action_add_event(accion, evento)
+
+func setup_controles() -> void:
+	agregar_boton_accion(JOY_BUTTON_X, "volver", right_joy_con)
+	agregar_boton_accion(JOY_BUTTON_B, "asistencia", right_joy_con)
+	agregar_boton_accion(JOY_BUTTON_A, "ui_accept", right_joy_con)
+	agregar_boton_accion(JOY_BUTTON_X, "ui_up", left_joy_con)
+	agregar_boton_accion(JOY_BUTTON_B, "ui_down", left_joy_con)
+	agregar_boton_accion(JOY_BUTTON_Y, "ui_right", left_joy_con)
+	agregar_boton_accion(JOY_BUTTON_A, "ui_left", left_joy_con)
+	agregar_stick_accion(JOY_AXIS_LEFT_X, "ui_up", right_joy_con, 1.0)
+	agregar_stick_accion(JOY_AXIS_LEFT_X, "ui_down", right_joy_con, -1.0)
+	agregar_stick_accion(JOY_AXIS_LEFT_Y, "ui_right", right_joy_con, 1.0)
+	agregar_stick_accion(JOY_AXIS_LEFT_Y, "ui_left", right_joy_con, -1.0)
+	agregar_stick_accion(JOY_AXIS_LEFT_X, "ui_up", left_joy_con, -1.0)
+	agregar_stick_accion(JOY_AXIS_LEFT_X, "ui_down", left_joy_con, 1.0)
+	agregar_stick_accion(JOY_AXIS_LEFT_Y, "ui_right", left_joy_con, -1.0)
+	agregar_stick_accion(JOY_AXIS_LEFT_Y, "ui_left", left_joy_con, 1.0)
 
 func setear_neutral(device: int) -> void:
 	if device == left_joy_con:
