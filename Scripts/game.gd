@@ -7,6 +7,10 @@ var player_speed: int
 var cantidad_obstaculos: int
 var nivel_volumen: int
 var grado_de_flexion: int
+var grado_de_rotacion: int
+var grados_zona_reposo: int
+var grados_zona_reposo_codo: int
+var flexibilidad_en_grados: int
 var velocidad_rotacion: int
 var tiempo_sesion: float
 var numero_intentos: int
@@ -45,6 +49,10 @@ func _ready() -> void:
 	player_speed = 10
 	cantidad_obstaculos = 10
 	grado_de_flexion = 45
+	grado_de_rotacion = 25
+	grados_zona_reposo = 20
+	grados_zona_reposo_codo = 10
+	flexibilidad_en_grados = 10
 	tiempo_sesion = 30.0
 	numero_intentos = 10
 	reintentos_jugador = 0
