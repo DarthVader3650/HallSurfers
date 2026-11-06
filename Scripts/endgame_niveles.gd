@@ -89,6 +89,8 @@ func toggle_pause() -> void:
 	#print("Grado promedio: ", snapped(suma_grados/player.grados_totales_obtenidos.size(), 0.01))
 	Game.arreglo_de_grados.assign(player.grados_totales_obtenidos)
 	Game.arreglo_de_rotaciones.assign(player.rotaciones_totales_obtenidas)
+	Game.arreglo_grados_rotaciones_left.assign(player.rotaciones_totales_obtenidas_izquierda)
+	Game.arreglo_grados_rotaciones_right.assign(player.rotaciones_totales_obtenidas_derecha)
 	#print("Grados obtenidos: ", Game.arreglo_de_grados)
 	#print("Rotaciones obtenidas: ", Game.arreglo_de_rotaciones)
 	#print("Partidas hasta ahora: ", user.partidas_totales)
@@ -98,10 +100,14 @@ func toggle_pause() -> void:
 	sesion.nivel = Game.nivel_escogido
 	sesion.grados_brazo = Game.arreglo_de_grados.duplicate()
 	sesion.rotaciones_brazo = Game.arreglo_de_rotaciones.duplicate()
+	sesion.rotaciones_grado_der = Game.arreglo_grados_rotaciones_right.duplicate()
+	sesion.rotaciones_grado_izq = Game.arreglo_grados_rotaciones_left.duplicate()
 	Game.guardar_datos_usuario(user.id, sesion.to_dicc())
 	
 	player.grados_totales_obtenidos.clear()
 	player.rotaciones_totales_obtenidas.clear()
+	player.rotaciones_totales_obtenidas_izquierda.clear()
+	player.rotaciones_totales_obtenidas_derecha.clear()
 	
 	if Game.cantidad_de_choques == Game.numero_intentos:
 		#print("No se puede volver a un checkpoint, lo siento")

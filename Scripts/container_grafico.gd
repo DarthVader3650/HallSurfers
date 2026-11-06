@@ -2,14 +2,18 @@ extends ScrollContainer
 
 var arreglo_grados: Array = Game.arreglo_de_grados
 var arreglo_rotaciones: Array = Game.arreglo_de_rotaciones
+var arreglo_rotaciones_grados_der: Array = Game.arreglo_grados_rotaciones_right
+var arreglo_rotaciones_grados_izq: Array = Game.arreglo_grados_rotaciones_left
 @onready var estadisticas_plot: TauPlot = $EstadisticasPlot
 @onready var estadisticas_grados: TauPlot = $EstadisticasGrados
 @onready var estadisticas_rotaciones: TauPlot = $EstadisticasRotaciones
+@onready var estadisticas_grados_rotacion: TauPlot = $EstadisticasGradosRotacion
 @onready var atras: Button = %Atras
 @onready var siguiente: Button = %Siguiente
 var grafico_actual: int
 var grados_generado := false
 var rotaciones_generado := false
+var rotaciones_grados_generado := false
 
 const aceptar_sound = preload("res://Audio/SoundEffects/UI/Modern15.ogg")
 const back_sound = preload("res://Audio/SoundEffects/UI/Modern14.ogg")
@@ -20,6 +24,7 @@ func _ready() -> void:
 	adaptar_tamaño_grafico(arreglo_grados, arreglo_rotaciones, estadisticas_grados)
 	adaptar_tamaño_grafico(arreglo_grados, arreglo_rotaciones, estadisticas_plot)
 	adaptar_tamaño_grafico(arreglo_grados, arreglo_rotaciones, estadisticas_rotaciones)
+	adaptar_tamaño_grafico(arreglo_rotaciones_grados_der, arreglo_rotaciones_grados_izq, estadisticas_grados_rotacion)
 	await get_tree().process_frame
 	grafico_actual = 0
 	_setup_test_7()
@@ -127,12 +132,12 @@ func grafico_linea_con_puntos(p_plot: TauPlot, p_title: String, p_interpolation:
 		return "Tiempo: (%.1f)\n%s: %.2f" % [hits[0].x_value, hits[0].series_name, hits[0].y_raw_value]
 	
 
-func make_shared_x_continuous_plot(p_plot: TauPlot, p_title: String, p_interpolation: TauLineConfig.InterpolationMode, p_series_a_dash_px: int) -> void:
-	var series_names := PackedStringArray(["Grado", "Velocidad rotación"])
-	var arreglo_tiempo = time_array(arreglo_grados, Game.tiempo_obtencion_valores)
+func make_shared_x_continuous_plot(p_plot: TauPlot, p_title: String, p_interpolation: TauLineConfig.InterpolationMode, p_series_a_dash_px: int, arreglo_valores_1: Array, arreglo_valores_2: Array, nombre_etiquetas: PackedStringArray) -> void:
+	var series_names = nombre_etiquetas
+	var arreglo_tiempo = time_array(arreglo_valores_1, Game.tiempo_obtencion_valores)
 	var x := PackedFloat64Array(arreglo_tiempo)
-	var y_a := PackedFloat64Array(arreglo_grados)
-	var y_b := PackedFloat64Array(arreglo_rotaciones)
+	var y_a := PackedFloat64Array(arreglo_valores_1)
+	var y_b := PackedFloat64Array(arreglo_valores_2)
 
 	var dataset := TauPlot.Dataset.make_shared_x_continuous(series_names, x, [y_a, y_b])
 
@@ -142,7 +147,7 @@ func make_shared_x_continuous_plot(p_plot: TauPlot, p_title: String, p_interpola
 	x_axis.title = "Tiempo (s)"
 	x_axis.type = TauAxisConfig.Type.CONTINUOUS
 	x_axis.scale = TauAxisConfig.Scale.LINEAR
-	x_axis.tick_count_preferred = adaptar_cantidad_marcas_eje_x(arreglo_grados)
+	x_axis.tick_count_preferred = adaptar_cantidad_marcas_eje_x(arreglo_valores_1)
 	x_axis.domain_padding_mode = TauAxisConfig.DomainPaddingMode.DATA_UNITS
 	x_axis.domain_padding_min = 0.0
 	x_axis.domain_padding_max = 0.0
@@ -181,13 +186,22 @@ func make_shared_x_continuous_plot(p_plot: TauPlot, p_title: String, p_interpola
 	p_plot.plot_xy(dataset, config, bindings)
 	
 func _setup_test_7() -> void:
-	make_shared_x_continuous_plot(estadisticas_plot, "Estadísticas Partida", TauLineConfig.InterpolationMode.SMOOTH_MONOTONE, 2)
+	var nombres_de_equiquetas := PackedStringArray(["Grado", "Velocidad rotación"])
+	make_shared_x_continuous_plot(estadisticas_plot, "Estadísticas Partida", TauLineConfig.InterpolationMode.SMOOTH_MONOTONE, 2, arreglo_grados, arreglo_rotaciones, nombres_de_equiquetas)
+
+func _setup_grados_rotacion() -> void:
+	var nombre_de_etiquetas_2 := PackedStringArray(["Grados joy-con izquierdo", "Grados joy-con derecho"])
+	make_shared_x_continuous_plot(estadisticas_grados_rotacion, "Estadisticas grados al equivar", TauLineConfig.InterpolationMode.SMOOTH_MONOTONE, 2, arreglo_rotaciones_grados_izq, arreglo_rotaciones_grados_der, nombre_de_etiquetas_2)
 
 func _on_atras_pressed() -> void:
 	UiSound.reproducir(aceptar_sound)
 	grafico_actual -= 1
-	if grafico_actual == 1:
+	if grafico_actual == 2:
 		siguiente.visible = true
+		estadisticas_grados_rotacion.visible = false
+		estadisticas_rotaciones.visible = true
+		siguiente.grab_focus()
+	if grafico_actual == 1:
 		estadisticas_rotaciones.visible = false
 		estadisticas_grados.visible = true
 		siguiente.grab_focus()
@@ -212,12 +226,20 @@ func _on_siguiente_pressed() -> void:
 	if grafico_actual == 2:
 		estadisticas_grados.visible = false
 		estadisticas_rotaciones.visible = true
-		siguiente.visible = false
 		atras.grab_focus()
 		if not rotaciones_generado:
 			await get_tree().process_frame
 			grafico_linea_con_puntos(estadisticas_rotaciones, "Estadísticas Rotaciones", TauLineConfig.InterpolationMode.SMOOTH_MONOTONE, arreglo_rotaciones, 2.0, "Rotaciones")
 			rotaciones_generado = true
+	if grafico_actual == 3:
+		estadisticas_rotaciones.visible = false
+		estadisticas_grados_rotacion.visible = true
+		siguiente.visible = false
+		atras.grab_focus()
+		if not rotaciones_grados_generado:
+			await get_tree().process_frame
+			_setup_grados_rotacion()
+			rotaciones_grados_generado = true
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("volver"):

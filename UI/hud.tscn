@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://0wo1ksk4dxpy" path="res://Iconos/advertencia_brazo.png" id="3_b1lf8"]
 [ext_resource type="Texture2D" uid="uid://cv0xjw7yo2dif" path="res://Iconos/iconos_tutorial/contador_choques.png" id="4_rnl6m"]
 [ext_resource type="FontFile" uid="uid://8o3atitilpiu" path="res://Fonts/Lexend_deca_font/static/LexendDeca-Bold.ttf" id="5_1ui3w"]
+[ext_resource type="Script" uid="uid://ddd07mgwuk7gc" path="res://Scripts/label_slider.gd" id="6_1ui3w"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g4v7s"]
 content_margin_left = 15.0
@@ -38,6 +39,11 @@ corner_radius_top_right = 10
 corner_radius_bottom_right = 10
 corner_radius_bottom_left = 20
 expand_margin_left = 12.0
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_rnl6m"]
+color = Color(0.1314418, 0.3891877, 0.6469424, 1)
+grow_begin = 0.0
+thickness = 7
 
 [node name="CanvasLayer" type="CanvasLayer" unique_id=1894949360]
 
@@ -165,3 +171,105 @@ theme_override_fonts/font = ExtResource("5_1ui3w")
 theme_override_font_sizes/font_size = 72
 text = "0"
 horizontal_alignment = 1
+
+[node name="LeftSlider" type="HSlider" parent="." unique_id=956736433]
+unique_name_in_owner = true
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 47.0
+offset_top = -42.0
+offset_right = 252.0
+offset_bottom = -26.0
+grow_vertical = 0
+size_flags_horizontal = 3
+theme_override_styles/slider = SubResource("StyleBoxLine_rnl6m")
+min_value = -180.0
+max_value = 180.0
+rounded = true
+tick_count = 3
+ticks_position = 2
+script = ExtResource("6_1ui3w")
+
+[node name="Label" type="Label" parent="LeftSlider" unique_id=585384156]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -25.0
+offset_top = -18.0
+offset_right = -4.0
+offset_bottom = 12.0
+grow_vertical = 2
+theme_override_constants/outline_size = 7
+theme_override_fonts/font = ExtResource("5_1ui3w")
+theme_override_font_sizes/font_size = 24
+text = "L:"
+
+[node name="Grados" type="Label" parent="LeftSlider" unique_id=1046872934]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -6.5
+offset_top = 9.0
+offset_right = 13.5
+offset_bottom = 29.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/outline_size = 7
+theme_override_fonts/font = ExtResource("5_1ui3w")
+text = "0°"
+
+[node name="RightSlider" type="HSlider" parent="." unique_id=673116272]
+unique_name_in_owner = true
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 292.0
+offset_top = -42.0
+offset_right = 497.0
+offset_bottom = -26.0
+grow_vertical = 0
+size_flags_horizontal = 3
+theme_override_styles/slider = SubResource("StyleBoxLine_rnl6m")
+min_value = -180.0
+max_value = 180.0
+rounded = true
+tick_count = 3
+ticks_position = 2
+script = ExtResource("6_1ui3w")
+
+[node name="Label" type="Label" parent="RightSlider" unique_id=1195731573]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -25.0
+offset_top = -18.0
+offset_right = -2.0
+offset_bottom = 12.0
+grow_vertical = 2
+theme_override_constants/outline_size = 7
+theme_override_fonts/font = ExtResource("5_1ui3w")
+theme_override_font_sizes/font_size = 24
+text = "R:"
+
+[node name="Grados" type="Label" parent="RightSlider" unique_id=1926161566]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -6.5
+offset_top = 9.0
+offset_right = 13.5
+offset_bottom = 29.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/outline_size = 7
+theme_override_fonts/font = ExtResource("5_1ui3w")
+text = "0°"

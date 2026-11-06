@@ -10,6 +10,11 @@ extends Control
 @onready var usuarios_button: Button = %UsuariosButton
 @onready var volumen_efectos: HSlider = %VolumenEfectos
 @onready var volumen_warnings: HSlider = %VolumenWarnings
+@onready var velocidad_slider: HSlider = %VelocidadSlider
+@onready var obstaculos_slider: HSlider = %ObstaculosSlider
+@onready var grado_flex: SpinBox = %GradoFlex
+@onready var grado_reposo_fle_ext: SpinBox = %GradoReposoFleExt
+@onready var grado_reposo_rotacion: SpinBox = %GradoReposoRotacion
 
 var indice_musica := AudioServer.get_bus_index("Music")
 var indice_efectos := AudioServer.get_bus_index("SFX")
@@ -18,6 +23,11 @@ const aceptar_sound = preload("res://Audio/SoundEffects/UI/Modern15.ogg")
 const back_sound = preload("res://Audio/SoundEffects/UI/Modern14.ogg")
 
 func _ready() -> void:
+	velocidad_slider.value = Game.player_speed
+	obstaculos_slider.value = Game.cantidad_obstaculos
+	grado_flex.value = Game.flexibilidad_en_grados
+	grado_reposo_fle_ext.value = Game.grados_zona_reposo
+	grado_reposo_rotacion.value = Game.grados_zona_reposo_codo
 	velocidad.value = Game.player_speed
 	cantidad.value = Game.cantidad_obstaculos
 	grado.value = Game.grado_de_flexion
@@ -25,8 +35,8 @@ func _ready() -> void:
 	choques.value = Game.numero_intentos
 	rotacion_speed.value = Game.velocidad_rotacion
 	volumen_slider.grab_focus.call_deferred()
-	volumen_efectos.grab_focus.call_deferred()
-	volumen_warnings.grab_focus.call_deferred()
+	#volumen_efectos.grab_focus.call_deferred()
+	#volumen_warnings.grab_focus.call_deferred()
 	volumen_slider.value = db_to_linear(AudioServer.get_bus_volume_db(1))
 	volumen_efectos.value = db_to_linear(AudioServer.get_bus_volume_db(2))
 	volumen_warnings.value  =db_to_linear(AudioServer.get_bus_volume_db(3))
@@ -77,3 +87,18 @@ func _on_invertir_button_pressed() -> void:
 	var valor_right = Game.valor_asignado_right_joy_con
 	Game.valor_asignado_right_joy_con = valor_left
 	Game.valor_asignado_left_joy_con = valor_right
+
+func _on_velocidad_slider_value_changed(value: float) -> void:
+	Game.player_speed = value
+
+func _on_obstaculos_slider_value_changed(value: float) -> void:
+	Game.cantidad_obstaculos = value
+
+func _on_grado_flex_value_changed(value: float) -> void:
+	Game.flexibilidad_en_grados = value
+
+func _on_grado_reposo_fle_ext_value_changed(value: float) -> void:
+	Game.grados_zona_reposo = value
+
+func _on_grado_reposo_rotacion_value_changed(value: float) -> void:
+	Game.grados_zona_reposo_codo = value

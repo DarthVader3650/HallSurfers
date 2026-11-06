@@ -211,12 +211,14 @@ theme_override_constants/margin_bottom = 60
 
 [node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/VBoxContainer/MainContainer" unique_id=181286711]
 layout_mode = 2
+theme_override_constants/scrollbar_h_separation = 5
 follow_focus = true
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/MainContainer/ScrollContainer" unique_id=1492188015]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
+theme_override_constants/separation = 8
 
 [node name="VolumenContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer" unique_id=486651321]
 layout_mode = 2
@@ -275,10 +277,79 @@ layout_mode = 2
 [node name="Label" type="Label" parent="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer/VelocidadContainer" unique_id=1673487646]
 layout_mode = 2
 size_flags_horizontal = 3
-text = "Velocidad del jugador (m/s): "
+text = "Velocidad del jugador:"
+
+[node name="VelocidadSlider" type="HSlider" parent="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer/VelocidadContainer" unique_id=1560607651]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+min_value = 7.0
+max_value = 16.0
+step = 3.0
+value = 10.0
+tick_count = 4
+ticks_on_borders = true
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer/VelocidadContainer/VelocidadSlider" unique_id=630380659]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.017
+anchor_right = 0.017
+offset_left = -10.035
+offset_top = 19.5
+offset_right = 23.965
+offset_bottom = 34.5
+grow_vertical = 2
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 12
+text = "Lento"
+
+[node name="Label2" type="Label" parent="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer/VelocidadContainer/VelocidadSlider" unique_id=1151074926]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.34500003
+anchor_right = 0.34500003
+offset_left = -22.475014
+offset_top = 19.0
+offset_right = 22.524986
+offset_bottom = 34.0
+grow_horizontal = 2
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 12
+text = "Normal"
+
+[node name="Label3" type="Label" parent="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer/VelocidadContainer/VelocidadSlider" unique_id=1290375316]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.661
+anchor_right = 0.661
+offset_left = -22.654999
+offset_top = 19.0
+offset_right = 22.345001
+offset_bottom = 34.0
+grow_horizontal = 2
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 12
+text = "Rápido"
+
+[node name="Label4" type="Label" parent="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer/VelocidadContainer/VelocidadSlider" unique_id=1820552768]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.975
+anchor_right = 0.975
+offset_left = -17.125
+offset_top = 19.0
+offset_right = 8.875
+offset_bottom = 34.0
+grow_horizontal = 2
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 12
+text = "Máx"
 
 [node name="Velocidad" type="SpinBox" parent="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer/VelocidadContainer" unique_id=95639526]
 unique_name_in_owner = true
+visible = false
 layout_mode = 2
 rounded = true
 alignment = 1
@@ -290,10 +361,75 @@ layout_mode = 2
 [node name="Label" type="Label" parent="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer/ObstaculosContainer" unique_id=1838978314]
 layout_mode = 2
 size_flags_horizontal = 3
-text = "Cantidad obstáculos aleatorizados: "
+text = "Cantidad de obstáculos:"
+
+[node name="ObstaculosSlider" type="HSlider" parent="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer/ObstaculosContainer" unique_id=161619068]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+min_value = 5.0
+max_value = 20.0
+step = 5.0
+value = 10.0
+tick_count = 4
+ticks_on_borders = true
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer/ObstaculosContainer/ObstaculosSlider" unique_id=1304387903]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.024
+anchor_right = 0.024
+offset_left = -4.396
+offset_top = 18.0
+offset_right = 4.604
+offset_bottom = 36.0
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 14
+text = "5"
+
+[node name="Label2" type="Label" parent="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer/ObstaculosContainer/ObstaculosSlider" unique_id=181648399]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.337
+anchor_right = 0.337
+offset_left = -7.373001
+offset_top = 18.0
+offset_right = 9.626999
+offset_bottom = 36.0
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 14
+text = "10"
+
+[node name="Label3" type="Label" parent="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer/ObstaculosContainer/ObstaculosSlider" unique_id=1406114049]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.65800005
+anchor_right = 0.65800005
+offset_left = -7.98201
+offset_top = 18.0
+offset_right = 8.01799
+offset_bottom = 36.0
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 14
+text = "15"
+
+[node name="Label4" type="Label" parent="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer/ObstaculosContainer/ObstaculosSlider" unique_id=56114360]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.97300005
+anchor_right = 0.97300005
+offset_left = -9.617004
+offset_top = 18.0
+offset_right = 7.3829956
+offset_bottom = 36.0
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 14
+text = "20"
 
 [node name="Cantidad" type="SpinBox" parent="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer/ObstaculosContainer" unique_id=205677150]
 unique_name_in_owner = true
+visible = false
 layout_mode = 2
 rounded = true
 alignment = 1
@@ -310,6 +446,60 @@ text = "Grado de flexión del brazo: "
 [node name="Grado" type="SpinBox" parent="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer/GradoContainer" unique_id=936461118]
 unique_name_in_owner = true
 layout_mode = 2
+min_value = 5.0
+max_value = 180.0
+value = 45.0
+rounded = true
+alignment = 1
+script = ExtResource("3_eoruc")
+
+[node name="FlexibilidadContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer" unique_id=1872991690]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer/FlexibilidadContainer" unique_id=1697525775]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Grado de flexibilidad movimientos:"
+
+[node name="GradoFlex" type="SpinBox" parent="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer/FlexibilidadContainer" unique_id=1467016638]
+unique_name_in_owner = true
+layout_mode = 2
+max_value = 180.0
+value = 10.0
+rounded = true
+alignment = 1
+script = ExtResource("3_eoruc")
+
+[node name="ReposoBrazoContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer" unique_id=489465142]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer/ReposoBrazoContainer" unique_id=154840228]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Grado de reposo extensión/flexión:"
+
+[node name="GradoReposoFleExt" type="SpinBox" parent="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer/ReposoBrazoContainer" unique_id=221345390]
+unique_name_in_owner = true
+layout_mode = 2
+max_value = 180.0
+value = 10.0
+rounded = true
+alignment = 1
+script = ExtResource("3_eoruc")
+
+[node name="ReposoCodoContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer" unique_id=1668586459]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer/ReposoCodoContainer" unique_id=781236209]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Grado de reposo rotación:"
+
+[node name="GradoReposoRotacion" type="SpinBox" parent="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer/ReposoCodoContainer" unique_id=1946869292]
+unique_name_in_owner = true
+layout_mode = 2
+max_value = 180.0
+value = 10.0
 rounded = true
 alignment = 1
 script = ExtResource("3_eoruc")
@@ -427,9 +617,14 @@ text = "Invertir"
 [connection signal="value_changed" from="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer/VolumenContainer/VolumenSlider" to="." method="_on_volumen_slider_value_changed"]
 [connection signal="value_changed" from="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer/EfectosContainer/VolumenEfectos" to="." method="_on_volumen_efectos_value_changed"]
 [connection signal="value_changed" from="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer/WarningsContainer/VolumenWarnings" to="." method="_on_volumen_warnings_value_changed"]
+[connection signal="value_changed" from="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer/VelocidadContainer/VelocidadSlider" to="." method="_on_velocidad_slider_value_changed"]
 [connection signal="value_changed" from="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer/VelocidadContainer/Velocidad" to="." method="_on_velocidad_value_changed"]
+[connection signal="value_changed" from="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer/ObstaculosContainer/ObstaculosSlider" to="." method="_on_obstaculos_slider_value_changed"]
 [connection signal="value_changed" from="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer/ObstaculosContainer/Cantidad" to="." method="_on_cantidad_value_changed"]
 [connection signal="value_changed" from="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer/GradoContainer/Grado" to="." method="_on_grado_value_changed"]
+[connection signal="value_changed" from="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer/FlexibilidadContainer/GradoFlex" to="." method="_on_grado_flex_value_changed"]
+[connection signal="value_changed" from="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer/ReposoBrazoContainer/GradoReposoFleExt" to="." method="_on_grado_reposo_fle_ext_value_changed"]
+[connection signal="value_changed" from="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer/ReposoCodoContainer/GradoReposoRotacion" to="." method="_on_grado_reposo_rotacion_value_changed"]
 [connection signal="value_changed" from="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer/RotacionContainer/rotacionSpeed" to="." method="_on_rotacion_speed_value_changed"]
 [connection signal="value_changed" from="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer/TiempoContainer/TiempoTotal" to="." method="_on_tiempo_sesion_value_changed"]
 [connection signal="value_changed" from="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer/IntentosContainer/Choques" to="." method="_on_choques_value_changed"]

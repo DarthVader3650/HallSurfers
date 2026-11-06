@@ -109,6 +109,14 @@ theme_type_variation = &"TauPlot"
 script = ExtResource("2_x3f8r")
 metadata/_custom_type_script = "uid://dnhvsf2wip771"
 
+[node name="EstadisticasGradosRotacion" type="PanelContainer" parent="MarginContainer/ContainerGrafico" unique_id=1819782880]
+visible = false
+custom_minimum_size = Vector2(2000, 578)
+layout_mode = 2
+theme_type_variation = &"TauPlot"
+script = ExtResource("2_x3f8r")
+metadata/_custom_type_script = "uid://dnhvsf2wip771"
+
 [node name="Barra_controles" type="ColorRect" parent="." unique_id=1843138866]
 custom_minimum_size = Vector2(150, 35)
 custom_maximum_size = Vector2(140, 35)

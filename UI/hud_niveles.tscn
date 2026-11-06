@@ -1,11 +1,13 @@
 [gd_scene format=3 uid="uid://02i7s3d60umn"]
 
 [ext_resource type="FontFile" uid="uid://deab1evts1e1a" path="res://Fonts/Space_Grotesk_font/static/SpaceGrotesk-Bold.ttf" id="1_ac6at"]
+[ext_resource type="Script" uid="uid://0cmue3u8ntq1" path="res://Scripts/hud_niveles.gd" id="1_j2jhb"]
 [ext_resource type="Texture2D" uid="uid://0wo1ksk4dxpy" path="res://Iconos/advertencia_brazo.png" id="2_3fbyu"]
 [ext_resource type="Texture2D" uid="uid://cf35jfufadgbi" path="res://Iconos/Advertencia rotación codo_2.png" id="2_g8g8r"]
 [ext_resource type="Texture2D" uid="uid://dyglpuyyva828" path="res://Iconos/checkpoint_flag_1.png" id="3_41ovj"]
 [ext_resource type="Texture2D" uid="uid://cv0xjw7yo2dif" path="res://Iconos/iconos_tutorial/contador_choques.png" id="5_03hf2"]
 [ext_resource type="FontFile" uid="uid://8o3atitilpiu" path="res://Fonts/Lexend_deca_font/static/LexendDeca-Bold.ttf" id="6_qqncy"]
+[ext_resource type="Script" uid="uid://ddd07mgwuk7gc" path="res://Scripts/label_slider.gd" id="8_qufeb"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3fbyu"]
 content_margin_left = 15.0
@@ -68,7 +70,13 @@ corner_radius_top_right = 20
 corner_radius_bottom_right = 300
 corner_radius_bottom_left = 300
 
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_j2jhb"]
+color = Color(0.1314418, 0.3891877, 0.6469424, 1)
+grow_begin = 0.0
+thickness = 7
+
 [node name="HUDNiveles" type="CanvasLayer" unique_id=1829444099]
+script = ExtResource("1_j2jhb")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=259026391]
 anchors_preset = 15
@@ -262,3 +270,109 @@ theme_override_fonts/font = ExtResource("6_qqncy")
 theme_override_font_sizes/font_size = 72
 text = "0"
 horizontal_alignment = 1
+
+[node name="LeftSlider" type="HSlider" parent="." unique_id=813639998]
+unique_name_in_owner = true
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 47.0
+offset_top = -42.0
+offset_right = 252.0
+offset_bottom = -26.0
+grow_vertical = 0
+size_flags_horizontal = 3
+theme_override_styles/slider = SubResource("StyleBoxLine_j2jhb")
+min_value = -180.0
+max_value = 180.0
+rounded = true
+editable = false
+scrollable = false
+tick_count = 3
+ticks_position = 2
+script = ExtResource("8_qufeb")
+
+[node name="Label" type="Label" parent="LeftSlider" unique_id=421627897]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -25.0
+offset_top = -18.0
+offset_right = -4.0
+offset_bottom = 12.0
+grow_vertical = 2
+theme_override_constants/outline_size = 7
+theme_override_fonts/font = ExtResource("6_qqncy")
+theme_override_font_sizes/font_size = 24
+text = "L:"
+
+[node name="Grados" type="Label" parent="LeftSlider" unique_id=1291832007]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -6.5
+offset_top = 9.0
+offset_right = 13.5
+offset_bottom = 29.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/outline_size = 7
+theme_override_fonts/font = ExtResource("6_qqncy")
+text = "0°"
+
+[node name="RightSlider" type="HSlider" parent="." unique_id=822025712]
+unique_name_in_owner = true
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 298.0
+offset_top = -42.0
+offset_right = 503.0
+offset_bottom = -26.0
+grow_vertical = 0
+size_flags_horizontal = 3
+theme_override_styles/slider = SubResource("StyleBoxLine_j2jhb")
+min_value = -180.0
+max_value = 180.0
+rounded = true
+editable = false
+scrollable = false
+tick_count = 3
+ticks_position = 2
+script = ExtResource("8_qufeb")
+
+[node name="Label" type="Label" parent="RightSlider" unique_id=2021310227]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -25.0
+offset_top = -18.0
+offset_right = -2.0
+offset_bottom = 12.0
+grow_vertical = 2
+theme_override_constants/outline_size = 7
+theme_override_fonts/font = ExtResource("6_qqncy")
+theme_override_font_sizes/font_size = 24
+text = "R:"
+
+[node name="Grados" type="Label" parent="RightSlider" unique_id=208637136]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -6.5
+offset_top = 9.0
+offset_right = 13.5
+offset_bottom = 29.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/outline_size = 7
+theme_override_fonts/font = ExtResource("6_qqncy")
+text = "0°"

@@ -9,6 +9,8 @@ extends CanvasLayer
 @onready var warning_2: TextureRect = %Warning_2
 @onready var checkpoint_flag: TextureRect = %CheckpointFlag
 @onready var contador_choques: Label = %ContadorChoques
+@onready var left_slider: HSlider = %LeftSlider
+@onready var right_slider: HSlider = %RightSlider
 
 var game_time: float = 0.0
 var game_start: bool = false
@@ -43,6 +45,8 @@ func _physics_process(delta: float) -> void:
 		puntuacion_partida.text = "Puntuación: " + str(puntuacion_actual)
 		game_time += delta
 		tiempo_partida.text = "Tiempo: " + str(int(game_time)) + " s"
+		left_slider.value = player.inclinacion_codo_difference_left
+		right_slider.value = player.inclinacion_codo_difference_right
 
 func mostrar_advertencia(imagen: TextureRect) -> void:
 	UiSound.reproducir(warning_sound, "Warnings")

@@ -34,6 +34,10 @@ var intervalo_obtencion_rotacion: float = Game.tiempo_obtencion_valores # Import
 var tiempo_transcurrido_para_obtencion_rotacion: float = 0.0
 var rotacion_obtenida: float
 var rotaciones_totales_obtenidas: Array[float] = []
+var rotacion_derecha_obtenida: float
+var rotacion_izquierda_obtenida: float
+var rotaciones_totales_obtenidas_derecha: Array[float] = []
+var rotaciones_totales_obtenidas_izquierda: Array[float] = []
 
 @onready var grid_map: GridMap = $"../GridMap"
 
@@ -61,6 +65,9 @@ var se_actualizo_posicion: bool = false
 
 var sensores_listos: bool = false
 var salto_solicitado: bool = false
+
+var inclinacion_codo_difference_left := 0.0
+var inclinacion_codo_difference_right := 0.0
 
 const salto_sound = preload("res://Audio/SoundEffects/Gameplay/jump_short.wav")
 const esquivar_sound = preload("res://Audio/SoundEffects/Gameplay/swipe.wav")
@@ -111,8 +118,8 @@ func _process(delta):
 	var inclinacion_difference_left = rad_to_deg(angle_difference(GestorControles.angulo_neutro_izquierdo, grados_left_joy_con))
 	var inclinacion_difference_right = rad_to_deg(angle_difference(GestorControles.angulo_neutro_derecho, grados_right_joy_con))
 	
-	var inclinacion_codo_difference_left = rad_to_deg(angle_difference(GestorControles.angulo_neutro_izquierdo_codo, grados_codo_left_joy_con))
-	var inclinacion_codo_difference_right = rad_to_deg(angle_difference(GestorControles.angulo_neutro_derecho_codo, grados_codo_right_joy_con))
+	inclinacion_codo_difference_left = rad_to_deg(angle_difference(GestorControles.angulo_neutro_izquierdo_codo, grados_codo_left_joy_con))
+	inclinacion_codo_difference_right = rad_to_deg(angle_difference(GestorControles.angulo_neutro_derecho_codo, grados_codo_right_joy_con))
 	
 	tiempo_desde_giro_izq += delta
 	tiempo_desde_giro_der += delta
@@ -124,7 +131,7 @@ func _process(delta):
 	var prom_velocidad_y = -(gyro_1.y + gyro.y)/2 # radianes por segundo
 	var prom_grado_joy_cons = (inclinacion_difference_left + inclinacion_difference_right)/2
 	var prom_grado_codo_joy_cons = (inclinacion_codo_difference_left + inclinacion_codo_difference_right)/2
-	print(prom_grado_codo_joy_cons)
+	#print([abs(inclinacion_codo_difference_left), abs(inclinacion_codo_difference_right)])
 	
 	tiempo_transcurrido_para_obtencion += delta
 	if tiempo_transcurrido_para_obtencion > intervalo_obtencion_grado:
@@ -132,6 +139,7 @@ func _process(delta):
 		grados_totales_obtenidos.append(snapped(grado_obtenido, 0.01))
 		tiempo_transcurrido_para_obtencion = 0
 	
+	# SECCIÓN SALTO
 	if prom_grado_joy_cons >= Game.grado_de_flexion and is_on_floor() and not salto:
 		if grados_left_joy_con < (Game.grado_de_flexion - 10) or grados_right_joy_con < (Game.grado_de_flexion - 10):
 			pass
@@ -148,64 +156,86 @@ func _process(delta):
 		salto = false
 		se_advirtio = false
 	
-	if abs(prom_grado_codo_joy_cons) >= Game.grado_de_rotacion and not gesto_esquivar:
-		gesto_esquivar = true
-		carril_jugador += signi(prom_grado_codo_joy_cons)
-		esquives += 1
-		UiSound.reproducir(esquivar_sound)
-		if signi(prom_grado_codo_joy_cons) == 1 and not esquivando:
-			esquivando = true
-			en_salto = false
-			rogue.play(&"Esquivar_der")
-		elif signi(prom_grado_codo_joy_cons) == -1 and not esquivando:
-			esquivando = true
-			en_salto = false
-			rogue.play(&"Esquivar_izq")
-	if Game.grado_de_rotacion + Game.flexibilidad_en_grados < abs(prom_grado_codo_joy_cons) and not se_advirtio_codo:
-		advertencias_codo += 1
-		se_advirtio_codo = true
-		print("Cantidad de advertencias codo: ", advertencias_codo)
-		if advertencias_codo == Game.cantidad_de_advertencias:
-			GlobalSignal.warning_codo.emit()
-			advertencias_codo = 0
-	if abs(prom_grado_codo_joy_cons) < Game.grados_zona_reposo_codo:
-		se_advirtio_codo = false
-		gesto_esquivar = false
+	#if (
+		#abs(inclinacion_codo_difference_left) >= Game.grado_de_rotacion
+		#and abs(inclinacion_codo_difference_right) >= Game.grado_de_rotacion 
+		#and not gesto_esquivar
+	#):
+		#gesto_esquivar = true
+		#carril_jugador += signi(prom_grado_codo_joy_cons)
+		#esquives += 1
+		#UiSound.reproducir(esquivar_sound)
+		#if signi(prom_grado_codo_joy_cons) == 1 and not esquivando:
+			#esquivando = true
+			#en_salto = false
+			#rogue.play(&"Esquivar_der")
+		#elif signi(prom_grado_codo_joy_cons) == -1 and not esquivando:
+			#esquivando = true
+			#en_salto = false
+			#rogue.play(&"Esquivar_izq")
+	#if (
+		#Game.grado_de_rotacion + Game.flexibilidad_en_grados < abs(inclinacion_codo_difference_left) 
+		#and Game.grado_de_rotacion + Game.flexibilidad_en_grados < abs(inclinacion_codo_difference_right)
+		#and not se_advirtio_codo
+	#):
+		#advertencias_codo += 1
+		#se_advirtio_codo = true
+		#print("Cantidad de advertencias codo: ", advertencias_codo)
+		#if advertencias_codo == Game.cantidad_de_advertencias:
+			#GlobalSignal.warning_codo.emit()
+			#advertencias_codo = 0
+	#if (
+		#abs(inclinacion_codo_difference_left) < Game.grados_zona_reposo_codo
+		#and abs(inclinacion_codo_difference_right) < Game.grados_zona_reposo_codo
+	#):
+		#se_advirtio_codo = false
+		#gesto_esquivar = false
 
-	#if cold_down_delta > cold_down_time:
-		#var ambos_codos_se_movieron = tiempo_desde_giro_izq < ventana_sincronizacion \
-			#and tiempo_desde_giro_der < ventana_sincronizacion
-		#if Game.velocidad_rotacion + 2 < abs(prom_velocidad_y) and not se_advirtio_codo:
-			#advertencias_codo += 1
-			#se_advirtio_codo = true
-			#print("Cantidad de advertencias codo: ", advertencias_codo)
-			#if advertencias_codo == Game.cantidad_de_advertencias:
-				#GlobalSignal.warning_codo.emit()
-				#advertencias_codo = 0
-		#if abs(prom_velocidad_y) < Game.velocidad_rotacion:
-			#se_advirtio_codo = false
-		#if abs(prom_velocidad_y) > Game.velocidad_rotacion:
-			#if ambos_codos_se_movieron:
-				#cold_down_delta = 0
-				#carril_jugador += sign(prom_velocidad_y)
-				#esquives += 1
-				#UiSound.reproducir(esquivar_sound)
-				#if sign(prom_velocidad_y) == 1 and not esquivando:
-					#esquivando = true
-					#en_salto = false
-					#rogue.play(&"Esquivar_der")
-				#elif sign(prom_velocidad_y) == -1 and not esquivando:
-					#esquivando = true
-					#en_salto = false
-					#rogue.play(&"Esquivar_izq")
-				## evita que el mismo gesto se cuente dos veces seguidas
-				#tiempo_desde_giro_izq = 999.0
-				#tiempo_desde_giro_der = 999.0
+	# SECCIÓN ESQUIVAR
+	if cold_down_delta > cold_down_time:
+		var ambos_codos_se_movieron = tiempo_desde_giro_izq < ventana_sincronizacion \
+			and tiempo_desde_giro_der < ventana_sincronizacion
+		if Game.velocidad_rotacion + 2 < abs(prom_velocidad_y) and not se_advirtio_codo:
+			advertencias_codo += 1
+			se_advirtio_codo = true
+			print("Cantidad de advertencias codo: ", advertencias_codo)
+			if advertencias_codo == Game.cantidad_de_advertencias:
+				GlobalSignal.warning_codo.emit()
+				advertencias_codo = 0
+		if abs(prom_velocidad_y) < Game.velocidad_rotacion:
+			se_advirtio_codo = false
+		if abs(prom_velocidad_y) > Game.velocidad_rotacion:
+			if ambos_codos_se_movieron and not gesto_esquivar:
+				cold_down_delta = 0
+				gesto_esquivar = true
+				carril_jugador += sign(prom_velocidad_y)
+				esquives += 1
+				UiSound.reproducir(esquivar_sound)
+				if sign(prom_velocidad_y) == 1 and not esquivando:
+					esquivando = true
+					en_salto = false
+					rogue.play(&"Esquivar_der")
+				elif sign(prom_velocidad_y) == -1 and not esquivando:
+					esquivando = true
+					en_salto = false
+					rogue.play(&"Esquivar_izq")
+				# evita que el mismo gesto se cuente dos veces seguidas
+				tiempo_desde_giro_izq = 999.0
+				tiempo_desde_giro_der = 999.0
+	if (
+		abs(inclinacion_codo_difference_left) < Game.grados_zona_reposo_codo
+		and abs(inclinacion_codo_difference_right) < Game.grados_zona_reposo_codo
+	):
+		gesto_esquivar = false
 	
 	tiempo_transcurrido_para_obtencion_rotacion += delta
 	if tiempo_transcurrido_para_obtencion_rotacion > intervalo_obtencion_rotacion:
-		rotacion_obtenida = abs(prom_grado_codo_joy_cons)
+		rotacion_obtenida = abs(prom_velocidad_y)
+		rotacion_izquierda_obtenida = abs(inclinacion_codo_difference_left)
+		rotacion_derecha_obtenida = abs(inclinacion_codo_difference_right)
 		rotaciones_totales_obtenidas.append(snapped(rotacion_obtenida, 0.01))
+		rotaciones_totales_obtenidas_izquierda.append(snapped(rotacion_izquierda_obtenida, 0.01))
+		rotaciones_totales_obtenidas_derecha.append(snapped(rotacion_derecha_obtenida, 0.01))
 		tiempo_transcurrido_para_obtencion_rotacion = 0
 
 func _physics_process(delta):

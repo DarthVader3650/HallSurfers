@@ -65,14 +65,20 @@ func toggle_pause() -> void:
 	Game.save_game()
 	Game.arreglo_de_grados.assign(player.grados_totales_obtenidos)
 	Game.arreglo_de_rotaciones.assign(player.rotaciones_totales_obtenidas)
+	Game.arreglo_grados_rotaciones_left.assign(player.rotaciones_totales_obtenidas_izquierda)
+	Game.arreglo_grados_rotaciones_right.assign(player.rotaciones_totales_obtenidas_derecha)
 	var sesion := Game.SesionData.new()
 	sesion.fecha = int(Time.get_unix_time_from_system())
 	sesion.nivel = Game.nivel_escogido
 	sesion.grados_brazo = Game.arreglo_de_grados.duplicate()
 	sesion.rotaciones_brazo = Game.arreglo_de_rotaciones.duplicate()
+	sesion.rotaciones_grado_der = Game.arreglo_grados_rotaciones_right.duplicate()
+	sesion.rotaciones_grado_izq = Game.arreglo_grados_rotaciones_left.duplicate()
 	Game.guardar_datos_usuario(user.id, sesion.to_dicc())
 	player.grados_totales_obtenidos.clear()
 	player.rotaciones_totales_obtenidas.clear()
+	player.rotaciones_totales_obtenidas_izquierda.clear()
+	player.rotaciones_totales_obtenidas_derecha.clear()
 	
 	await get_tree().process_frame
 	var pausar = not get_tree().paused

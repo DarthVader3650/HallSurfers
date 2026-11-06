@@ -10,6 +10,8 @@ extends CanvasLayer
 @onready var warning: TextureRect = %Warning
 @onready var contador_choques: Label = %ContadorChoques
 @onready var imagen_contador: TextureRect = %ImagenContador
+@onready var left_slider: HSlider = %LeftSlider
+@onready var right_slider: HSlider = %RightSlider
 
 var user: Game.UserData = Game.get_current_user()
 const warning_sound = preload("res://Audio/SoundEffects/Gameplay/sci_fi_error.wav")
@@ -24,6 +26,8 @@ func _physics_process(delta: float) -> void:
 	distancia.text = "Distancia: " + str(-int(player.position.z)) + " m"
 	puntuación.text = "Puntuación: " + str(player.monedas_recolectadas*10 + (-int(player.position.z))*10)
 	tiempo.text = "Tiempo restante: " + str(ceil(timer.time_left))
+	left_slider.value = player.inclinacion_codo_difference_left
+	right_slider.value = player.inclinacion_codo_difference_right
 
 func mostrar_advertencia(imagen: TextureRect) -> void:
 	UiSound.reproducir(warning_sound, "Warnings")

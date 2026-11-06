@@ -21,8 +21,12 @@ var tiempo_obtencion_valores: float = 0.1
 var mensaje_bienvenida_mostrado: bool = false
 var arreglo_de_grados: Array = []
 var arreglo_de_rotaciones: Array = []
+var arreglo_grados_rotaciones_left: Array = []
+var arreglo_grados_rotaciones_right: Array = []
 var arreglo_grados_partida: Array = []
 var arreglo_rotaciones_partida: Array = []
+var arreglo_grados_rotaciones_partida_left: Array = []
+var arreglo_grados_rotaciones_partida_right: Array = []
 var nivel_escogido: int
 var cantidad_de_niveles: int = 2
 var posicion_checkpoint: Vector3
@@ -49,9 +53,9 @@ func _ready() -> void:
 	player_speed = 10
 	cantidad_obstaculos = 10
 	grado_de_flexion = 45
-	grado_de_rotacion = 25
+	grado_de_rotacion = 30
 	grados_zona_reposo = 20
-	grados_zona_reposo_codo = 10
+	grados_zona_reposo_codo = 25
 	flexibilidad_en_grados = 10
 	tiempo_sesion = 30.0
 	numero_intentos = 10
@@ -214,12 +218,16 @@ class SesionData:
 	var nivel: int
 	var grados_brazo: Array
 	var rotaciones_brazo: Array
+	var rotaciones_grado_izq: Array
+	var rotaciones_grado_der: Array
 	static func from_dicc(dicc: Dictionary) -> SesionData:
 		var sesion = SesionData.new()
 		sesion.fecha = int(dicc.fecha) if "fecha" in dicc else 0
 		sesion.nivel = int(dicc.nivel) if "nivel" in dicc else -1
 		sesion.grados_brazo.assign(dicc.grados_brazo if "grados_brazo" in dicc else [])
 		sesion.rotaciones_brazo.assign(dicc.rotaciones_brazo if "rotaciones_brazo" in dicc else [])
+		sesion.rotaciones_grado_izq.assign(dicc.rotaciones_grado_izq if "rotaciones_grado_izq" in dicc else [])
+		sesion.rotaciones_grado_der.assign(dicc.rotaciones_grado_der if "rotaciones_grado_der" in dicc else [])
 		return sesion
 	func to_dicc() -> Dictionary:
 		return {
@@ -227,6 +235,8 @@ class SesionData:
 			"nivel": nivel,
 			"grados_brazo": grados_brazo,
 			"rotaciones_brazo": rotaciones_brazo,
+			"rotaciones_grado_izq": rotaciones_grado_izq,
+			"rotaciones_grado_der": rotaciones_grado_der,
 		}
 
 func guardar_datos_usuario(id_usuario: int, datos: Dictionary) -> void:

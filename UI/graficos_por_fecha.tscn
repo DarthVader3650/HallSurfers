@@ -118,6 +118,14 @@ theme_type_variation = &"TauPlot"
 script = ExtResource("3_smx4n")
 metadata/_custom_type_script = "uid://dnhvsf2wip771"
 
+[node name="EstadisticasRotacionesGrados" type="PanelContainer" parent="MarginContainer/ContainerGrafico" unique_id=665809307]
+visible = false
+custom_minimum_size = Vector2(2000, 578)
+layout_mode = 2
+theme_type_variation = &"TauPlot"
+script = ExtResource("3_smx4n")
+metadata/_custom_type_script = "uid://dnhvsf2wip771"
+
 [node name="Mensaje" type="Label" parent="MarginContainer" unique_id=1207995017]
 unique_name_in_owner = true
 modulate = Color(1, 1, 1, 0)
