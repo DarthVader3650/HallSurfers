@@ -15,6 +15,7 @@ extends Control
 @onready var grado_flex: SpinBox = %GradoFlex
 @onready var grado_reposo_fle_ext: SpinBox = %GradoReposoFleExt
 @onready var grado_reposo_rotacion: SpinBox = %GradoReposoRotacion
+@onready var warnings: SpinBox = %Warnings
 
 var indice_musica := AudioServer.get_bus_index("Music")
 var indice_efectos := AudioServer.get_bus_index("SFX")
@@ -23,6 +24,7 @@ const aceptar_sound = preload("res://Audio/SoundEffects/UI/Modern15.ogg")
 const back_sound = preload("res://Audio/SoundEffects/UI/Modern14.ogg")
 
 func _ready() -> void:
+	warnings.value = Game.cantidad_de_advertencias
 	velocidad_slider.value = Game.player_speed
 	obstaculos_slider.value = Game.cantidad_obstaculos
 	grado_flex.value = Game.flexibilidad_en_grados
@@ -102,3 +104,6 @@ func _on_grado_reposo_fle_ext_value_changed(value: float) -> void:
 
 func _on_grado_reposo_rotacion_value_changed(value: float) -> void:
 	Game.grados_zona_reposo_codo = value
+
+func _on_warnings_value_changed(value: float) -> void:
+	Game.cantidad_de_advertencias = value

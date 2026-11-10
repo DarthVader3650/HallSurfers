@@ -550,6 +550,23 @@ rounded = true
 alignment = 1
 script = ExtResource("3_eoruc")
 
+[node name="CantidadAdvertenciasContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer" unique_id=1778651753]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer/CantidadAdvertenciasContainer" unique_id=2042536962]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Límite de sobrepasos de umbrales: "
+
+[node name="Warnings" type="SpinBox" parent="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer/CantidadAdvertenciasContainer" unique_id=1450063922]
+unique_name_in_owner = true
+layout_mode = 2
+min_value = 1.0
+value = 1.0
+rounded = true
+alignment = 1
+script = ExtResource("3_eoruc")
+
 [node name="PerfilesContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer" unique_id=1628224914]
 layout_mode = 2
 
@@ -628,6 +645,7 @@ text = "Invertir"
 [connection signal="value_changed" from="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer/RotacionContainer/rotacionSpeed" to="." method="_on_rotacion_speed_value_changed"]
 [connection signal="value_changed" from="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer/TiempoContainer/TiempoTotal" to="." method="_on_tiempo_sesion_value_changed"]
 [connection signal="value_changed" from="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer/IntentosContainer/Choques" to="." method="_on_choques_value_changed"]
+[connection signal="value_changed" from="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer/CantidadAdvertenciasContainer/Warnings" to="." method="_on_warnings_value_changed"]
 [connection signal="pressed" from="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer/PerfilesContainer/UsuariosButton" to="." method="_on_usuarios_button_pressed"]
 [connection signal="pressed" from="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer/ContraseñaContainer/ContraButton" to="." method="_on_contra_button_pressed"]
 [connection signal="pressed" from="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer/OrdenContainer/InvertirButton" to="." method="_on_invertir_button_pressed"]
