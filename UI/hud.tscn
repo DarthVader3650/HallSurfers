@@ -224,6 +224,7 @@ theme_override_fonts/font = ExtResource("5_1ui3w")
 text = "0°"
 
 [node name="TextureRect" type="ColorRect" parent="LeftSlider" unique_id=950004937]
+visible = false
 show_behind_parent = true
 custom_minimum_size = Vector2(5, 45)
 layout_mode = 1

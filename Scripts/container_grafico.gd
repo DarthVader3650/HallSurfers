@@ -186,7 +186,7 @@ func make_shared_x_continuous_plot(p_plot: TauPlot, p_title: String, p_interpola
 	p_plot.plot_xy(dataset, config, bindings)
 	
 func _setup_test_7() -> void:
-	var nombres_de_equiquetas := PackedStringArray(["Grado", "Velocidad rotación"])
+	var nombres_de_equiquetas := PackedStringArray(["Grado (extensión/flexión)", "Velocidad angular (interna/externa)"])
 	make_shared_x_continuous_plot(estadisticas_plot, "Estadísticas Partida", TauLineConfig.InterpolationMode.SMOOTH_MONOTONE, 2, arreglo_grados, arreglo_rotaciones, nombres_de_equiquetas)
 
 func _setup_grados_rotacion() -> void:
@@ -221,7 +221,7 @@ func _on_siguiente_pressed() -> void:
 		atras.grab_focus()
 		if not grados_generado:
 			await get_tree().process_frame
-			grafico_linea_con_puntos(estadisticas_grados, "Estadísticas Grados", TauLineConfig.InterpolationMode.SMOOTH_MONOTONE, arreglo_grados, 45.0, "Grados")
+			grafico_linea_con_puntos(estadisticas_grados, "Estadísticas Grados (extensión/flexión)", TauLineConfig.InterpolationMode.SMOOTH_MONOTONE, arreglo_grados, 45.0, "Grados")
 			grados_generado = true
 	if grafico_actual == 2:
 		estadisticas_grados.visible = false
@@ -229,7 +229,7 @@ func _on_siguiente_pressed() -> void:
 		atras.grab_focus()
 		if not rotaciones_generado:
 			await get_tree().process_frame
-			grafico_linea_con_puntos(estadisticas_rotaciones, "Estadísticas Rotaciones", TauLineConfig.InterpolationMode.SMOOTH_MONOTONE, arreglo_rotaciones, 2.0, "Rotaciones")
+			grafico_linea_con_puntos(estadisticas_rotaciones, "Estadísticas Rotaciones (interna/externa)", TauLineConfig.InterpolationMode.SMOOTH_MONOTONE, arreglo_rotaciones, 2.0, "Velocidad angular")
 			rotaciones_generado = true
 	if grafico_actual == 3:
 		estadisticas_rotaciones.visible = false

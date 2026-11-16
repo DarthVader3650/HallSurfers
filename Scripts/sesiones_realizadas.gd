@@ -29,10 +29,11 @@ func _ready() -> void:
 				var nuevo_boton = boton_fecha.instantiate()
 				fechas_container.add_child(nuevo_boton)
 				nuevo_boton.ruta_sesion = ruta[0]
+				var fecha_formateada = formatear_fecha(ruta[1])
 				if sesiones.size() == 1:
-					nuevo_boton.text = ruta[1] + "\n" + str(sesiones.size()) + " partida"
+					nuevo_boton.text = fecha_formateada + "\n" + str(sesiones.size()) + " partida"
 				else:
-					nuevo_boton.text = ruta[1] + "\n" + str(sesiones.size()) + " partidas"
+					nuevo_boton.text = fecha_formateada + "\n" + str(sesiones.size()) + " partidas"
 				#print(ruta[1], " -> ", sesiones.size(), " sesiones")
 		fechas_hijas = fechas_container.get_children()
 		scroll_container.get_v_scroll_bar().value = 0
@@ -41,6 +42,12 @@ func _ready() -> void:
 		if Game.boton_ruta:
 			_on_boton_seleccionado(Game.boton_ruta)
 			Game.boton_ruta = ""
+
+func formatear_fecha(fecha_string: String) -> String:
+	var partes = fecha_string.replace("/", "-").split("-")
+	if partes.size() != 3:
+		return fecha_string
+	return "%s/%s/%s" % [partes[2], partes[1], partes[0]]
 
 func listar_archivos_sesiones(id_usuario: int) -> Array[Array]:
 	var carpeta = "user://users_sessions/%d" % id_usuario
@@ -95,7 +102,10 @@ func _on_boton_seleccionado(ruta_boton: String) -> void:
 		var sesion = sesiones[i]
 		var tz := Time.get_time_zone_from_system()
 		var local_time = sesion.fecha + tz.bias * 60
-		var fecha_boton_actual = Time.get_datetime_string_from_unix_time(local_time, true)
+		var dt := Time.get_datetime_dict_from_unix_time(local_time)
+		var fecha_boton_actual := "%02d/%02d/%d %02d:%02d:%02d" % [
+			dt.day, dt.month, dt.year, dt.hour, dt.minute, dt.second
+		]
 		var nuevo_boton = boton_partida.instantiate()
 		sesiones_container.add_child(nuevo_boton)
 		nuevo_boton.text = "Partida %d \n %s" % [(i+1), fecha_boton_actual]

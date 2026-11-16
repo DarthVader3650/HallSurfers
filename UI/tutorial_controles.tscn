@@ -230,7 +230,7 @@ horizontal_alignment = 1
 layout_mode = 2
 theme_override_fonts/font = ExtResource("12_rnmpt")
 theme_override_font_sizes/font_size = 20
-text = "Para poder saltar necesitas realizar una extensión - flexión del brazo, llegando hasta los grados definidos por el terapeuta. Es necesario la flexión para volver a saltar."
+text = "Para poder saltar necesitas realizar una extensión - flexión del codo, llegando hasta los grados definidos por el terapeuta. Es necesario la flexión para volver a saltar."
 horizontal_alignment = 3
 autowrap_mode = 3
 

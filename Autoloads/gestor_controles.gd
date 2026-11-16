@@ -79,11 +79,11 @@ func setear_neutral(device: int) -> void:
 	if device == left_joy_con:
 		gravity_left_joy_con = Input.get_joy_gravity(device)
 		angulo_neutro_izquierdo = atan2(-gravity_left_joy_con.y, gravity_left_joy_con.x)
-		angulo_neutro_izquierdo_codo = atan2(-gravity_left_joy_con.y, gravity_left_joy_con.z)
+		angulo_neutro_izquierdo_codo = atan2(-gravity_left_joy_con.x, -gravity_left_joy_con.z)
 	elif device == right_joy_con:
 		gravity_right_joy_con = Input.get_joy_gravity(device)
 		angulo_neutro_derecho = atan2(-gravity_right_joy_con.y, -gravity_right_joy_con.x)
-		angulo_neutro_derecho_codo = atan2(-gravity_right_joy_con.y, -gravity_right_joy_con.z)
+		angulo_neutro_derecho_codo = atan2(-gravity_right_joy_con.x, -gravity_right_joy_con.z)
 
 func calibrate_motion():
 	Input.start_joy_motion_sensors_calibration(left_joy_con)

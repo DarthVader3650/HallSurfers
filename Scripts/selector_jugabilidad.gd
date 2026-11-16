@@ -15,7 +15,7 @@ const back_sound = preload("res://Audio/SoundEffects/UI/Modern14.ogg")
 func _ready() -> void:
 	MenuMusic.reproducir(preload("res://Audio/Music/Sketchbook 2024-11-20.ogg"))
 	grado.text += str(Game.grado_de_flexion) + "°"
-	rotacion.text += str(Game.velocidad_rotacion)
+	rotacion.text += str(Game.velocidad_rotacion) + " (rad/s)"
 	Game.nivel_escogido = 0
 	Game.reintentos_jugador = 1
 

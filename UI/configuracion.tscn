@@ -204,9 +204,9 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_g4v7s")
 [node name="MainContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer" unique_id=1828580731]
 layout_mode = 2
 size_flags_vertical = 3
-theme_override_constants/margin_left = 200
+theme_override_constants/margin_left = 140
 theme_override_constants/margin_top = 60
-theme_override_constants/margin_right = 200
+theme_override_constants/margin_right = 140
 theme_override_constants/margin_bottom = 60
 
 [node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/VBoxContainer/MainContainer" unique_id=181286711]
@@ -219,6 +219,16 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 theme_override_constants/separation = 8
+
+[node name="Volumen" type="HBoxContainer" parent="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer" unique_id=1506031577]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer/Volumen" unique_id=891444824]
+layout_mode = 2
+size_flags_horizontal = 6
+theme_override_constants/outline_size = 9
+theme_override_font_sizes/font_size = 36
+text = "Volumen"
 
 [node name="VolumenContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer" unique_id=486651321]
 layout_mode = 2
@@ -270,6 +280,16 @@ size_flags_vertical = 4
 max_value = 1.0
 step = 0.01
 value = 1.0
+
+[node name="Jugabilidad" type="HBoxContainer" parent="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer" unique_id=1206329753]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer/Jugabilidad" unique_id=497200186]
+layout_mode = 2
+size_flags_horizontal = 6
+theme_override_constants/outline_size = 9
+theme_override_font_sizes/font_size = 36
+text = "Jugabilidad"
 
 [node name="VelocidadContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer" unique_id=1408243349]
 layout_mode = 2
@@ -435,13 +455,23 @@ rounded = true
 alignment = 1
 script = ExtResource("3_eoruc")
 
+[node name="Grados" type="HBoxContainer" parent="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer" unique_id=628019014]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer/Grados" unique_id=1645938358]
+layout_mode = 2
+size_flags_horizontal = 6
+theme_override_constants/outline_size = 9
+theme_override_font_sizes/font_size = 36
+text = "Rangos (en grados)"
+
 [node name="GradoContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer" unique_id=890338659]
 layout_mode = 2
 
 [node name="Label" type="Label" parent="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer/GradoContainer" unique_id=444033347]
 layout_mode = 2
 size_flags_horizontal = 3
-text = "Grado de flexión del brazo: "
+text = "Extensión del codo:"
 
 [node name="Grado" type="SpinBox" parent="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer/GradoContainer" unique_id=936461118]
 unique_name_in_owner = true
@@ -459,7 +489,7 @@ layout_mode = 2
 [node name="Label" type="Label" parent="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer/FlexibilidadContainer" unique_id=1697525775]
 layout_mode = 2
 size_flags_horizontal = 3
-text = "Grado de flexibilidad movimientos:"
+text = "Flexibilidad movimientos:"
 
 [node name="GradoFlex" type="SpinBox" parent="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer/FlexibilidadContainer" unique_id=1467016638]
 unique_name_in_owner = true
@@ -476,7 +506,7 @@ layout_mode = 2
 [node name="Label" type="Label" parent="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer/ReposoBrazoContainer" unique_id=154840228]
 layout_mode = 2
 size_flags_horizontal = 3
-text = "Grado de reposo extensión/flexión:"
+text = "Reposo extensión/flexión:"
 
 [node name="GradoReposoFleExt" type="SpinBox" parent="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer/ReposoBrazoContainer" unique_id=221345390]
 unique_name_in_owner = true
@@ -493,7 +523,7 @@ layout_mode = 2
 [node name="Label" type="Label" parent="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer/ReposoCodoContainer" unique_id=781236209]
 layout_mode = 2
 size_flags_horizontal = 3
-text = "Grado de reposo rotación:"
+text = "Reposo rotación interna/externa:"
 
 [node name="GradoReposoRotacion" type="SpinBox" parent="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer/ReposoCodoContainer" unique_id=1946869292]
 unique_name_in_owner = true
@@ -503,6 +533,16 @@ value = 10.0
 rounded = true
 alignment = 1
 script = ExtResource("3_eoruc")
+
+[node name="OtroRangos" type="HBoxContainer" parent="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer" unique_id=95197594]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer/OtroRangos" unique_id=1451958064]
+layout_mode = 2
+size_flags_horizontal = 6
+theme_override_constants/outline_size = 9
+theme_override_font_sizes/font_size = 36
+text = "Otros valores"
 
 [node name="RotacionContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer" unique_id=38039996]
 layout_mode = 2
@@ -556,7 +596,7 @@ layout_mode = 2
 [node name="Label" type="Label" parent="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer/CantidadAdvertenciasContainer" unique_id=2042536962]
 layout_mode = 2
 size_flags_horizontal = 3
-text = "Límite de sobrepasos de umbrales: "
+text = "Límite de sobrepasos de rangos: "
 
 [node name="Warnings" type="SpinBox" parent="MarginContainer/VBoxContainer/MainContainer/ScrollContainer/VBoxContainer/CantidadAdvertenciasContainer" unique_id=1450063922]
 unique_name_in_owner = true

@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://dnhvsf2wip771" path="res://addons/tau-plot/plot/plot.gd" id="3_smx4n"]
 [ext_resource type="FontFile" uid="uid://8o3atitilpiu" path="res://Fonts/Lexend_deca_font/static/LexendDeca-Bold.ttf" id="4_85cx5"]
 [ext_resource type="FontFile" uid="uid://7pbfwphor6x7" path="res://Fonts/Lexend_deca_font/static/LexendDeca-Medium.ttf" id="4_jaeo3"]
+[ext_resource type="Script" uid="uid://di2qslwl8y5ji" path="res://Scripts/control_eje_y.gd" id="5_smx4n"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ngjtf"]
 shader = ExtResource("1_4ptfr")
@@ -138,6 +139,21 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_0mymv")
 text = "No hay datos guardados"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="Control2" type="Control" parent="MarginContainer" unique_id=1910438778]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="EjeY" type="Control" parent="MarginContainer/Control2" unique_id=848507200]
+anchors_preset = 0
+offset_left = -422.0
+offset_top = -293.0
+offset_right = -422.0
+offset_bottom = 293.0
+size_flags_horizontal = 0
+script = ExtResource("5_smx4n")
 
 [node name="Barra_controles" type="ColorRect" parent="." unique_id=1843138866]
 custom_minimum_size = Vector2(150, 35)

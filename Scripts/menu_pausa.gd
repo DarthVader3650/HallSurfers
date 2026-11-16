@@ -12,7 +12,7 @@ const back_sound = preload("res://Audio/SoundEffects/UI/Modern14.ogg")
 
 func _ready() -> void:
 	rango_brazo.text += str(Game.grado_de_flexion) + "°"
-	rango_codo.text += str(Game.velocidad_rotacion)
+	rango_codo.text += str(Game.velocidad_rotacion) + " (rad/s)"
 	hide()
 
 func _input(event: InputEvent) -> void:
