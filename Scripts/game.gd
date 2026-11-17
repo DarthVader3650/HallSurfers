@@ -128,7 +128,7 @@ class UserData:
 		for desafio in desafios:
 			if id_desafio == desafio.id:
 				desafio.progreso = clamp(desafio.progreso + progress, 0, max_value)
-				desafio.completado = progress >= max_value
+				desafio.completado = desafio.progreso >= max_value
 				encontrado = true
 				break
 				
@@ -136,7 +136,7 @@ class UserData:
 			var new_desafio: Desafio = Desafio.new()
 			new_desafio.id = id_desafio
 			new_desafio.progreso = clamp(progress, 0, max_value)
-			new_desafio.completado = progress >= max_value
+			new_desafio.completado = new_desafio.progreso >= max_value
 			desafios.append(new_desafio)
 			
 		for desafio in desafios:

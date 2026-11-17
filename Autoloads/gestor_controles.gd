@@ -3,6 +3,8 @@ extends Node
 var left_joy_con: int = -1
 var right_joy_con: int = -1
 
+var giroscopio_neutral_izq: Vector3
+var giroscopio_neutral_der: Vector3
 var gravity_left_joy_con := Vector3.DOWN
 var gravity_right_joy_con := Vector3.DOWN
 var angulo_neutro_izquierdo: float = 0.0
@@ -94,6 +96,8 @@ func calibrate_motion():
 	await get_tree().create_timer(2.0).timeout
 	Input.stop_joy_motion_sensors_calibration(left_joy_con)
 	Input.stop_joy_motion_sensors_calibration(right_joy_con)
+	giroscopio_neutral_der = Input.get_joy_gyroscope(right_joy_con)
+	giroscopio_neutral_izq = Input.get_joy_gyroscope(left_joy_con)
 
 func checkeo_y_calibracion() -> bool:
 	if 0 not in Input.get_connected_joypads() or 1 not in Input.get_connected_joypads():

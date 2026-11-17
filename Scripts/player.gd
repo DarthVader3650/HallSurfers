@@ -74,8 +74,8 @@ const esquivar_sound = preload("res://Audio/SoundEffects/Gameplay/swipe.wav")
 const sonido_choque = preload("res://Audio/SoundEffects/Gameplay/kick.wav")
 
 # VARIABLES DE TESTEO ROTACIÓN
-var angulo_horizontal_rad: float = 0.0
-var gyro_bias: Vector3 = Vector3.ZERO
+var angulo_horizontal_rad_izq: float = 0.0
+var angulo_horizontal_rad_der: float = 0.0
 
 func _ready() -> void:
 	rogue.play(&"Idle")
@@ -107,33 +107,40 @@ func _process(delta):
 	sensores_listos = true
 	cold_down_delta += delta
 	
+	# LADO IZQUIERDO
 	var gyro: Vector3 = Input.get_joy_gyroscope(left_joy_con)
 	var gravity_joy: Vector3 = Input.get_joy_gravity(left_joy_con)
 	var grados_left_joy_con = atan2(-gravity_joy.y, gravity_joy.x)
-	var grados_codo_left_joy_con = atan2(-gravity_joy.x, -gravity_joy.z)
+	#var grados_codo_left_joy_con = atan2(-gravity_joy.x, -gravity_joy.z)
 	#print(rad_to_deg(angle_difference(GestorControles.angulo_neutro_izquierdo_codo, grados_codo_left_joy_con)))
 	
-	# TESTEO DE ROTACIÓN
-	var gyro_raw: Vector3 = Input.get_joy_gyroscope(left_joy_con)
-	var gyro_2: Vector3 = gyro_raw - gyro_bias
-	var giro_horizontal: float = gyro_2.y
-	var movimiento_extension: float = Vector2(gyro_2.x, gyro_2.z).length()
-	if abs(giro_horizontal) > 0.08 and abs(giro_horizontal) > movimiento_extension * 0.8:
-		angulo_horizontal_rad += giro_horizontal * delta
-	var grados: float = rad_to_deg(angulo_horizontal_rad)
-	print("Grados horizontales: ", snapped(grados, 0.1))
-	
+	# LADO DERECHO
 	var gyro_1: Vector3 = Input.get_joy_gyroscope(right_joy_con)
 	var gravity_joy_1: Vector3 = Input.get_joy_gravity(right_joy_con)
 	var grados_right_joy_con = atan2(-gravity_joy_1.y, -gravity_joy_1.x)
-	var grados_codo_right_joy_con = atan2(-gravity_joy_1.x, -gravity_joy_1.z)
+	#var grados_codo_right_joy_con = atan2(-gravity_joy_1.x, -gravity_joy_1.z)
 	#print(rad_to_deg(angle_difference(GestorControles.angulo_neutro_derecho_codo, grados_codo_right_joy_con)))
 	
+	# INCLINACIÓN EXTENSIÓN/FLEXIÓN
 	var inclinacion_difference_left = rad_to_deg(angle_difference(GestorControles.angulo_neutro_izquierdo, grados_left_joy_con))
 	var inclinacion_difference_right = rad_to_deg(angle_difference(GestorControles.angulo_neutro_derecho, grados_right_joy_con))
 	
-	inclinacion_codo_difference_left = rad_to_deg(angle_difference(GestorControles.angulo_neutro_izquierdo_codo, grados_codo_left_joy_con))
-	inclinacion_codo_difference_right = rad_to_deg(angle_difference(GestorControles.angulo_neutro_derecho_codo, grados_codo_right_joy_con))
+	# ROTACIÓN INTERNA/EXTERNA IZQUIERDA
+	var giro_horizontal_izq: float = gyro.y
+	var movimiento_extension_izq: float = Vector2(gyro.x, gyro.z).length()
+	if abs(giro_horizontal_izq) > 0.08 and abs(giro_horizontal_izq) > movimiento_extension_izq * 0.8:
+		angulo_horizontal_rad_izq += giro_horizontal_izq * delta
+	var grados_izq: float = -rad_to_deg(angle_difference(GestorControles.giroscopio_neutral_izq.y, angulo_horizontal_rad_izq))
+	
+	# ROTACIÓN INTERNA/EXTERNA DERECHA
+	var giro_horizontal_der: float = gyro_1.y
+	var movimiento_extension_der: float = Vector2(gyro_1.x, gyro_1.z).length()
+	if abs(giro_horizontal_der) > 0.08 and abs(giro_horizontal_der) > movimiento_extension_der * 0.8:
+		angulo_horizontal_rad_der += giro_horizontal_der * delta
+	var grados_der: float = -rad_to_deg(angle_difference(GestorControles.giroscopio_neutral_der.y, angulo_horizontal_rad_der))
+	
+	inclinacion_codo_difference_left = grados_izq
+	inclinacion_codo_difference_right = grados_der
 	
 	tiempo_desde_giro_izq += delta
 	tiempo_desde_giro_der += delta
@@ -144,7 +151,7 @@ func _process(delta):
 	
 	var prom_velocidad_y = -(gyro_1.y + gyro.y)/2 # radianes por segundo
 	var prom_grado_joy_cons = (inclinacion_difference_left + inclinacion_difference_right)/2
-	var prom_grado_codo_joy_cons = (inclinacion_codo_difference_left + inclinacion_codo_difference_right)/2
+	#var prom_grado_codo_joy_cons = (inclinacion_codo_difference_left + inclinacion_codo_difference_right)/2
 	#print([abs(inclinacion_codo_difference_left), abs(inclinacion_codo_difference_right)])
 	
 	tiempo_transcurrido_para_obtencion += delta
