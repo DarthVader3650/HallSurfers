@@ -84,10 +84,10 @@ func generar_lista_colores() -> void:
 
 func _on_icono_seleccionado(nombre_archivo: String) -> void:
 	UiSound.reproducir(aceptar_sound)
-	print("Ícono elegido: ", nombre_archivo)
+	#print("Ícono elegido: ", nombre_archivo)
 	nombre_archivo_icono = nombre_archivo
 
 func _on_color_seleccionado(new_color: Color) -> void:
 	UiSound.reproducir(aceptar_sound)
-	print("Color elegido: ", new_color)
+	#print("Color elegido: ", new_color)
 	color_escogido = new_color

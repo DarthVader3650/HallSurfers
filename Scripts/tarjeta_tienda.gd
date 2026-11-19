@@ -44,13 +44,13 @@ func _on_pressed() -> void:
 	var dinero_user: int = user.monedas
 	var precio_limpio: int = precio.text.trim_prefix("$").to_int()
 	if id_elemento in user.skins_id:
-		print("Ya lo tienes")
+		sin_plata.emit("Ya compraste este elemento")
 	else:
 		if dinero_user >= precio_limpio:
 			Game.comprar("Skin", id_elemento, precio_limpio, user)
 			setup_precio()
-			print("Se compró")
+			#print("Se compró")
 		else:
 			sin_plata.emit("No tienes el dinero suficiente")
-			print("No hay plata :(")
+			#print("No hay plata :(")
 	

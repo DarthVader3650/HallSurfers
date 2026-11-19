@@ -120,6 +120,7 @@ func _on_boton_partida_seleccionado(datos_partida: Game.SesionData) -> void:
 	Game.arreglo_rotaciones_partida.assign(datos_partida.rotaciones_brazo)
 	Game.arreglo_grados_rotaciones_partida_left.assign(datos_partida.rotaciones_grado_izq)
 	Game.arreglo_grados_rotaciones_partida_right.assign(datos_partida.rotaciones_grado_der)
+	Game.nivel_escogido = datos_partida.nivel
 	get_tree().change_scene_to_file("res://UI/graficos_por_fecha.tscn")
 
 func primer_boton_de(grid: GridContainer) -> Control:
