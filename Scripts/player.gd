@@ -125,6 +125,9 @@ func _process(delta):
 	var inclinacion_difference_left = rad_to_deg(angle_difference(GestorControles.angulo_neutro_izquierdo, grados_left_joy_con))
 	var inclinacion_difference_right = rad_to_deg(angle_difference(GestorControles.angulo_neutro_derecho, grados_right_joy_con))
 	
+	# ---------------------------------------------------------------------------------------------------------------------------------
+	# SECCIÓN DE MEDICIÓN DE ROTACIONES CON GRADOS NO UTILIZADA (DEBE CORREGIRSE)
+	# SI SE DESEA VER LOS GRADOS DE ROTACIÓN EN LOS HUD DEJARLOS VISIBLES
 	# ROTACIÓN INTERNA/EXTERNA IZQUIERDA
 	var giro_horizontal_izq: float = gyro.y
 	var movimiento_extension_izq: float = Vector2(gyro.x, gyro.z).length()
@@ -142,6 +145,8 @@ func _process(delta):
 	inclinacion_codo_difference_left = grados_izq
 	inclinacion_codo_difference_right = grados_der
 	
+	# ---------------------------------------------------------------------------------------------------------------------------------
+	
 	tiempo_desde_giro_izq += delta
 	tiempo_desde_giro_der += delta
 	if abs(gyro.y) > umbral_giro_individual:
@@ -152,7 +157,6 @@ func _process(delta):
 	var prom_velocidad_y = -(gyro_1.y + gyro.y)/2 # radianes por segundo
 	var prom_grado_joy_cons = (inclinacion_difference_left + inclinacion_difference_right)/2
 	#var prom_grado_codo_joy_cons = (inclinacion_codo_difference_left + inclinacion_codo_difference_right)/2
-	#print([abs(inclinacion_codo_difference_left), abs(inclinacion_codo_difference_right)])
 	
 	tiempo_transcurrido_para_obtencion += delta
 	if tiempo_transcurrido_para_obtencion > intervalo_obtencion_grado:
@@ -176,41 +180,6 @@ func _process(delta):
 	elif prom_grado_joy_cons < Game.grados_zona_reposo and salto:
 		salto = false
 		se_advirtio = false
-	
-	#if (
-		#abs(inclinacion_codo_difference_left) >= Game.grado_de_rotacion
-		#and abs(inclinacion_codo_difference_right) >= Game.grado_de_rotacion 
-		#and not gesto_esquivar
-	#):
-		#gesto_esquivar = true
-		#carril_jugador += signi(prom_grado_codo_joy_cons)
-		#esquives += 1
-		#UiSound.reproducir(esquivar_sound)
-		#if signi(prom_grado_codo_joy_cons) == 1 and not esquivando:
-			#esquivando = true
-			#en_salto = false
-			#rogue.play(&"Esquivar_der")
-		#elif signi(prom_grado_codo_joy_cons) == -1 and not esquivando:
-			#esquivando = true
-			#en_salto = false
-			#rogue.play(&"Esquivar_izq")
-	#if (
-		#Game.grado_de_rotacion + Game.flexibilidad_en_grados < abs(inclinacion_codo_difference_left) 
-		#and Game.grado_de_rotacion + Game.flexibilidad_en_grados < abs(inclinacion_codo_difference_right)
-		#and not se_advirtio_codo
-	#):
-		#advertencias_codo += 1
-		#se_advirtio_codo = true
-		#print("Cantidad de advertencias codo: ", advertencias_codo)
-		#if advertencias_codo == Game.cantidad_de_advertencias:
-			#GlobalSignal.warning_codo.emit()
-			#advertencias_codo = 0
-	#if (
-		#abs(inclinacion_codo_difference_left) < Game.grados_zona_reposo_codo
-		#and abs(inclinacion_codo_difference_right) < Game.grados_zona_reposo_codo
-	#):
-		#se_advirtio_codo = false
-		#gesto_esquivar = false
 
 	# SECCIÓN ESQUIVAR
 	if cold_down_delta > cold_down_time:
@@ -226,9 +195,9 @@ func _process(delta):
 		if abs(prom_velocidad_y) < Game.velocidad_rotacion:
 			se_advirtio_codo = false
 		if abs(prom_velocidad_y) > Game.velocidad_rotacion:
-			if ambos_codos_se_movieron and not gesto_esquivar:
+			if ambos_codos_se_movieron:
 				cold_down_delta = 0
-				gesto_esquivar = true
+				#gesto_esquivar = true # forma parte de la medición de los grados de las rotaciones.
 				carril_jugador += sign(prom_velocidad_y)
 				esquives += 1
 				UiSound.reproducir(esquivar_sound)
@@ -243,11 +212,16 @@ func _process(delta):
 				# evita que el mismo gesto se cuente dos veces seguidas
 				tiempo_desde_giro_izq = 999.0
 				tiempo_desde_giro_der = 999.0
-	if (
-		abs(inclinacion_codo_difference_left) < Game.grados_zona_reposo_codo
-		and abs(inclinacion_codo_difference_right) < Game.grados_zona_reposo_codo
-	):
-		gesto_esquivar = false
+	
+	# ----------------------------------------------------------------------------------------------------------------------
+	# ESTA SECCIÓN CORRESPONDE A LA VERIFICACIÓN DE QUE EL MOVIMIENTO DE ROTACIÓN INTERNA/EXTERNA VUELVE A LA POSICIÓN INICIAL
+	# TAMBIÉN NO SE ESTÁ UTILIZANDO
+	#if (
+		#abs(inclinacion_codo_difference_left) < Game.grados_zona_reposo_codo
+		#and abs(inclinacion_codo_difference_right) < Game.grados_zona_reposo_codo
+	#):
+		#gesto_esquivar = false
+	# ----------------------------------------------------------------------------------------------------------------------
 	
 	tiempo_transcurrido_para_obtencion_rotacion += delta
 	if tiempo_transcurrido_para_obtencion_rotacion > intervalo_obtencion_rotacion:
@@ -331,7 +305,7 @@ func limpiar_bloques_pasados() -> void:
 func actualizar_posicion() -> void:
 	se_actualizo_posicion = true
 	salto_solicitado = false
-	gesto_esquivar = false
+	gesto_esquivar = false # forma parte de la medición de los grados de las rotaciones.
 
 func limpiar_bloques_hasta_checkpoint() -> void:
 	if not grid_map:
