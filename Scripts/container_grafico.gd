@@ -221,7 +221,7 @@ func _on_siguiente_pressed() -> void:
 		atras.grab_focus()
 		if not grados_generado:
 			await get_tree().process_frame
-			grafico_linea_con_puntos(estadisticas_grados, "Estadísticas Grados (extensión/flexión)", TauLineConfig.InterpolationMode.SMOOTH_MONOTONE, arreglo_grados, 45.0, "Grados")
+			grafico_linea_con_puntos(estadisticas_grados, "Estadísticas Grados (extensión/flexión)", TauLineConfig.InterpolationMode.SMOOTH_MONOTONE, arreglo_grados, Game.grado_de_flexion, "Grados")
 			grados_generado = true
 	if grafico_actual == 2:
 		estadisticas_grados.visible = false
@@ -229,7 +229,7 @@ func _on_siguiente_pressed() -> void:
 		atras.grab_focus()
 		if not rotaciones_generado:
 			await get_tree().process_frame
-			grafico_linea_con_puntos(estadisticas_rotaciones, "Estadísticas Rotaciones (interna/externa)", TauLineConfig.InterpolationMode.SMOOTH_MONOTONE, arreglo_rotaciones, 2.0, "Velocidad angular")
+			grafico_linea_con_puntos(estadisticas_rotaciones, "Estadísticas Rotaciones (interna/externa)", TauLineConfig.InterpolationMode.SMOOTH_MONOTONE, arreglo_rotaciones, Game.velocidad_rotacion, "Velocidad angular")
 			rotaciones_generado = true
 	if grafico_actual == 3:
 		estadisticas_rotaciones.visible = false
