@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://4mi6rpku2u3"
-path="res://.godot/imported/hall_surfers_tienda.png-895b57ae9e090b0e8c6cad6b6de00b0a.ctex"
+uid="uid://s41eklht166d"
+path="res://.godot/imported/hall_surfers_nueva_tienda.png-1c36f0b227baef84cffcc5adec158b83.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Iconos/tutorial_juego/hall_surfers_tienda.png"
-dest_files=["res://.godot/imported/hall_surfers_tienda.png-895b57ae9e090b0e8c6cad6b6de00b0a.ctex"]
+source_file="res://Iconos/tutorial_juego/hall_surfers_nueva_tienda.png"
+dest_files=["res://.godot/imported/hall_surfers_nueva_tienda.png-1c36f0b227baef84cffcc5adec158b83.ctex"]
 
 [params]
 

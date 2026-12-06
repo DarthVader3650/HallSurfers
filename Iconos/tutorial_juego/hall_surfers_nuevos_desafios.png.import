@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://6wivhpy4r5dv"
-path="res://.godot/imported/hall_surfers_configuracion.png-ae8b34ad0089381f1b87a380bc845c3d.ctex"
+uid="uid://l5xqfqiotvh6"
+path="res://.godot/imported/hall_surfers_nuevos_desafios.png-52a019a43e47a3bcf34c1b54ea949684.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Iconos/tutorial_juego/hall_surfers_configuracion.png"
-dest_files=["res://.godot/imported/hall_surfers_configuracion.png-ae8b34ad0089381f1b87a380bc845c3d.ctex"]
+source_file="res://Iconos/tutorial_juego/hall_surfers_nuevos_desafios.png"
+dest_files=["res://.godot/imported/hall_surfers_nuevos_desafios.png-52a019a43e47a3bcf34c1b54ea949684.ctex"]
 
 [params]
 

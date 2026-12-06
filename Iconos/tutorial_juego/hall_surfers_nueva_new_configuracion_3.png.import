@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://csispflovxs6j"
-path="res://.godot/imported/hall_surfers_grafico_grado_rotacion.png-9c34beab58d856d965c71a331b445e78.ctex"
+uid="uid://d25ksyo547ix"
+path="res://.godot/imported/hall_surfers_nueva_new_configuracion_3.png-8795433816f4d57e04dbe6e556b3cae1.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Iconos/tutorial_juego/hall_surfers_grafico_grado_rotacion.png"
-dest_files=["res://.godot/imported/hall_surfers_grafico_grado_rotacion.png-9c34beab58d856d965c71a331b445e78.ctex"]
+source_file="res://Iconos/tutorial_juego/hall_surfers_nueva_new_configuracion_3.png"
+dest_files=["res://.godot/imported/hall_surfers_nueva_new_configuracion_3.png-8795433816f4d57e04dbe6e556b3cae1.ctex"]
 
 [params]
 
