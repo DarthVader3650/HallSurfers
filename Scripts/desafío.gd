@@ -14,6 +14,8 @@ extends Button
 
 var user: Game.UserData = Game.get_current_user()
 
+## Rellena la tarjeta con la definición del desafío (`DesafioData`) y cruza su ID
+## con el historial del usuario para mostrar su progreso actual, medalla y estado de completado.
 func setup_desafios(datos_desafios: DesafioData) -> void:
 	var esta_completado: bool = false
 	var progreso_desafio: int = 0
@@ -39,6 +41,7 @@ func setup_desafios(datos_desafios: DesafioData) -> void:
 			ícono.texture = bronce
 	check.visible = esta_completado
 
+## Oculta la barra de progreso por defecto y asigna el foco inicial si es la primera tarjeta.
 func _ready() -> void:
 	barra_progreso.hide()
 	if get_index() == 0:

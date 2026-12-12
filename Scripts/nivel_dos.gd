@@ -33,6 +33,8 @@ var fin_del_nivel: bool = false
 const perder_sound = preload("res://Audio/SoundEffects/Gameplay/steel_drums_defeated.wav")
 const ganar_sound = preload("res://Audio/SoundEffects/Gameplay/steel_drums_level_complete.wav")
 
+## Reinicia los contadores globales de partida, conecta las señales de checkpoints
+## y fin de nivel, espera la cuenta regresiva y genera los obstáculos y monedas iniciales.
 func _ready() -> void:
 	MenuMusic.reproducir(preload("res://Audio/Music/Sketchbook 2024-12-26.ogg"))
 	Game.cantidad_de_choques = 0
@@ -51,6 +53,9 @@ func _ready() -> void:
 	final_suelo = 3 * suelo.position.z
 	spawn_monedas()
 
+## Supervisa el avance del jugador en el eje Z para instanciar continuamente tramos de pista,
+## obstáculos y monedas, e intercala las secciones prediseñadas del Nivel 2 al alcanzar
+## los hitos de distancia (-210 m y -640 m).
 func _physics_process(delta: float) -> void:
 	if not fin_del_nivel:
 		if player.position.z <= posicion_spawn:
@@ -63,16 +68,20 @@ func _physics_process(delta: float) -> void:
 			spawn_seccion(seccion_final_nivel_dos)
 			fin_del_nivel = true
 
+## Reproduce el sonido de victoria, detiene la lógica del nivel y abre la pantalla de cierre exitosa.
 func recibir_nivel_completado() -> void:
 	UiSound.reproducir(ganar_sound)
 	set_physics_process(false)
 	endgame_niveles.finalizar_partida(false)
-	
+
+## Reproduce el sonido de derrota, detiene la lógica del nivel y abre la pantalla de cierre fallida.
 func recibir_nivel_fallido() -> void:
 	UiSound.reproducir(perder_sound)
 	set_physics_process(false)
 	endgame_niveles.finalizar_partida(true)
 
+## Instancia una sección prediseñada del nivel y desplaza hacia adelante todos los cursores
+## de generación procedural (suelo, obstáculos y monedas) para evitar superposiciones.
 func spawn_seccion(seccion: PackedScene) -> void:
 	var seccion_uno = seccion.instantiate()
 	seccion_uno.position.z = posicion_spawn - 40
@@ -84,14 +93,16 @@ func spawn_seccion(seccion: PackedScene) -> void:
 	posicion_obstaculo_inicial -= 540
 	posicion_obstaculo_final -= 540
 	cantidad_secciones += 1
-	
+
+## Instancia un nuevo segmento de suelo al final de la pista y actualiza los umbrales de avance.
 func spawn_suelo() -> void:
 	var nuevo_suelo = suelos.instantiate()
 	nuevo_suelo.position.z = final_suelo
 	add_child(nuevo_suelo)
 	final_suelo -= spawn_distance
 	posicion_spawn -= spawn_distance
-	
+
+## Coloca aleatoriamente la cantidad configurada de obstáculos en el GridMap dentro del tramo activo.
 func spawn_obstaculos() -> void:
 	for i in Game.cantidad_obstaculos:
 		var cell := Vector3i(Game.carriles_juego.pick_random(), 0, randi_range(posicion_obstaculo_inicial, posicion_obstaculo_final))
@@ -99,6 +110,8 @@ func spawn_obstaculos() -> void:
 	posicion_obstaculo_inicial = posicion_obstaculo_final
 	posicion_obstaculo_final += -70
 
+## Genera monedas individuales o en hileras de tres dentro del tramo activo, verificando
+## mediante un diccionario de celdas ocupadas que no se superpongan con obstáculos ni otras monedas.
 func spawn_monedas() -> void:
 	var fila_o_no: Array[String] = ["si", "no"]
 	var celdas_ocupadas: Dictionary = {}
@@ -135,8 +148,10 @@ func spawn_monedas() -> void:
 	posicion_monedas_inicial = posicion_monedas_final
 	posicion_monedas_final += -70
 
+## Guarda la posición actual del jugador como el nuevo punto de control activo.
 func actualizar_posicion_reinicio() -> void:
 	Game.posicion_checkpoint = player.position
 
+## Reactiva el ciclo `_physics_process` del nivel tras reaparecer en un checkpoint.
 func activar_fisicas() -> void:
 	set_physics_process(true)

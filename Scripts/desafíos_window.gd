@@ -19,23 +19,28 @@ var oro_user: int = 0
 var plata_user: int = 0
 var bronce_user: int = 0
 
+## Instancia las tarjetas de logros, calcula los totales desbloqueados por categoría
+## y actualiza la barra global de progreso de trofeos.
 func _ready() -> void:
 	generar_lista_ui()
 	contar_desafios_usuario(desafios_data, user)
 	contar_trofeos(desafios_data)
 	progreso_trofeos.value = user.desafios.filter(func (desafio: Game.Desafio) -> bool: return desafio.completado).size()
 	
+## Regresa al menú principal al presionar la acción "volver".
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("volver"):
 		UiSound.reproducir(back_sound)
 		get_tree().change_scene_to_file("res://UI/new_menu.tscn")
 
+## Instancia en la grilla una tarjeta por cada recurso presente en `desafios_data`.
 func generar_lista_ui() -> void:
 	for datos in desafios_data:
 		var nueva_tarjeta = tarjeta_scene.instantiate()
 		desafios_container.add_child(nueva_tarjeta)
 		nueva_tarjeta.setup_desafios(datos)
 
+## Recorre los desafíos completados del usuario y suma cuántos pertenecen a cada categoría.
 func contar_desafios_usuario(lista: Array[DesafioData], actual_user: Game.UserData) -> void:
 	for desafio_user in actual_user.desafios:
 		for d in lista:
@@ -50,6 +55,8 @@ func contar_desafios_usuario(lista: Array[DesafioData], actual_user: Game.UserDa
 					3:
 						bronce_user += 1
 
+## Contabiliza el total de desafíos existentes por categoría y actualiza las etiquetas
+## laterales con la proporción "obtenidos/totales" y el máximo de la barra de progreso.
 func contar_trofeos(lista: Array[DesafioData]) -> void:
 	var contador_diamond: int = 0
 	var contador_oro: int = 0

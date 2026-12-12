@@ -24,6 +24,9 @@ var posicion_monedas_final: int = -70
 const perder_sound = preload("res://Audio/SoundEffects/Gameplay/steel_drums_defeated.wav")
 const ganar_sound = preload("res://Audio/SoundEffects/Gameplay/steel_drums_level_complete.wav")
 
+## Configura la música de partida, reinicia los registros globales, ajusta la duración
+## del temporizador según `Game.tiempo_sesion`, espera la cuenta regresiva e inicializa
+## los primeros obstáculos y monedas del pasillo infinito.
 func _ready() -> void:
 	MenuMusic.reproducir(preload("res://Audio/Music/Week 21 - Freefall WHAT A VIEW.ogg"))
 	Game.cantidad_de_choques = 0
@@ -40,17 +43,21 @@ func _ready() -> void:
 	final_suelo = 3 * suelo.position.z
 	spawn_monedas()
 
+## Genera dinámicamente nuevos tramos de suelo, obstáculos y monedas a medida que
+## el jugador avanza a lo largo del eje -Z.
 func _physics_process(delta: float) -> void:
 	if player.position.z <= posicion_spawn:
 		spawn_suelo()
 		spawn_obstaculos()
 		spawn_monedas()
-	
+
+## Reproduce el sonido de derrota, detiene el bucle de física y despliega la pantalla de fin de juego.
 func recibir_nivel_fallido() -> void:
 	UiSound.reproducir(perder_sound)
 	set_physics_process(false)
 	endgame.finalizar_partida(true)
 
+## Instancia un nuevo segmento de pista al final del recorrido y actualiza los umbrales de generación.
 func spawn_suelo() -> void:
 	var nuevo_suelo = suelos.instantiate()
 	nuevo_suelo.position.z = final_suelo
@@ -58,7 +65,9 @@ func spawn_suelo() -> void:
 	final_suelo -= spawn_distance
 	posicion_spawn -= spawn_distance
 	#print("Hola mundo")
-	
+
+## Coloca aleatoriamente en el GridMap la cantidad configurada de obstáculos (tipos 3 o 4)
+## dentro del tramo actual y avanza los límites Z para el siguiente bloque.
 func spawn_obstaculos() -> void:
 	var obstaculos_a_elegir := [3,4]
 	for i in Game.cantidad_obstaculos:
@@ -67,6 +76,8 @@ func spawn_obstaculos() -> void:
 	posicion_obstaculo_inicial = posicion_obstaculo_final
 	posicion_obstaculo_final += -70
 
+## Genera monedas individuales o en hileras de tres dentro del tramo activo, verificando
+## mediante un diccionario de celdas ocupadas que no coincidan con obstáculos u otras monedas.
 func spawn_monedas() -> void:
 	var fila_o_no: Array[String] = ["si", "no"]
 	var celdas_ocupadas: Dictionary = {}

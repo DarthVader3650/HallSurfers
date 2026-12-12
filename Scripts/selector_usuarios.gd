@@ -14,11 +14,14 @@ var tarjetas_hijas: Array[Node]
 const aceptar_sound = preload("res://Audio/SoundEffects/UI/Modern15.ogg")
 const back_sound = preload("res://Audio/SoundEffects/UI/Modern14.ogg")
 
+## Instancia las tarjetas de perfiles existentes y guarda la lista de nodos filtrables en caché.
 func _ready() -> void:
 	mostrar_usuarios_disponibles()
 	tarjetas_hijas = tarjetas_big_container.get_children()
 	tarjetas_hijas.pop_back()
 
+## Crea una tarjeta visual por cada perfil en `game_users`, manteniendo el botón de
+## creación de nuevo perfil al final de la grilla.
 func mostrar_usuarios_disponibles() -> void:
 	for user in game_users:
 		var nueva_tarjeta = tarjetas_usuario.instantiate()
@@ -26,16 +29,20 @@ func mostrar_usuarios_disponibles() -> void:
 		nueva_tarjeta.setup_elementos(user)
 		tarjetas_big_container.move_child(nuevo_perfil_2, -1)
 	scroll_container.get_v_scroll_bar().value = 0
-	
+
+## Regresa a la pantalla de configuración clínica al presionar "volver".
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("volver"):
 		UiSound.reproducir(back_sound)
 		get_tree().change_scene_to_file("res://UI/configuracion.tscn")
 
+## Navega al formulario de creación de un nuevo perfil de usuario.
 func _on_nuevo_perfil_pressed() -> void:
 	UiSound.reproducir(aceptar_sound)
 	get_tree().change_scene_to_file("res://UI/creador_perfil.tscn")
 
+## Filtra en tiempo real la visibilidad de las tarjetas de usuario según el texto
+## escrito en el buscador (sin distinguir mayúsculas o minúsculas).
 func _on_line_edit_text_changed(new_text: String) -> void:
 	if not tarjetas_hijas.is_empty():
 		if new_text == "":

@@ -23,6 +23,8 @@ var checkpoints_mostrados: Array[int] = []
 const warning_sound = preload("res://Audio/SoundEffects/Gameplay/sci_fi_error.wav")
 const checkpoint_sound = preload("res://Audio/SoundEffects/Gameplay/match_synth_2.wav")
 
+## Conecta las señales globales del nivel (advertencias, checkpoints, choques y reinicio de HUD)
+## y espera 3.9 segundos antes de iniciar la actualización de métricas.
 func _ready() -> void:
 	actualizar_valores = false
 	valor_a_restar = 0
@@ -34,6 +36,8 @@ func _ready() -> void:
 	await get_tree().create_timer(3.9).timeout
 	game_start = true
 
+## Actualiza en cada fotograma de física el puntaje (aplicando penalización por checkpoint
+## si corresponde), monedas, distancia recorrida, cronómetro y barras angulares de ambos Joy-Con.
 func _physics_process(delta: float) -> void:
 	if game_start:
 		if actualizar_valores:
@@ -48,6 +52,8 @@ func _physics_process(delta: float) -> void:
 		left_slider.value = player.inclinacion_codo_difference_left
 		right_slider.value = player.inclinacion_codo_difference_right
 
+## Reproduce una alerta sonora, activa vibración háptica en ambos Joy-Con y anima
+## el ícono de advertencia postural durante 5.5 segundos.
 func mostrar_advertencia(imagen: TextureRect) -> void:
 	UiSound.reproducir(warning_sound, "Warnings")
 	Input.start_joy_vibration(0, 0.4, 0.4, 1.0)
@@ -66,10 +72,12 @@ func mostrar_advertencia(imagen: TextureRect) -> void:
 			.set_ease(Tween.EASE_OUT)\
 			.set_trans(Tween.TRANS_QUINT)
 
+## Activa el descuento de puntuación y calcula los puntos a restar tras retroceder a un checkpoint.
 func actualizar_valores_hud(posicion_player_z: float) -> void:
 	actualizar_valores = true
 	valor_a_restar = clamp(valor_a_restar, (-int(Game.posicion_checkpoint.z))*10, (-int(player.position.z))*10 - (-int(Game.posicion_checkpoint.z))*10)
 
+## Verifica si el checkpoint alcanzado es nuevo en esta partida y dispara la animación de bandera.
 func mostrar_checkpoints() -> void:
 	await get_tree().process_frame
 	var z_actual: int = int(Game.posicion_checkpoint.z)
@@ -81,6 +89,7 @@ func mostrar_checkpoints() -> void:
 	mostrar_flag()
 	#print("Lista de checkpoints tras mostrar la flag: ", checkpoints_mostrados)
 
+## Reproduce el sonido de checkpoint y anima la bandera indicadora en pantalla durante 5.5 segundos.
 func mostrar_flag() -> void:
 	UiSound.reproducir(checkpoint_sound, "Warnings")
 	var tween = create_tween()
@@ -97,6 +106,7 @@ func mostrar_flag() -> void:
 			.set_ease(Tween.EASE_OUT)\
 			.set_trans(Tween.TRANS_QUINT)
 
+## Actualiza el contador de choques en el HUD y ejecuta un parpadeo de opacidad.
 func efecto_contador() -> void:
 	contador_choques.text = str(Game.cantidad_de_choques)
 	var tween = create_tween()

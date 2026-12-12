@@ -25,17 +25,21 @@ var perdio_jugador: bool
 var actualizar_puntuacion: bool
 var valor_a_restar: int
 
+## Reinicia las variables de ajuste por checkpoint y oculta la interfaz al iniciar.
 func _ready() -> void:
 	actualizar_puntuacion = false
 	valor_a_restar = 0
 	hide()
 
+## Calcula la suma total de los elementos numéricos contenidos en un arreglo.
 func sumar_arreglo(arreglo: Array) -> float:
 	var total = 0.0
 	for elemento in arreglo:
 		total += elemento
 	return total
 
+## Configura el título de cierre según victoria o derrota, bloquea el menú de pausa
+## y muestra el resumen de fin de nivel.
 func finalizar_partida(es_derrota: bool = false) -> void:
 	perdio_jugador = es_derrota
 	if es_derrota:
@@ -45,6 +49,9 @@ func finalizar_partida(es_derrota: bool = false) -> void:
 	pause_menu.set_process_input(false)
 	toggle_pause()
 
+## Procesa el puntaje (aplicando descuentos por checkpoint si corresponde), actualiza logros
+## y niveles completados, guarda las telemetrías de la sesión, habilita o deshabilita
+## el botón de checkpoint según los choques restantes y pausa la escena.
 func toggle_pause() -> void:
 	var user: Game.UserData = Game.get_current_user()
 	var puntuacion_obtenida: int
@@ -126,6 +133,7 @@ func toggle_pause() -> void:
 	await tween.finished
 	#print("Reintentos hasta pasar el nivel: " + str(Game.reintentos_jugador))
 
+## Incrementa el contador de reintentos y recarga el nivel actual desde el principio.
 func _on_reiniciar_nivel_pressed() -> void:
 	UiSound.reproducir(aceptar_sound)
 	Game.reintentos_jugador += 1
@@ -133,18 +141,22 @@ func _on_reiniciar_nivel_pressed() -> void:
 	get_tree().paused = false
 	get_tree().reload_current_scene()
 	
+## Reanuda el juego y vuelve a la pantalla de selección de modo/nivel.
 func _on_volver_nivel_pressed() -> void:
 	UiSound.reproducir(aceptar_sound)
 	pause_menu.set_process_input(true)
 	get_tree().paused = false
 	get_tree().change_scene_to_file("res://UI/selector_jugabilidad.tscn")
 
+## Reanuda el juego y navega hacia la vista de gráficos estadísticos de la sesión.
 func _on_estadísticas_pressed() -> void:
 	UiSound.reproducir(aceptar_sound)
 	pause_menu.set_process_input(true)
 	get_tree().paused = false
 	get_tree().change_scene_to_file("res://UI/graficos_estadisticas.tscn")
 
+## Reposiciona suavemente al jugador en el último checkpoint guardado, reinicia las monedas
+## del tramo, emite señales para restaurar obstáculos y HUD, y reanuda la partida.
 func _on_volver_checkpoint_pressed() -> void:
 	UiSound.reproducir(aceptar_sound)
 	#print("Puntuación en ese punto: ", (-int(player.position.z))*10)

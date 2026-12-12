@@ -26,6 +26,8 @@ const ICON = preload("uid://bh1byf0odu58h")
 const aceptar_sound = preload("res://Audio/SoundEffects/UI/Modern15.ogg")
 const back_sound = preload("res://Audio/SoundEffects/UI/Modern14.ogg")
 
+## Carga la música de fondo, despliega el avatar, fecha actual, récords y barras de progreso
+## (niveles, desafíos, skins y banners desbloqueados) del usuario activo.
 func _ready() -> void:
 	MenuMusic.reproducir(preload("res://Audio/Music/Sketchbook 2025-11-26.ogg"))
 	var fecha_actual = Time.get_date_dict_from_system()
@@ -53,15 +55,18 @@ func _ready() -> void:
 	niveles_bar.value = user.niveles_completados.size()
 	config_button.grab_focus()
 
+## Regresa al menú principal de usuario al presionar la acción "volver".
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("volver"):
 		UiSound.reproducir(back_sound)
 		get_tree().change_scene_to_file("res://UI/new_menu.tscn")
 
+## Abre la pantalla de edición de nombre e ícono de perfil.
 func _on_config_button_pressed() -> void:
 	UiSound.reproducir(aceptar_sound)
 	get_tree().change_scene_to_file("res://UI/cambiar_icono.tscn")
 
+## Abre el historial de sesiones realizadas y gráficos biométricos del usuario.
 func _on_sesiones_totales_pressed() -> void:
 	UiSound.reproducir(aceptar_sound)
 	get_tree().change_scene_to_file("res://UI/sesiones_realizadas.tscn")

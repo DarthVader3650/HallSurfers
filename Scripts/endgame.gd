@@ -25,10 +25,13 @@ const aceptar_sound = preload("res://Audio/SoundEffects/UI/Modern15.ogg")
 const perder_sound = preload("res://Audio/SoundEffects/Gameplay/steel_drums_defeated.wav")
 const ganar_sound = preload("res://Audio/SoundEffects/Gameplay/steel_drums_level_complete.wav")
 
+## Oculta la pantalla de fin de partida y conecta el fin del temporizador con la victoria por tiempo.
 func _ready() -> void:
 	hide()
 	timer.timeout.connect(finalizar_partida.bind(false))
 
+## Define el encabezado y sonido según victoria o derrota, desactiva el menú de pausa
+## y dispara el procesamiento y despliegue de resultados.
 func finalizar_partida(es_derrota: bool = false) -> void:
 	perdio_jugador = es_derrota
 	if es_derrota:
@@ -39,6 +42,9 @@ func finalizar_partida(es_derrota: bool = false) -> void:
 	pause_menu.set_process_input(false)
 	toggle_pause()
 
+## Calcula la puntuación, actualiza monedas y progreso de desafíos del usuario,
+## exporta las métricas biométricas de la sesión a disco, pausa el árbol de escenas
+## y anima la aparición de los controles de fin de juego.
 func toggle_pause() -> void:
 	var user: Game.UserData = Game.get_current_user()
 	var puntuacion_obtenida: int = player.monedas_recolectadas*10 + (-int(player.position.z))*10
@@ -92,6 +98,7 @@ func toggle_pause() -> void:
 	if pausar:
 		reiniciar.grab_focus()
 
+## Incrementa el contador de reintentos, reanuda el juego y recarga la escena del pasillo infinito.
 func _on_reiniciar_pressed() -> void:
 	UiSound.reproducir(aceptar_sound)
 	Game.reintentos_jugador += 1
@@ -99,12 +106,14 @@ func _on_reiniciar_pressed() -> void:
 	get_tree().paused = false
 	get_tree().change_scene_to_file("res://Scenes/world.tscn")
 
+## Reanuda el árbol de escenas y vuelve al menú principal.
 func _on_volver_pressed() -> void:
 	UiSound.reproducir(aceptar_sound)
 	pause_menu.set_process_input(true)
 	get_tree().paused = false
 	get_tree().change_scene_to_file("res://UI/new_menu.tscn")
 
+## Reanuda el árbol de escenas y abre la vista de gráficos con los resultados de la sesión recién jugada.
 func _on_estadísticas_pressed() -> void:
 	UiSound.reproducir(aceptar_sound)
 	pause_menu.set_process_input(true)

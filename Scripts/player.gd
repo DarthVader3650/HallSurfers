@@ -77,6 +77,7 @@ const sonido_choque = preload("res://Audio/SoundEffects/Gameplay/kick.wav")
 var angulo_horizontal_rad_izq: float = 0.0
 var angulo_horizontal_rad_der: float = 0.0
 
+## Inicializa el estado del personaje, contadores biométricos y suscripciones a señales globales.
 func _ready() -> void:
 	rogue.play(&"Idle")
 	advertencias_brazo = 0
@@ -92,6 +93,9 @@ func _ready() -> void:
 	GlobalSignal.reiniciar_en_checkpoint.connect(actualizar_posicion)
 	GlobalSignal.llego_a_checkpoint.connect(limpiar_bloques_hasta_checkpoint)
 
+## Lee en tiempo real el giroscopio y vector de gravedad de ambos Joy-Con, calcula
+## los ángulos de flexo-extensión y velocidad de rotación bilateral, evalúa los umbrales
+## terapéuticos para disparar saltos, esquivas o advertencias posturales y registra muestras.
 func _process(delta):
 	sensores_listos = false
 	
@@ -173,7 +177,7 @@ func _process(delta):
 	elif Game.grado_de_flexion + Game.flexibilidad_en_grados < prom_grado_joy_cons and not se_advirtio:
 		advertencias_brazo += 1
 		se_advirtio = true
-		print("Cantidad de advertencias brazo: ", advertencias_brazo)
+		#print("Cantidad de advertencias brazo: ", advertencias_brazo)
 		if advertencias_brazo == Game.cantidad_de_advertencias:
 			GlobalSignal.warning_brazo.emit()
 			advertencias_brazo = 0
@@ -188,7 +192,7 @@ func _process(delta):
 		if Game.velocidad_rotacion + 2 < abs(prom_velocidad_y) and not se_advirtio_codo:
 			advertencias_codo += 1
 			se_advirtio_codo = true
-			print("Cantidad de advertencias codo: ", advertencias_codo)
+			#print("Cantidad de advertencias codo: ", advertencias_codo)
 			if advertencias_codo == Game.cantidad_de_advertencias:
 				GlobalSignal.warning_codo.emit()
 				advertencias_codo = 0
@@ -233,6 +237,8 @@ func _process(delta):
 		rotaciones_totales_obtenidas_derecha.append(snapped(rotacion_derecha_obtenida, 0.01))
 		tiempo_transcurrido_para_obtencion_rotacion = 0
 
+## Aplica gravedad, ejecuta saltos, desplaza al personaje hacia adelante (-Z) y lateralmente
+## hacia el carril activo, verifica si quedó atascado y actualiza su estado de animación.
 func _physics_process(delta):
 	if not puede_moverse or not sensores_listos:
 		return
@@ -273,6 +279,8 @@ func _physics_process(delta):
 	
 	update_animaciones()
 
+## Selecciona y reproduce la animación adecuada del modelo 3D según si está esquivando,
+## en el aire (salto o caída), detenido o corriendo.
 func update_animaciones() -> void:
 	if is_on_floor():
 		en_salto = false
@@ -288,6 +296,7 @@ func update_animaciones() -> void:
 	else:
 		rogue.play(&"Running")
 
+## Elimina del GridMap las celdas de obstáculos que ya quedaron 2 unidades detrás del jugador.
 func limpiar_bloques_pasados() -> void:
 	if not grid_map:
 		return
@@ -302,11 +311,15 @@ func limpiar_bloques_pasados() -> void:
 			
 		ultimo_z_limpiado = celda_actual_z
 
+## Marca que la posición del personaje fue reubicada (por teletransporte o checkpoint)
+## para recalibrar su índice de carril en el siguiente fotograma de física.
 func actualizar_posicion() -> void:
 	se_actualizo_posicion = true
 	salto_solicitado = false
 	gesto_esquivar = false # forma parte de la medición de los grados de las rotaciones.
 
+## Despeja los obstáculos del GridMap ubicados hasta 10 celdas delante del checkpoint activo
+## para garantizar una reaparición libre de colisiones inmediatas.
 func limpiar_bloques_hasta_checkpoint() -> void:
 	if not grid_map:
 		return
@@ -316,6 +329,8 @@ func limpiar_bloques_hasta_checkpoint() -> void:
 		if celda.z > z_checkpoint:
 			grid_map.set_cell_item(celda, -1)
 
+## Contabiliza el impacto cuando el jugador choca contra un obstáculo o vehículo,
+## emite la alerta al HUD y dispara la derrota si se alcanza el límite de intentos.
 func _on_area_choque_body_entered(body: Node3D) -> void:
 	if body is GridMap or body is VehicleBody3D or body is StaticBody3D:
 		Game.cantidad_de_choques += 1

@@ -1,3 +1,4 @@
+## Recurso de datos que define un elemento disponible en la tienda.
 class_name SkinData
 
 extends Resource

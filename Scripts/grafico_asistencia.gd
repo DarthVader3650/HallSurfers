@@ -5,6 +5,8 @@ extends Control
 
 const back_sound = preload("res://Audio/SoundEffects/UI/Modern14.ogg")
 
+## Detiene la música de menú, muestra el año seleccionado en el encabezado
+## y genera el gráfico de barras de asistencia mensual.
 func _ready() -> void:
 	MenuMusic.stop()
 	await get_tree().process_frame
@@ -12,6 +14,8 @@ func _ready() -> void:
 	await get_tree().process_frame
 	_setup_test_1()
 
+## Construye y renderiza en TauPlot un gráfico de barras categórico con los 12 meses del año
+## y la cantidad de sesiones registradas en `Game.asistencia`.
 func _setup_test_1() -> void:
 	var series_names := PackedStringArray(["Asistencia"])
 	var x := PackedStringArray(
@@ -71,6 +75,7 @@ func _setup_test_1() -> void:
 
 	grafico.plot_xy(dataset, config, bindings)
 
+## Regresa a la pantalla de selección de años de asistencia al presionar "volver".
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("volver"):
 		UiSound.reproducir(back_sound)

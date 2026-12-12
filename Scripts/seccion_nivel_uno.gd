@@ -21,6 +21,8 @@ var posicion_partida: int
 var posicion_fin: int
 var carriles: Array[int] = [-3, 0, 3]
 
+## Guarda las posiciones originales de los trenes, identifica celdas libres en el GridMap,
+## genera 40 monedas y conecta el reinicio de vehículos ante regreso a checkpoint.
 func _ready() -> void:
 	tren_3d_original_position = tren_3d.position
 	tren_3d2_original_position = tren_3d_2.position
@@ -35,12 +37,15 @@ func _ready() -> void:
 	#print(posiciones_libres_suelo(posicion_partida, posicion_fin, 1))
 	#print(posiciones_libres_suelo(posicion_partida, posicion_fin, 5))
 
+## Instancia 40 monedas en ubicaciones elegidas al azar dentro de `posiciones`.
 func spawn_monedas(posiciones: Array[Vector3i]) -> void:
 	for i in range(0,40):
 		var moneda = monedas.instantiate()
 		moneda.position = posiciones.pick_random()
 		add_child(moneda)
 
+## Escanea el GridMap entre las coordenadas Z `fin` e `inicio` a la altura `nivel_suelo`
+## y retorna todas las celdas vacías disponibles en los carriles de juego.
 func posiciones_libres_suelo(inicio: int, fin: int, nivel_suelo: int) -> Array[Vector3i]:
 	var posiciones_libres: Array[Vector3i] = []
 	for carril in carriles:
@@ -50,6 +55,7 @@ func posiciones_libres_suelo(inicio: int, fin: int, nivel_suelo: int) -> Array[V
 				posiciones_libres.append(celda)
 	return posiciones_libres
 
+## Activa simultáneamente la potencia motriz de los 5 trenes cuando el jugador entra en el área activadora.
 func _on_area_3d_body_entered(body: Node3D) -> void:
 	if body is CharacterBody3D:
 		tren_3d.ENGINE_POWER = 200
@@ -58,10 +64,12 @@ func _on_area_3d_body_entered(body: Node3D) -> void:
 		tren_3d_4.ENGINE_POWER = 200
 		tren_3d_5.ENGINE_POWER = 200
 
+## Emite la señal global de checkpoint alcanzado al cruzar el área de control del Nivel 1.
 func _on_check_point_1_nivel_uno_body_entered(body: Node3D) -> void:
 	if body is CharacterBody3D:
 		GlobalSignal.llego_a_checkpoint.emit()
 
+## Restaura los 5 trenes de la sección a sus posiciones y estados de reposo iniciales.
 func resetear_autos() -> void:
 	actualizar_auto(tren_3d, tren_3d_original_position)
 	actualizar_auto(tren_3d_2, tren_3d2_original_position)
@@ -69,6 +77,7 @@ func resetear_autos() -> void:
 	actualizar_auto(tren_3d_4, tren_3d4_original_position)
 	actualizar_auto(tren_3d_5, tren_3d5_original_position)
 
+## Detiene el motor del vehículo y restablece su posición y rotación originales.
 func actualizar_auto(auto: VehicleBody3D, auto_original_position: Vector3) -> void:
 	auto.ENGINE_POWER = 0
 	auto.position = auto_original_position

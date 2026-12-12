@@ -20,6 +20,8 @@ const back_sound = preload("res://Audio/SoundEffects/UI/Modern14.ogg")
 
 var user: Game.UserData = Game.get_current_user()
 
+## Mapea los IDs del catálogo, pobla la grilla con los íconos desbloqueados por el usuario
+## y muestra un mensaje informativo si el inventario está vacío.
 func _ready() -> void:
 	iconos_id = iconos.map(get_id_iconos)
 	nuevo_nombre.grab_focus()
@@ -27,11 +29,14 @@ func _ready() -> void:
 	if iconos_user_container.get_children().size() == 0:
 		label_cambiar_icono.text += "No hay íconos en el inventario"
 
+## Gestiona la entrada para regresar a la vista de perfil al presionar "volver".
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("volver"):
 		UiSound.reproducir(back_sound)
 		get_tree().change_scene_to_file("res://UI/vista_perfil.tscn")
 
+## Instancia en la grilla únicamente las tarjetas correspondientes a los IDs de skins
+## que el usuario posee en su lista `user.skins_id`.
 func get_iconos_user() -> void:
 	for i in range(iconos_id.size()):
 		if iconos_id[i] in user.skins_id:
@@ -41,9 +46,12 @@ func get_iconos_user() -> void:
 			nueva_tarjeta.button_group = grupo_iconos_jugador
 			nueva_tarjeta.icono_seleccionado.connect(_on_icono_user_seleccionado)
 
+## Función auxiliar para extraer el identificador numérico de un recurso SkinData.
 func get_id_iconos(icono: SkinData) -> int:
 	return icono.id
 
+## Bloquea el foco de los controles de fondo y despliega el diálogo modal de confirmación
+## cuando el usuario hace clic sobre una tarjeta de ícono.
 func _on_icono_user_seleccionado(nombre_archivo: String) -> void:
 	UiSound.reproducir(aceptar_sound)
 	var lista_botones := grupo_iconos_jugador.get_buttons()
@@ -60,6 +68,8 @@ func _on_icono_user_seleccionado(nombre_archivo: String) -> void:
 	await tween.finished
 	si_button.grab_focus()
 
+## Confirma el cambio de ícono, guarda el perfil si hubo modificación, cierra el modal,
+## restaura el foco de la interfaz y anima un mensaje flotante de retroalimentación.
 func _on_si_button_pressed() -> void:
 	UiSound.reproducir(aceptar_sound)
 	var posicion_normal_mensaje = icono_cambiado.position
@@ -106,6 +116,7 @@ func _on_si_button_pressed() -> void:
 			.set_trans(Tween.TRANS_QUINT)
 	await tween_3.finished
 
+## Cancela la selección de ícono, oculta el diálogo de confirmación y devuelve el foco a la grilla.
 func _on_no_button_pressed() -> void:
 	UiSound.reproducir(back_sound)
 	var tween = create_tween()
@@ -121,6 +132,8 @@ func _on_no_button_pressed() -> void:
 		b.focus_mode = Control.FOCUS_ALL
 	lista_botones[0].grab_focus()
 
+## Valida que el campo de texto no esté vacío, actualiza y guarda el nombre del usuario
+## y despliega una animación flotante confirmando el cambio.
 func _on_cambiar_button_pressed() -> void:
 	UiSound.reproducir(aceptar_sound)
 	var posicion_normal_mensaje = icono_cambiado.position

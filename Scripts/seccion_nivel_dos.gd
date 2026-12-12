@@ -20,6 +20,8 @@ var obstaculos_elegibles: Array[PackedScene]
 		#moneda.position = Vector3i(Game.carriles_juego.pick_random(), 1, posicion_z_libre.pick_random())
 		#add_child(moneda)
 
+## Inicializa el catálogo de obstáculos móviles, restablece los carriles estándar,
+## genera los obstáculos oscilantes en el tramo final y distribuye 40 monedas en celdas libres.
 func _ready() -> void:
 	obstaculos_elegibles = [obstaculos_suelo_3, segundos_obstaculos_suelo_3]
 	Game.carriles_juego.assign([-3, 0, 3])
@@ -28,11 +30,14 @@ func _ready() -> void:
 	spawn_monedas(espacios_libres_1, 40)
 	# Falta añadir monedas en las otras partes del nivel y en las zonas donde se elige donde hacer tp.
 
+## Emite la señal de derrota si el jugador cae fuera de la plataforma de la sección.
 func _on_area_caída_body_entered(body: Node3D) -> void:
 	if body is CharacterBody3D:
 		GlobalSignal.nivel_fallido.emit()
 		print("Fin del juego")
 
+# Instancia 15 obstáculos móviles en los carriles laterales (-3 y 3) dentro del rango
+## delimitado por los marcadores y les asigna un Tween en bucle para que oscilen lateralmente.
 func respawn_obstaculos_medio_scene(obstaculos: Array[PackedScene], posicion_incial_suelo: Marker3D, posicion_final_suelo: Marker3D) -> void:
 	var carriles_seccion: Array[int] = [-3, 3]
 	for i in range(0, 15):
@@ -48,12 +53,15 @@ func respawn_obstaculos_medio_scene(obstaculos: Array[PackedScene], posicion_inc
 			tween.tween_property(new_obstaculo, "position:x", -3, 1.5)
 			tween.tween_property(new_obstaculo, "position:x", 3, 1.5)
 
+## Instancia `cantidad` monedas en ubicaciones seleccionadas al azar dentro de `posiciones`.
 func spawn_monedas(posiciones: Array[Vector3i], cantidad: int) -> void:
 	for i in range(0,cantidad):
 		var moneda = monedas.instantiate()
 		moneda.position = posiciones.pick_random()
 		add_child(moneda)
 
+## Escanea el GridMap entre las coordenadas Z `fin` e `inicio` a la altura `nivel_suelo`
+## y retorna todas las celdas vacías disponibles en los carriles de juego.
 func posiciones_libres_suelo(inicio: int, fin: int, nivel_suelo: int) -> Array[Vector3i]:
 	var posiciones_libres: Array[Vector3i] = []
 	for carril in Game.carriles_juego:
@@ -63,14 +71,17 @@ func posiciones_libres_suelo(inicio: int, fin: int, nivel_suelo: int) -> Array[V
 				posiciones_libres.append(celda)
 	return posiciones_libres
 
+## Emite la señal global de nivel completado cuando el jugador cruza el área de meta final.
 func _on_area_meta_body_entered(body: Node3D) -> void:
 	if body is CharacterBody3D:
 		GlobalSignal.nivel_completado.emit()
 
+## Notifica al sistema global que el jugador alcanzó el primer checkpoint de esta sección.
 func _on_check_point_1_nivel_dos_body_entered(body: Node3D) -> void:
 	if body is CharacterBody3D:
 		GlobalSignal.llego_a_checkpoint.emit()
 
+## Notifica al sistema global que el jugador alcanzó el segundo checkpoint de esta sección.
 func _on_check_point_2_nivel_dos_2_body_entered(body: Node3D) -> void:
 	if body is CharacterBody3D:
 		GlobalSignal.llego_a_checkpoint.emit()

@@ -48,6 +48,8 @@ enum Category {
 	BRONCE
 }
 
+## Carga los datos persistidos desde disco e inicializa los valores clínicos
+## y de jugabilidad por defecto al arrancar el singleton.
 func _ready() -> void:
 	load_game()
 	player_speed = 10
@@ -71,6 +73,7 @@ func _ready() -> void:
 	#users_data.push_back(user)
 	#save_game()
 
+## Modelo de datos que representa el perfil, inventario, estadísticas y logros de un jugador.
 class UserData:
 	signal change_monedas(value: int)
 	var id: int
@@ -89,6 +92,7 @@ class UserData:
 	var sesiones_mensuales: Array[int]
 	var partidas_totales: int
 	var niveles_completados: Array[int]
+	## Reconstruye una instancia `UserData` a partir de un diccionario deserializado desde JSON.
 	static func from_dicc(dicc: Dictionary) -> UserData:
 		var user_data = UserData.new()
 		user_data.id = dicc.id
@@ -105,6 +109,7 @@ class UserData:
 		user_data.partidas_totales = dicc.partidas_totales if "partidas_totales" in dicc else 0
 		user_data.niveles_completados.assign(dicc.niveles_completados if "niveles_completados" in dicc else [])
 		return user_data
+	## Serializa los atributos del perfil en un diccionario apto para almacenamiento JSON.
 	func to_dicc() -> Dictionary:
 		return {
 			"id": id,
@@ -121,6 +126,8 @@ class UserData:
 			"partidas_totales": partidas_totales,
 			"niveles_completados": niveles_completados,
 		}
+	## Incrementa el progreso de un desafío específico, verifica si alcanzó su meta
+	## y recalcula automáticamente el estado del trofeo Diamante global.
 	func add_progreso(id_desafio: int, progress: int = 0, max_value: int = 0) -> void:
 		var completados: int = 0
 		var encontrado: bool = false
@@ -159,6 +166,8 @@ class UserData:
 		else:
 			desafio_diamante.progreso = completados
 
+## Lee el archivo `save_path` desde `user://` y reconstruye la lista `users_data`.
+## Si el archivo no existe, lo crea vacío.
 func load_game() -> void:
 	if not FileAccess.file_exists(save_path):
 		var file = FileAccess.open(save_path, FileAccess.WRITE)
@@ -173,7 +182,8 @@ func load_game() -> void:
 		
 	for data in array:
 		users_data.push_back(UserData.from_dicc(data))
-	
+
+## Serializa todos los perfiles de `users_data` a JSON y los guarda en `save_path`.
 func save_game() -> void:
 	var file = FileAccess.open(save_path, FileAccess.WRITE)
 	var users = []
@@ -181,13 +191,17 @@ func save_game() -> void:
 		users.push_back(user.to_dicc())
 	file.store_string(JSON.stringify(users))
 	file.close()
-	
+
+## Busca y retorna la instancia `UserData` correspondiente a `current_user_id`.
+## Si no existe coincidencia, retorna un perfil nuevo por defecto.
 func get_current_user() -> UserData:
 	for user in users_data:
 		if user.id == current_user_id:
 			return user
 	return UserData.new()
-	
+
+## Descuenta el costo en monedas del usuario, agrega el ítem adquirido ("Skin" o "Banner")
+## a su inventario y persiste los cambios en disco.
 func comprar(tipo_elemento: String, id_elemento:int, valor_elemento: int, user: UserData) -> void:
 	user.monedas -= valor_elemento
 	if tipo_elemento == "Skin":
@@ -196,16 +210,19 @@ func comprar(tipo_elemento: String, id_elemento:int, valor_elemento: int, user: 
 		user.banners_id.append(id_elemento)
 	save_game()
 
+## Estructura que almacena el estado individual de avance de un logro para un usuario.
 class Desafio:
 	var id: int
 	var progreso: int
 	var completado: bool
+	## Reconstruye una instancia `Desafio` desde un diccionario JSON.
 	static func from_dicc(dicc: Dictionary) -> Desafio:
 		var desafio = Desafio.new()
 		desafio.id = dicc.id
 		desafio.progreso = dicc.progreso
 		desafio.completado = dicc.completado if "completado" in dicc else false
 		return desafio
+	## Convierte el estado del desafío en un diccionario serializable.
 	func to_dicc() -> Dictionary:
 		return {
 			"id": id,
@@ -213,6 +230,7 @@ class Desafio:
 			"completado": completado,
 		}
 
+## Estructura que encapsula los registros biométricos y metadatos de una partida jugada.
 class SesionData:
 	var fecha: int
 	var nivel: int
@@ -220,6 +238,7 @@ class SesionData:
 	var rotaciones_brazo: Array
 	var rotaciones_grado_izq: Array
 	var rotaciones_grado_der: Array
+	## Reconstruye una instancia `SesionData` desde un diccionario cargado de un reporte diario.
 	static func from_dicc(dicc: Dictionary) -> SesionData:
 		var sesion = SesionData.new()
 		sesion.fecha = int(dicc.fecha) if "fecha" in dicc else 0
@@ -229,6 +248,7 @@ class SesionData:
 		sesion.rotaciones_grado_izq.assign(dicc.rotaciones_grado_izq if "rotaciones_grado_izq" in dicc else [])
 		sesion.rotaciones_grado_der.assign(dicc.rotaciones_grado_der if "rotaciones_grado_der" in dicc else [])
 		return sesion
+	## Serializa los arreglos de telemetría y metadatos de la partida a diccionario.
 	func to_dicc() -> Dictionary:
 		return {
 			"fecha": fecha,
@@ -239,6 +259,8 @@ class SesionData:
 			"rotaciones_grado_der": rotaciones_grado_der,
 		}
 
+## Agrega el registro de una partida al archivo JSON diario del usuario (`data_AAAA-MM-DD.json`),
+## creando el directorio correspondiente si aún no existe.
 func guardar_datos_usuario(id_usuario: int, datos: Dictionary) -> void:
 	var carpeta = "user://users_sessions/%d" % id_usuario
 	var ruta = "%s/data_%s.json" % [carpeta, Time.get_date_string_from_system()]
@@ -255,6 +277,8 @@ func guardar_datos_usuario(id_usuario: int, datos: Dictionary) -> void:
 	file.store_string(JSON.stringify(sesiones))
 	file.close()
 
+## Lee un archivo JSON de sesiones diarias desde `ruta` y retorna un arreglo de `SesionData`
+## (o `null` si el archivo no existe o está vacío).
 func cargar_json(ruta: String) -> Variant:
 	var data_sesion: Array[SesionData] = []
 	if not FileAccess.file_exists(ruta):

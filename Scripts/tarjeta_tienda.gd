@@ -11,6 +11,7 @@ const aceptar_sound = preload("res://Audio/SoundEffects/UI/Modern15.ogg")
 
 signal sin_plata(mensaje: String)
 
+## Asigna el foco inicial si es la primera tarjeta de la grilla de la tienda.
 func _ready() -> void:
 	if get_index() == 0:
 		grab_focus()
@@ -24,6 +25,8 @@ func _ready() -> void:
 	#else:
 		#precio.add_theme_color_override("font_color", Color.ALICE_BLUE)
 
+## Rellena la tarjeta con los datos del recurso `SkinData` (ícono, descripción y precio)
+## y marca el estado como "Comprado" si el ID ya forma parte del inventario del usuario.
 func setup_elemento_2(datos_tienda: SkinData) -> void:
 	ícono.texture = datos_tienda.icono
 	descripción.text = datos_tienda.descripcion
@@ -35,10 +38,13 @@ func setup_elemento_2(datos_tienda: SkinData) -> void:
 	else:
 		precio.add_theme_color_override("font_color", Color.ALICE_BLUE)
 
+## Actualiza la etiqueta de precio a estado "Comprado" en color verde tras adquirir el artículo.
 func setup_precio() -> void:
 	precio.add_theme_color_override("font_color", Color.CHARTREUSE)
 	precio.text = "Comprado"
 
+## Procesa el intento de compra: valida si ya fue adquirido y si el saldo de monedas alcanza;
+## ejecuta la transacción en `Game` o emite `sin_plata` con el motivo correspondiente.
 func _on_pressed() -> void:
 	UiSound.reproducir(aceptar_sound)
 	var dinero_user: int = user.monedas

@@ -13,6 +13,8 @@ var ruta_archivo: String = "user://contra.txt"
 const aceptar_sound = preload("res://Audio/SoundEffects/UI/Modern15.ogg")
 const back_sound = preload("res://Audio/SoundEffects/UI/Modern14.ogg")
 
+## Reproduce la música de introducción, muestra la pantalla inicial de controles si es
+## la primera apertura de la sesión y despliega el saludo correspondiente al usuario activo.
 func _ready() -> void:
 	MenuMusic.reproducir(preload("res://Audio/Music/Sketchbook 2025-12-11_INTRO.ogg"))
 	if not Game.intro_juego_vista:
@@ -45,10 +47,13 @@ func _ready() -> void:
 	elif Game.mensaje_bienvenida_mostrado:
 		bienvenida.text = " ¡Hola " + user.name + "!"
 
+## Cierra la aplicación.
 func _on_quit_pressed() -> void:
 	UiSound.reproducir(aceptar_sound)
 	get_tree().quit()
 
+## Verifica si existe un perfil seleccionado antes de avanzar al menú principal del juego;
+## si no hay perfil activo, muestra una advertencia flotante.
 func _on_start_pressed() -> void:
 	UiSound.reproducir(aceptar_sound)
 	var user = Game.get_current_user()
@@ -57,6 +62,8 @@ func _on_start_pressed() -> void:
 	else:
 		get_tree().change_scene_to_file("res://UI/new_menu.tscn")
 
+## Si no existe contraseña registrada, redirige a crear una; de lo contrario,
+## despliega el campo de texto para autenticar el ingreso a opciones clínicas.
 func _on_options_pressed() -> void:
 	UiSound.reproducir(aceptar_sound)
 	if not FileAccess.file_exists(ruta_archivo):
@@ -65,7 +72,8 @@ func _on_options_pressed() -> void:
 		options.modulate.a = 0.0
 		password_text.visible = true
 		password_text.grab_focus()
-	
+
+## Anima la aparición ascendente y posterior desvanecimiento de `warning_label`.
 func popUp_message() -> void:
 	var posicion_inicial = warning_label.position
 	var posicion_visible = Vector2(posicion_inicial.x, posicion_inicial.y - 60)  # sube 200px
@@ -92,10 +100,13 @@ func popUp_message() -> void:
 		await tween_2.finished
 		pop_up_en_pantalla = false
 
+## Abre la escena de créditos del proyecto.
 func _on_credits_pressed() -> void:
 	UiSound.reproducir(aceptar_sound)
 	get_tree().change_scene_to_file("res://UI/creditos.tscn")
 
+## Valida la contraseña ingresada contra el archivo local; si coincide, accede a
+## `configuracion.tscn`, y si falla, muestra un aviso temporal en el campo de texto.
 func _on_password_text_submitted(new_text: String) -> void:
 	var archivo = FileAccess.open(ruta_archivo, FileAccess.READ)
 	var data_archivo = archivo.get_as_text()
@@ -111,6 +122,7 @@ func _on_password_text_submitted(new_text: String) -> void:
 		password_text.secret = true
 		password_text.text = ""
 
+## Abre la escena del tutorial interactivo.
 func _on_tutorial_pressed() -> void:
 	UiSound.reproducir(aceptar_sound)
 	get_tree().change_scene_to_file("res://UI/tutorial.tscn")

@@ -16,11 +16,15 @@ extends CanvasLayer
 var user: Game.UserData = Game.get_current_user()
 const warning_sound = preload("res://Audio/SoundEffects/Gameplay/sci_fi_error.wav")
 
+## Conecta las señales globales de advertencias biomecánicas (brazo/codo) y colisiones
+## con los métodos de retroalimentación visual del HUD.
 func _ready() -> void:
 	GlobalSignal.warning_brazo.connect(mostrar_advertencia.bind(warning))
 	GlobalSignal.warning_codo.connect(mostrar_advertencia.bind(warning_2))
 	GlobalSignal.hubo_choque.connect(efecto_contador)
 
+## Actualiza en cada fotograma de física las monedas, distancia recorrida, puntaje calculado,
+## tiempo restante del temporizador y los indicadores angulares de ambos Joy-Con.
 func _physics_process(delta: float) -> void:
 	monedas.text = "Monedas: " + str(player.monedas_recolectadas)
 	distancia.text = "Distancia: " + str(-int(player.position.z)) + " m"
@@ -29,6 +33,8 @@ func _physics_process(delta: float) -> void:
 	left_slider.value = player.inclinacion_codo_difference_left
 	right_slider.value = player.inclinacion_codo_difference_right
 
+## Reproduce una alerta sonora, activa vibración háptica en ambos Joy-Con y anima
+## el ícono de advertencia correspondiente con un pulso de escala durante 5.5 segundos.
 func mostrar_advertencia(imagen: TextureRect) -> void:
 	UiSound.reproducir(warning_sound, "Warnings")
 	Input.start_joy_vibration(0, 0.4, 0.4, 1.0)
@@ -47,6 +53,7 @@ func mostrar_advertencia(imagen: TextureRect) -> void:
 			.set_ease(Tween.EASE_OUT)\
 			.set_trans(Tween.TRANS_QUINT)
 
+## Actualiza el contador de choques en pantalla y ejecuta un breve parpadeo de opacidad.
 func efecto_contador() -> void:
 	contador_choques.text = str(Game.cantidad_de_choques)
 	var tween = create_tween()

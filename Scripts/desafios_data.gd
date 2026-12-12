@@ -1,3 +1,4 @@
+## Recurso de datos que define la metadata estática de un desafío del juego.
 class_name DesafioData
 
 extends Resource

@@ -2,6 +2,8 @@ extends AudioStreamPlayer
 
 var tween: Tween
 
+## Reproduce una nueva pista de música aplicando un fundido de salida (fade-out) si ya hay
+## otra pista sonando. Si la pista solicitada ya se encuentra activa, ignora la llamada.
 func reproducir(nueva_musica: AudioStream, duracion_fade: float = 1.0) -> void:
 	if stream == nueva_musica and playing:
 		return

@@ -31,6 +31,7 @@ var colores_arcoiris = [
 const back_sound = preload("res://Audio/SoundEffects/UI/Modern14.ogg")
 const aceptar_sound = preload("res://Audio/SoundEffects/UI/Modern15.ogg")
 
+## Configura el campo de texto inicial, asigna el foco y pobla las grillas de avatares y colores.
 func _ready() -> void:
 	nombre_usuario.placeholder_text = "Nombre"
 	nombre_usuario.add_theme_color_override("font_placeholder_color", Color("dfdfdf99"))
@@ -39,6 +40,8 @@ func _ready() -> void:
 	generar_lista_iconos()
 	generar_lista_colores()
 
+## Valida que se haya ingresado un nombre; si es válido, crea la instancia `Game.UserData`,
+## la guarda en disco, la establece como usuario activo y redirige al menú principal.
 func _on_aceptar_pressed() -> void:
 	UiSound.reproducir(aceptar_sound)
 	if not nombre_usuario.text.is_empty():
@@ -61,11 +64,13 @@ func _on_aceptar_pressed() -> void:
 		nombre_usuario.placeholder_text = "Debes ingresar un nombre"
 		nombre_usuario.add_theme_color_override("font_placeholder_color", Color(0.769, 0.0, 0.0, 1.0))
 
+## Regresa a la pantalla de selección de usuarios al presionar la acción "volver".
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("volver"):
 		UiSound.reproducir(back_sound)
 		get_tree().change_scene_to_file("res://UI/selector_usuarios.tscn")
 
+## Instancia las primeras 8 tarjetas de avatares en la grilla y conecta su señal de selección.
 func generar_lista_iconos() -> void:
 	for i in range(0, 8):
 		var nueva_tarjeta = tarjetas_icono.instantiate()
@@ -74,6 +79,7 @@ func generar_lista_iconos() -> void:
 		nueva_tarjeta.button_group = grupo_botones
 		nueva_tarjeta.icono_seleccionado.connect(_on_icono_seleccionado)
 
+## Instancia las tarjetas de la paleta `colores_arcoiris` en la grilla y conecta su señal de selección.
 func generar_lista_colores() -> void:
 	for i in range(0, colores_arcoiris.size()):
 		var nueva_tarjeta = tarjetas_colores.instantiate()
@@ -82,11 +88,13 @@ func generar_lista_colores() -> void:
 		nueva_tarjeta.button_group = grupo_colores
 		nueva_tarjeta.color_seleccionado.connect(_on_color_seleccionado)
 
+## Almacena el identificador de archivo del avatar seleccionado por el usuario.
 func _on_icono_seleccionado(nombre_archivo: String) -> void:
 	UiSound.reproducir(aceptar_sound)
 	#print("Ícono elegido: ", nombre_archivo)
 	nombre_archivo_icono = nombre_archivo
 
+## Almacena el color elegido por el usuario para su perfil.
 func _on_color_seleccionado(new_color: Color) -> void:
 	UiSound.reproducir(aceptar_sound)
 	#print("Color elegido: ", new_color)
