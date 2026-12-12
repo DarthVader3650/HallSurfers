@@ -39,3 +39,20 @@ Los pacientes pediátricos con quemaduras suelen resistirse a los ejercicios de 
    - Una vez corregido, reactivar el indicador del HUD.
 2. **Mejorar la precisión y estabilidad de la detección:** ajustar umbrales y sensibilidad, considerar los giros lentos y reforzar su explicación en el tutorial.
 3. **Evaluar la aplicación con pacientes**, con consentimiento de sus tutores y aprobación de un comité de ética, midiendo adherencia y motivación frente a la terapia convencional.
+
+## Créditos y licencias de terceros
+
+- **Fuentes:**
+  - *Lexend Deca* — The Lexend Project (Bonnie Shaver-Troup, Thomas Jockin, Santiago Orozco, Héctor Gómez, Superunion). Licencia SIL OFL 1.1.
+  - *Anton* — Vernon Adams. Licencia SIL OFL 1.1.
+  - *Space Grotesk* — Florian Karsten. Licencia SIL OFL 1.1.
+- **Modelos 3D y animaciones:**
+  - *KayKit - Forest Nature Pack*, *Platformer Pack*, *Block Bits*, *Character Pack: Adventurers* y *Character Animations* — Kay Lousberg ([kaylousberg.itch.io](https://kaylousberg.itch.io)). Licencia CC0 1.0.
+- **Íconos:**
+  - *Free Icon Pack* — gvesster ([gvesster.itch.io/free-icon-pack](https://gvesster.itch.io/free-icon-pack)).
+- **Música y efectos de sonido:**
+  - *Music Loop Bundle* — Abstraction / Tallbeard Studios ([tallbeard.itch.io/music-loop-bundle](https://tallbeard.itch.io/music-loop-bundle)). Licencia CC0.
+  - *Universal UI/Menu Soundpack* — Nathan Gibson / Cyrex Studios ([cyrex-studios.itch.io/universal-ui-soundpack](https://cyrex-studios.itch.io/universal-ui-soundpack)). Licencia CC BY 4.0.
+  - *400 Sounds Pack* — Chequered Ink ([ci.itch.io/400-sounds-pack](https://ci.itch.io/400-sounds-pack)).
+- **Librería de gráficos:**
+  - *TauPlot* — Matthieu Lapeyre / ze2j ([github.com/ze2j/tau-plot](https://github.com/ze2j/tau-plot)). Licencia BSD 3-Clause (ver archivo `LICENSE` incluido en la carpeta del add-on).
