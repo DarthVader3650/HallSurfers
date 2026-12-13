@@ -21,7 +21,7 @@ Los pacientes pediátricos con quemaduras suelen resistirse a los ejercicios de 
 | Extensión/flexión del codo | Saltar |
 | Rotación interna/externa del hombro | Esquivar hacia el lado de la rotación |
 
-Nota: Se requiere una build personalizada de Godot (se trabajó en la versión 4.7.2) con la variable _combine_joy_cons_ en _false_.
+Nota: Se requiere una build personalizada de Godot (se trabajó en la versión 4.7.2) con la variable _combine_joy_cons_ en _false_. Además, encender y conectar ambos Joy-Con por Bluetooth al PC **antes** de abrir la aplicación. Conectarlos una vez iniciado el juego puede provocar asignaciones inconsistentes en los botones de navegación.
 
 **Gamificación y perfiles**
 - Perfiles de usuario con nombre, foto y color favorito.
